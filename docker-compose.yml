@@ -61,6 +61,11 @@ services:
     volumes:
       - ./book:/app/book
       - ./Books:/app/Books
+      # Sibling lab checkout (read-only): the self-learning book builds
+      # against its reference data + design docs. Absent = that book shows
+      # "landscape unavailable" and builds against last-collected data only.
+      # Override the host path with SL_HOST_DIR if your checkout lives elsewhere.
+      - "${SL_HOST_DIR:-/home/fox/WorkBook/self-learning-agents}:/home/fox/WorkBook/self-learning-agents:ro"
     read_only: true
     tmpfs:
       - /tmp
