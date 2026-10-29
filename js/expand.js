@@ -58,6 +58,11 @@ function expandJobHtml() {
   const log = (j.log || []).slice(-14).map(escHtml).join("\n");
   const finished = !busy && j.state === "done";
   const pdf = (!busy && j.params && j.params.source) ? expandPdfFor(j.params.source) : null;
+  const outs = j.outputs || {};
+  const outLinks = Object.keys(outs).length ? '<div class="muted small">This run (dated): ' +
+    Object.keys(outs).filter(function (k) { return outs[k] && outs[k].exists; }).map(function (k) {
+      return '<a class="mono" href="' + escHtml(outs[k].path) + '" target="_blank" rel="noopener">' + escHtml(k) + "</a>";
+    }).join(" · ") + "</div>" : "";
   const rep = j.report && j.report.md
     ? '<div class="bt-head-btns" style="margin:6px 0">' +
       '<button class="btn sm" data-act="expandReportView">📄 View report</button>' +
@@ -69,13 +74,25 @@ function expandJobHtml() {
       ? '<div style="margin:6px 0"><a class="btn sm" href="' + escHtml(pdf) + '" target="_blank" rel="noopener">📕 Open PDF</a></div>'
       : "");
   return '<div class="panel" style="margin-top:10px"><h3>Expansion job <span class="muted small mono">' +
-    escHtml(j.id) + "</span> " + chip + "</h3>" + bar + rep +
+    escHtml(j.id) + "</span> " + chip + "</h3>" + bar + outLinks + rep +
     (busy ? '<div style="margin:6px 0"><button class="btn sm" data-act="expandCancel" data-args="' +
       dataArgs(j.id) + '">■ Cancel job</button></div>' : "") +
     (steps ? '<ul class="muted small">' + steps + "</ul>" : "") +
     (log ? '<pre class="mono small" style="max-height:220px;overflow:auto;white-space:pre-wrap">' + log + "</pre>" : "") +
     '<div id="expandReport"></div>' +
     "</div>";
+}
+
+function expandRunsHtml(b) {
+  const runs = (b && b.runs) || [];
+  if (!runs.length) return '<span class="muted small">no dated runs yet</span>';
+  return runs.slice(0, 3).map(function (r) {
+    const f = r.files || {};
+    const links = Object.keys(f).filter(function (k) { return f[k] && f[k].exists; }).map(function (k) {
+      return '<a class="mono" href="' + escHtml(f[k].path) + '" target="_blank" rel="noopener">' + escHtml(k) + "</a>";
+    }).join(" · ");
+    return '<div class="muted small"><span class="mono">' + escHtml(r.id) + "</span><br>" + links + "</div>";
+  }).join("");
 }
 
 function renderExpander() {
@@ -112,7 +129,7 @@ function renderExpander() {
       escHtml(b.src) + "</span></td>" +
       "<td>" + expandOutCell(b.output, b.dst) + "</td>" +
       "<td>" + expandOutCell(b.pdf_out, b.pdf) + "</td>" +
-      "<td>" + ckCell + "</td><td>" + stale + "</td></tr>";
+      "<td>" + ckCell + "</td><td>" + stale + "<br>" + expandRunsHtml(b) + "</td></tr>";
   }).join("");
   root.innerHTML =
     '<div class="bt-head"><div>' +
@@ -134,7 +151,7 @@ function renderExpander() {
     "</div>" +
     '<div class="muted small" style="margin-top:6px">default: <span class="mono">' + escHtml(st.default_model || "") +
     "</span> · " + modelNote + "</div>" +
-    '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>Book</th><th>Expanded MD</th><th>PDF</th><th>Checkpoint</th><th>Freshness</th></tr></thead>' +
+    '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>Book</th><th>Expanded MD</th><th>PDF</th><th>Checkpoint</th><th>Freshness + dated runs</th></tr></thead>' +
     "<tbody>" + rows + "</tbody></table></div>" +
     '<div id="expandJob">' + expandJobHtml() + "</div>";
   const src = document.getElementById("expSource");

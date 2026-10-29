@@ -206,8 +206,11 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for f in args:
         base = os.path.splitext(os.path.basename(f))[0]
+        # PDF lands beside its input: canonical Books/Humanized/*.md keeps
+        # the classic layout, dated runs/*.md keep their PDF in runs/.
+        outdir = os.path.dirname(f) or os.path.join("Books", "Humanized")
         try:
-            md_to_pdf(f, os.path.join("Books/Humanized", base + ".pdf"))
+            md_to_pdf(f, os.path.join(outdir, base + ".pdf"))
         except Exception as e:
             print(f"FAILED {f}: {e}", flush=True)
             sys.exit(2)

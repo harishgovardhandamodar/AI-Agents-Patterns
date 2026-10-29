@@ -46,3 +46,9 @@ Books/Humanized/.axiom/checkpoints/*.hw.jsonl
 # commit deliberately with finished reports, never as live state)
 Books/Humanized/.checkpoints/*.metrics.jsonl
 Books/Humanized/.axiom/checkpoints/*.metrics.jsonl
+
+# dated per-request outputs: rebuilds/expansions never overwrite shipped
+# books — each run lands in book/runs/<target>/<ts>/ or
+# Books/Humanized/runs/<STEM>-<ts>.* (regenerable, never committed).
+book/runs/
+Books/Humanized/runs/

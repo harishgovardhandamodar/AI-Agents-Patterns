@@ -16,6 +16,7 @@ exists in the shipped app, every figure is hand-authored Mermaid. Council
 verdicts are recorded per chapter; the build fails on a missing key, a
 missing figure, or a scenario without a domain.
 """
+import os
 import json
 import sys
 from collections import Counter
@@ -31,7 +32,20 @@ from openshell_book_data import ARCHETYPES, DOMAIN_PLAYBOOKS
 from workflows_book_data import WORKFLOWS
 
 ROOT = Path(__file__).resolve().parent.parent
-BOOK_DIR = ROOT / "book"
+_OUT = os.environ.get("BOOK_OUT_DIR")
+
+
+
+def _rel(p):
+    """Repo-relative path for logs; absolute when the output
+    lives outside the repo (dated outdir)."""
+    try:
+        return p.relative_to(ROOT)
+    except ValueError:
+        return p
+
+
+BOOK_DIR = Path(_OUT).resolve() if _OUT else ROOT / "book"
 MD_OUT = BOOK_DIR / "FIELD-PLAYBOOKS.md"
 HTML_OUT = BOOK_DIR / "field-playbooks.html"
 
@@ -415,8 +429,8 @@ def main():
     md = doc.render()
     MD_OUT.write_text(md)
     HTML_OUT.write_text(HTML_SHELL.format(title=esc(BOOK_TITLE), css=CSS, body="\n".join(doc.html)))
-    print(f"wrote {MD_OUT.relative_to(ROOT)}  ({len(md.splitlines())} lines)")
-    print(f"wrote {HTML_OUT.relative_to(ROOT)}  ({len(doc.html)} blocks)")
+    print(f"wrote {_rel(MD_OUT)}  ({len(md.splitlines())} lines)")
+    print(f"wrote {_rel(HTML_OUT)}  ({len(doc.html)} blocks)")
     n_ch = sum(1 for k, _, _ in entries if k == "chapter")
     print(f"book: {len(entries)} headings ({n_ch} chapters), {md.count('```mermaid')} diagrams, "
           f"{n_scen} scenarios mapped, {len(cov)} domains covered")

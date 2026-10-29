@@ -65,7 +65,7 @@ def source_mermaid(src):
     return len(re.findall(r"```mermaid", _read(src)))
 
 
-def token_stats(metrics_path):
+def token_stats(metrics_path, t_start=None, t_end=None):
     recs = []
     if metrics_path and os.path.exists(metrics_path):
         with open(metrics_path, encoding="utf-8") as f:
@@ -76,6 +76,16 @@ def token_stats(metrics_path):
                         recs.append(json.loads(line))
                     except ValueError:
                         pass
+    # Resumed jobs share one metrics log across runs: an optional
+    # [t_start, t_end] window scopes token counts to this job only.
+    # Records without a t_end stamp predate windowing — keep them only
+    # when no window is requested.
+    if t_start is not None or t_end is not None:
+        lo = t_start if t_start is not None else float("-inf")
+        hi = t_end if t_end is not None else float("inf")
+        recs = [r for r in recs
+                if isinstance(r.get("t_end"), (int, float))
+                and lo <= r["t_end"] <= hi]
     pin = sum(a.get("prompt_tokens", 0)
               for r in recs for a in r.get("attempts", []))
     gen = sum(a.get("gen_tokens", 0)
@@ -152,7 +162,7 @@ def build_report(args):
     q = quality_stats(args.dst)
     q["mermaid_src"] = source_mermaid(args.src)
     q["mermaid_delta"] = q["mermaid_blocks"] - q["mermaid_src"]
-    tok = token_stats(args.metrics)
+    tok = token_stats(args.metrics, args.t_start, args.t_end)
     power = power_stats(args.power_base, args.t_start, args.t_end)
     wall = args.t_end - args.t_start
     report = {
@@ -178,7 +188,7 @@ def build_report(args):
                   os.path.splitext(os.path.basename(args.dst))[0]).strip("_")
     ts = time.strftime("%Y%m%d-%H%M%S", time.gmtime(args.t_end))
     os.makedirs(args.outdir, exist_ok=True)
-    base = os.path.join(args.outdir, f"EXPAND-{stem}-{ts}")
+    base = os.path.join(args.outdir, args.tag or f"EXPAND-{stem}-{ts}")
     json.dump(report, open(base + ".json", "w", encoding="utf-8"),
               indent=2, ensure_ascii=False)
     md = render_md(report)
@@ -277,6 +287,8 @@ def main():
     ap.add_argument("--t-end", type=float, required=True)
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--power-base", default="")
+    ap.add_argument("--tag", default="",
+                    help="explicit report basename (no ext); defaults to EXPAND-<dst-stem>-<ts>")
     build_report(ap.parse_args())
 
 

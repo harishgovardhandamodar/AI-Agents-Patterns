@@ -20,6 +20,7 @@ catalog ships in (README, design/*.md, serve.py, sw.js, the container files),
 and every count in them is computed from disk by book_stats() rather than
 written down.
 """
+import os
 import html
 import json
 import re
@@ -29,7 +30,20 @@ from pathlib import Path
 from book_prose import APP_DELIB, PART_DELIB, PATTERN_DELIB
 
 ROOT = Path(__file__).resolve().parent.parent
-BOOK_DIR = ROOT / "book"
+_OUT = os.environ.get("BOOK_OUT_DIR")
+
+
+
+def _rel(p):
+    """Repo-relative path for logs; absolute when the output
+    lives outside the repo (dated outdir)."""
+    try:
+        return p.relative_to(ROOT)
+    except ValueError:
+        return p
+
+
+BOOK_DIR = Path(_OUT).resolve() if _OUT else ROOT / "book"
 MD_OUT = BOOK_DIR / "AGENTIC-PATTERNS-AND-GUARDRAILS.md"
 HTML_OUT = BOOK_DIR / "agent-patterns-and-guardrails.html"
 
@@ -2595,8 +2609,8 @@ def main():
     )
 
     md = doc.render()
-    print(f"wrote {MD_OUT.relative_to(ROOT)}  ({len(md.splitlines())} lines)")
-    print(f"wrote {HTML_OUT.relative_to(ROOT)}  ({len(doc.html)} blocks)")
+    print(f"wrote {_rel(MD_OUT)}  ({len(md.splitlines())} lines)")
+    print(f"wrote {_rel(HTML_OUT)}  ({len(doc.html)} blocks)")
     print(
         f"book: {total_chapters} chapters, {n_parts} parts, "
         f"{md.count('```mermaid')} diagrams in {len(doc.html)} blocks"

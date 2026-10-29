@@ -59,13 +59,37 @@ function booksJobHtml() {
   const rep = j.report && j.report.md
     ? '<div class="muted small">Summary report: <a class="mono" href="' + escHtml(j.report.md) + '" target="_blank" rel="noopener">' + escHtml(j.report.md) + "</a></div>"
     : "";
+  const outs = j.outputs || {};
+  const tids = Object.keys(outs);
+  const outLinks = tids.length ? '<div class="muted small">This run (dated, shipped books untouched): ' + tids.map(function (tid) {
+    const o = outs[tid] || {};
+    return "<b>" + escHtml(tid) + "</b> " + ["md", "html", "pdf"].filter(function (k) { return o[k] && o[k].exists; }).map(function (k) {
+      return '<a class="mono" href="' + escHtml(o[k].path) + '" target="_blank" rel="noopener">' + escHtml(k) + "</a>";
+    }).join(" · ");
+  }).join(" &nbsp;|&nbsp; ") + "</div>" : "";
   return '<div class="panel" style="margin-top:10px"><h3>Build job <span class="muted small mono">' +
-    escHtml(j.id) + "</span> " + chip + "</h3>" + rep +
+    escHtml(j.id) + "</span> " + chip + "</h3>" + rep + outLinks +
     (busy ? '<div style="margin:6px 0"><button class="btn sm" data-act="booksCancel" data-args="' +
       dataArgs(j.id) + '">■ Cancel job</button></div>' : "") +
     (steps ? '<ul class="muted small">' + steps + "</ul>" : "") +
     (log ? '<pre class="mono small" style="max-height:220px;overflow:auto;white-space:pre-wrap">' + log + "</pre>" : "") +
     "</div>";
+}
+
+function booksRunsHtml(b) {
+  const runs = (b && b.runs) || [];
+  if (!runs.length) return '<span class="muted small">no dated runs yet</span>';
+  return runs.slice(0, 3).map(function (r) {
+    const f = r.files || {};
+    const links = ["md", "html", "pdf_out", "pdf", "ROGUE-AGENTS", "rogue-agents"]
+      .filter(function (k) { return f[k] && f[k].exists; })
+      .map(function (k) { return '<a class="mono" href="' + escHtml(f[k].path) + '" target="_blank" rel="noopener">' + escHtml(k.replace("_out", "")) + "</a>"; })
+      .join(" · ");
+    const generic = links || Object.keys(f).filter(function (k) { return f[k] && f[k].exists; }).map(function (k) {
+      return '<a class="mono" href="' + escHtml(f[k].path) + '" target="_blank" rel="noopener">' + escHtml(k) + "</a>";
+    }).join(" · ");
+    return '<div class="muted small"><span class="mono">' + escHtml(r.id) + "</span> " + generic + "</div>";
+  }).join("");
 }
 
 function renderBookshelf() {
@@ -83,12 +107,13 @@ function renderBookshelf() {
     const stale = b.stale
       ? '<span class="chip bad">● stale</span> <span class="muted small">' + escHtml((b.stale_reasons || []).join("; ")) + "</span>"
       : '<span class="chip ok">● fresh</span>';
+    const runs = booksRunsHtml(b);
     return "<tr><td><b>" + escHtml(b.label) + "</b><br><span class=\"muted small\">" +
       booksLandscapeLine(tid, b.landscape) + "</span></td>" +
       "<td>" + booksOutCell(b.outputs && b.outputs.md) + "</td>" +
       "<td>" + booksOutCell(b.outputs && b.outputs.html) + "</td>" +
       "<td>" + booksOutCell(b.outputs && b.outputs.pdf_out) + "</td>" +
-      "<td>" + stale + "</td>" +
+      "<td>" + stale + "<br>" + runs + "</td>" +
       '<td><button class="btn sm" data-act="booksBuildOne" data-args="' + dataArgs(tid) + '"' +
       (busy ? " disabled" : "") + ">Rebuild</button></td></tr>";
   }).join("");
@@ -102,7 +127,7 @@ function renderBookshelf() {
     (st.sl_present ? "" : '<p class="muted small">Sibling lab checkout not found at <span class="mono">' + escHtml(st.sl_dir) +
       "</span> — the self-learning book builds against its own last-collected data only.</p>") +
     (st.node ? "" : '<p class="muted small">Node.js not on the server PATH — rogue MD and all PDFs will fail; main/self Markdown still builds.</p>') +
-    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Book</th><th>Markdown</th><th>Print HTML</th><th>PDF</th><th>Freshness</th><th></th></tr></thead>' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Book</th><th>Markdown</th><th>Print HTML</th><th>PDF</th><th>Freshness + dated runs</th><th></th></tr></thead>' +
     "<tbody>" + rows + "</tbody></table></div>" +
     '<div id="booksJob">' + booksJobHtml() + "</div>";
 }

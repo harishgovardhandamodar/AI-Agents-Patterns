@@ -31,7 +31,20 @@ from sl_book_prose import KIND_ESSAYS, PROSE, WORK_NOTES
 from sl_book_prose import RL_CONCEPT_NOTES, RL_DIM_NOTES, RL_WORK_NOTES
 
 ROOT = Path(__file__).resolve().parent.parent
-BOOK_DIR = ROOT / "book"
+_OUT = os.environ.get("BOOK_OUT_DIR")
+
+
+
+def _rel(p):
+    """Repo-relative path for logs; absolute when the output
+    lives outside the repo (dated outdir)."""
+    try:
+        return p.relative_to(ROOT)
+    except ValueError:
+        return p
+
+
+BOOK_DIR = Path(_OUT).resolve() if _OUT else ROOT / "book"
 MD_OUT = BOOK_DIR / "SELF-LEARNING-AGENTS.md"
 HTML_OUT = BOOK_DIR / "self-learning-agents.html"
 
@@ -1564,8 +1577,8 @@ def main():
     md = doc.render()
     MD_OUT.write_text(md)
     HTML_OUT.write_text(HTML_SHELL.format(title=esc(BOOK_TITLE), css=CSS, body="\n".join(doc.html)))
-    print(f"wrote {MD_OUT.relative_to(ROOT)}  ({len(md.splitlines())} lines)")
-    print(f"wrote {HTML_OUT.relative_to(ROOT)}  ({len(doc.html)} blocks)")
+    print(f"wrote {_rel(MD_OUT)}  ({len(md.splitlines())} lines)")
+    print(f"wrote {_rel(HTML_OUT)}  ({len(doc.html)} blocks)")
     n_ch = sum(1 for k, _, _ in entries if k == "chapter")
     print(f"book: {len(entries)} headings ({n_ch} chapters), {md.count('```mermaid')} diagrams")
 

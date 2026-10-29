@@ -410,6 +410,7 @@ def books_status():
             "label": t["label"],
             "landscape": landscape["self"] if tid == "self" else landscape["catalog"],
             "outputs": outs,
+            "runs": _book_runs(tid),
             "stale": stale,
             "stale_reasons": (["missing: " + ", ".join(missing_out)] if missing_out else [])
             + (["missing sources: " + ", ".join(missing_src)] if missing_src else [])
@@ -464,14 +465,20 @@ def _run_book_job(job):
         chrome = _chrome_path()
         if job["params"].get("pdf") and not chrome:
             say("note: no Chrome found — PDF steps will fail, MD/HTML still build")
+        run_ts = _run_stamp(started)
+        job.setdefault("outputs", {})
         for tid in job["params"]["targets"]:
             if job.get("cancel"):
                 job["state"] = "cancelled"
                 say("cancelled by operator")
                 return
             t = BOOK_TARGETS[tid]
+            outdir = os.path.join("book", "runs", tid, run_ts)
+            os.makedirs(os.path.join(ROOT, outdir), exist_ok=True)
+            say("run dir (never overwrites shipped books): " + outdir)
             env = dict(os.environ)
             env["SL_DIR"] = SL_DIR
+            env["BOOK_OUT_DIR"] = os.path.join(ROOT, outdir)
             if chrome:
                 env["CHROME_PATH"] = chrome
             # -- build MD + HTML --
@@ -500,6 +507,10 @@ def _run_book_job(job):
                     return
                 steps.append({"target": tid, "step": "build", "ok": True,
                               "secs": round(time.time() - t0, 1)})
+                job["outputs"][tid] = {
+                    "md": _finfo(os.path.join(outdir, os.path.basename(t["md"]))),
+                    "html": _finfo(os.path.join(outdir, os.path.basename(t["html"]))),
+                }
             except Exception as e:
                 job["proc"] = None
                 say("build failed: %s" % type(e).__name__)
@@ -509,9 +520,14 @@ def _run_book_job(job):
             # -- PDF --
             if job["params"].get("pdf"):
                 t0 = time.time()
-                say("$ %s" % " ".join(t["pdf"]))
+                dated_html = os.path.join(outdir, os.path.basename(t["html"]))
+                dated_pdf = os.path.join(outdir, os.path.basename(t["pdf_out"]))
+                title = t["pdf"][-1] if len(t["pdf"]) > 4 else t["label"]
+                pdf_cmd = ["node", "tools/render_pdf.mjs",
+                           dated_html, dated_pdf, title]
+                say("$ %s" % " ".join(pdf_cmd))
                 try:
-                    proc = subprocess.Popen(t["pdf"], cwd=ROOT, env=env,
+                    proc = subprocess.Popen(pdf_cmd, cwd=ROOT, env=env,
                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                             text=True)
                     job["proc"] = proc
@@ -531,6 +547,7 @@ def _run_book_job(job):
                     else:
                         steps.append({"target": tid, "step": "pdf", "ok": True,
                                       "secs": round(time.time() - t0, 1)})
+                        job["outputs"].setdefault(tid, {})["pdf"] = _finfo(dated_pdf)
                 except Exception as e:
                     job["proc"] = None
                     say("pdf failed: %s" % type(e).__name__)
@@ -542,6 +559,72 @@ def _run_book_job(job):
     finally:
         job["finished_at"] = time.time()
         say("job %s (%s)" % (job["state"], job["id"]))
+
+
+
+def _run_stamp(ts=None):
+    import time as _time
+    return _time.strftime("%Y%m%d-%H%M%S", _time.gmtime(ts or _time.time()))
+
+
+def _book_runs(tid):
+    """Completed deterministic builds for one target, newest first.
+    Layout: book/runs/<tid>/<ts>/{md,html,pdf with canonical basenames}."""
+    out = []
+    root = os.path.join(ROOT, "book", "runs", tid)
+    try:
+        names = sorted(os.listdir(root), reverse=True)
+    except OSError:
+        return out
+    for name in names:
+        full = os.path.join(root, name)
+        if not os.path.isdir(full):
+            continue
+        files = {}
+        newest = 0.0
+        for f in sorted(os.listdir(full)):
+            fp = os.path.join("book", "runs", tid, name, f)
+            info = _finfo(fp)
+            if info["exists"]:
+                files[os.path.splitext(f)[0]] = info
+                newest = max(newest, info["mtime"])
+        if files:
+            out.append({"id": name, "mtime": newest, "files": files})
+    return out
+
+
+def _expand_runs(stem):
+    """Completed expansions for one source, newest first.
+    Layout: Books/Humanized/runs/<STEM>-<ts>.md (+ .pdf/.metrics.jsonl)."""
+    out = []
+    root = os.path.join(ROOT, "Books", "Humanized", "runs")
+    try:
+        names = sorted(os.listdir(root), reverse=True)
+    except OSError:
+        return out
+    for name in names:
+        if not (name.startswith(stem + "-") and name.endswith(".md")):
+            continue
+        base = name[:-3]
+        files = {"md": _finfo(os.path.join("Books", "Humanized", "runs", name))}
+        for ext, key in ((".pdf", "pdf"), (".metrics.jsonl", "metrics"),
+                         (".provenance.json", "provenance"),
+                         (".json", "report_json"), (".report.md", "report")):
+            cand = os.path.join("Books", "Humanized", "runs", base + ext)
+            info = _finfo(cand)
+            if info["exists"]:
+                files[key] = info
+        # Per-job report lands as EXPAND-<STEM>-<ts>.md/.json beside the output.
+        for ext, key in ((".md", "report"), (".json", "report_json")):
+            cand = os.path.join("Books", "Humanized", "runs",
+                                "EXPAND-" + base + ext)
+            info = _finfo(cand)
+            if info["exists"]:
+                files[key] = info
+        if files["md"]["exists"]:
+            out.append({"id": base, "mtime": files["md"]["mtime"],
+                        "files": files})
+    return out
 
 
 def books_launch(params):
@@ -685,6 +768,7 @@ def expand_status():
             "label": s["label"], "src": s["src"], "dst": s["dst"], "pdf": s["pdf"],
             "src_exists": exists, "src_size": size,
             "ckpt": ckpt, "output": dst, "pdf_out": pdf, "stale": stale,
+            "runs": _expand_runs(os.path.splitext(os.path.basename(s["dst"]))[0]),
         }
     return {"books": books,
             "default_model": EXPAND_DEFAULT_MODEL,
@@ -740,9 +824,16 @@ def _run_expand_job(job):
         env["EXPAND_URL"] = _ollama_base(p["backend"]) + "/api/generate"
         ckpt = os.path.join("Books/Humanized/.checkpoints",
                             os.path.splitext(os.path.basename(src["src"]))[0] + ".expand.json")
-        metrics = os.path.splitext(ckpt)[0] + ".metrics.jsonl"
+        run_ts = _run_stamp(started)
+        stem = os.path.splitext(os.path.basename(src["dst"]))[0]
+        dated_dst = os.path.join("Books", "Humanized", "runs", "%s-%s.md" % (stem, run_ts))
+        metrics = os.path.join("Books", "Humanized", "runs", "%s-%s.metrics.jsonl" % (stem, run_ts))
+        os.makedirs(os.path.join(ROOT, "Books", "Humanized", "runs"), exist_ok=True)
+        say("run file (never overwrites shipped books): " + dated_dst)
+        job["dst"] = dated_dst
+        job.setdefault("outputs", {})
         cmd = ["python3", "tools/expand_measured.py",
-               src["src"], src["dst"], ckpt, metrics]
+               src["src"], dated_dst, ckpt, metrics]
         say("$ EXPAND_MODEL=%s EXPAND_URL=%s %s" % (p["model"], env["EXPAND_URL"], " ".join(cmd)))
         t0 = time.time()
         try:
@@ -769,9 +860,9 @@ def _run_expand_job(job):
             return
         if p.get("pdf"):
             t0 = time.time()
-            say("$ python3 tools/render_humanized_pdf.py %s" % src["dst"])
+            say("$ python3 tools/render_humanized_pdf.py %s" % dated_dst)
             try:
-                r = subprocess.run(["python3", "tools/render_humanized_pdf.py", src["dst"]],
+                r = subprocess.run(["python3", "tools/render_humanized_pdf.py", dated_dst],
                                    cwd=ROOT, env=env, capture_output=True,
                                    text=True, timeout=2400)
                 tail = (r.stdout or "").strip().splitlines()[-4:]
@@ -783,17 +874,18 @@ def _run_expand_job(job):
             except Exception as e:
                 say("pdf failed: %s" % type(e).__name__)
                 job["steps"].append({"step": "pdf", "ok": False, "secs": 0})
-        if os.path.exists(os.path.join(ROOT, src["dst"])):
+        if os.path.exists(os.path.join(ROOT, dated_dst)):
             try:
                 pb = _power_backend()
                 r = subprocess.run(
                     ["python3", "tools/expand_report.py",
-                     "--src", src["src"], "--dst", src["dst"],
+                     "--src", src["src"], "--dst", dated_dst,
                      "--ckpt", ckpt, "--metrics", metrics,
                      "--model", p["model"], "--backend", p["backend"],
                      "--t-start", str(started),
                      "--t-end", str(time.time()),
-                     "--outdir", "Books/Humanized/.reports",
+                     "--outdir", "Books/Humanized/runs",
+                     "--tag", "EXPAND-" + os.path.splitext(os.path.basename(dated_dst))[0],
                      "--power-base", (pb or {}).get("url", "")],
                     cwd=ROOT, capture_output=True, text=True, timeout=300)
                 rep_path = (r.stdout or "").strip().splitlines()
@@ -808,6 +900,16 @@ def _run_expand_job(job):
                     say("report failed: " + (r.stderr or "")[-500:])
             except Exception as e:
                 say("report failed: %s" % type(e).__name__)
+        job["outputs"] = {
+            "md": _finfo(dated_dst),
+            "pdf": _finfo(os.path.splitext(dated_dst)[0] + ".pdf"),
+            "metrics": _finfo(metrics),
+        }
+        if job.get("report"):
+            for key in ("md", "json"):
+                rp = (job["report"] or {}).get(key, "")
+                if rp:
+                    job["outputs"]["report_" + key] = _finfo(rp)
         job["state"] = "done" if all(s["ok"] for s in job["steps"]) else "error"
     finally:
         job["finished_at"] = time.time()

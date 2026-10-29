@@ -48,7 +48,7 @@ MANDATORY OUTPUT REQUIREMENTS (non-negotiable):
 A short paraphrase without mathematics is a FAILED response."""
 
 
-EDITION_PAGE = "## About this edition (read this first)\n\nThis edition was **expanded section-by-section by `{model}`**\n(Ollama, temperature {temp}, no seed) through `{tool}`, whose gate checks length plus Definition/Theorem/Proof markers — **not truth, not schema validity, not duplication**. Sections that failed all retries were published best-effort. **No independent human has verified this output.**\nWorked examples that name IDs, validators, or environment variables that do not resolve in `data/` or `tools/` are **illustrative fiction, not this repository's schema**. The counsel/researcher voices are **editorial personas, not independent reviewers of this expansion**.\nMachine-readable provenance: `{sidecar}` — or see the per-job report in `Books/Humanized/.reports/`. Verify every claim against `data/` before relying on it.\n"
+EDITION_PAGE = "## About this edition (read this first)\n\nThis edition was **expanded section-by-section by `{model}`**\n(Ollama, temperature {temp}, no seed) through `{tool}`, whose gate checks length plus Definition/Theorem/Proof markers — **not truth, not schema validity, not duplication**. Sections that failed all retries were published best-effort. **No independent human has verified this output.**\nWorked examples that name IDs, validators, or environment variables that do not resolve in `data/` or `tools/` are **illustrative fiction, not this repository's schema**. The counsel/researcher voices are **editorial personas, not independent reviewers of this expansion**.\nMachine-readable provenance: `{sidecar}` — or see the per-job report in `Books/Humanized/runs/`. Verify every claim against `data/` before relying on it.\n"
 
 
 def atomic_sections(text):
@@ -169,7 +169,12 @@ def main(src, dst, ckpt, metrics):
     done["_meta"] = {"source_sha256": sha, "model": MODEL,
                       "prompt_version": PROMPT_VERSION}
     print(f"resuming: {len(done)} cached", flush=True)
-    METRICS_FP = open(metrics, "a", encoding="utf-8")
+    METRICS_FP = None
+    if metrics:
+        _mdir = os.path.dirname(metrics)
+        if _mdir:
+            os.makedirs(_mdir, exist_ok=True)
+        METRICS_FP = open(metrics, "a", encoding="utf-8")
     t_all = time.time()
     for i, s in enumerate(secs):
         if str(i) in done:
