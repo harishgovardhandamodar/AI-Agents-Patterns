@@ -339,9 +339,10 @@ _BOOK_LOCK = threading.Lock()
 def _finfo(rel):
     try:
         st = os.stat(os.path.join(ROOT, rel))
-        return {"exists": True, "mtime": st.st_mtime, "size": st.st_size}
+        return {"exists": True, "mtime": st.st_mtime, "size": st.st_size,
+                "path": rel}
     except OSError:
-        return {"exists": False, "mtime": 0, "size": 0}
+        return {"exists": False, "mtime": 0, "size": 0, "path": rel}
 
 
 def _landscape_collect():

@@ -21,10 +21,21 @@ const expandState = {
   booted: false
 };
 
-function expandOutCell(o) {
+function expandOutCell(o, href) {
   if (!o || !o.exists) return '<span class="muted">missing</span>';
-  return escHtml(booksFmtSize(o.size)) + ' <span class="muted small">' + escHtml(booksFmtTime(o.mtime)) + "</span>";
+  const label = escHtml(booksFmtSize(o.size)) + ' <span class="muted small">' + escHtml(booksFmtTime(o.mtime)) + "</span>";
+  if (href) return '<a href="' + escHtml(href) + '" target="_blank" rel="noopener">' + label + "</a>";
+  return label;
 }
+
+function expandPdfFor(source) {
+  const st = expandState.status;
+  const b = st && st.books && st.books[source];
+  if (b && b.pdf_out && b.pdf_out.exists && b.pdf) return b.pdf;
+  return null;
+}
+
+let expandReportMd = null;
 
 function expandJobHtml() {
   const j = expandState.job;
@@ -45,15 +56,25 @@ function expandJobHtml() {
       " — " + (s.ok ? "ok" : "FAILED") + " (" + escHtml(s.secs) + "s)</li>";
   }).join("");
   const log = (j.log || []).slice(-14).map(escHtml).join("\n");
+  const finished = !busy && j.state === "done";
+  const pdf = (!busy && j.params && j.params.source) ? expandPdfFor(j.params.source) : null;
   const rep = j.report && j.report.md
-    ? '<div class="muted small">Summary report (yield · quality · time · tokens · power): <a class="mono" href="' + escHtml(j.report.md) + '" target="_blank" rel="noopener">' + escHtml(j.report.md) + "</a></div>"
-    : "";
+    ? '<div class="bt-head-btns" style="margin:6px 0">' +
+      '<button class="btn sm" data-act="expandReportView">📄 View report</button>' +
+      (j.report.json ? ' <a class="btn sm" href="' + escHtml(j.report.json) + '" target="_blank" rel="noopener">JSON</a>' : "") +
+      (pdf ? ' <a class="btn sm" href="' + escHtml(pdf) + '" target="_blank" rel="noopener">📕 Open PDF</a>' : "") +
+      "</div>" +
+      '<div class="muted small mono">' + escHtml(j.report.md) + "</div>"
+    : (finished && pdf
+      ? '<div style="margin:6px 0"><a class="btn sm" href="' + escHtml(pdf) + '" target="_blank" rel="noopener">📕 Open PDF</a></div>'
+      : "");
   return '<div class="panel" style="margin-top:10px"><h3>Expansion job <span class="muted small mono">' +
     escHtml(j.id) + "</span> " + chip + "</h3>" + bar + rep +
     (busy ? '<div style="margin:6px 0"><button class="btn sm" data-act="expandCancel" data-args="' +
       dataArgs(j.id) + '">■ Cancel job</button></div>' : "") +
     (steps ? '<ul class="muted small">' + steps + "</ul>" : "") +
     (log ? '<pre class="mono small" style="max-height:220px;overflow:auto;white-space:pre-wrap">' + log + "</pre>" : "") +
+    '<div id="expandReport"></div>' +
     "</div>";
 }
 
@@ -89,8 +110,8 @@ function renderExpander() {
       : '<span class="muted">—</span>';
     return "<tr><td><b>" + escHtml(b.label) + "</b><br><span class=\"muted small mono\">" +
       escHtml(b.src) + "</span></td>" +
-      "<td>" + expandOutCell(b.output) + "</td>" +
-      "<td>" + expandOutCell(b.pdf_out) + "</td>" +
+      "<td>" + expandOutCell(b.output, b.dst) + "</td>" +
+      "<td>" + expandOutCell(b.pdf_out, b.pdf) + "</td>" +
       "<td>" + ckCell + "</td><td>" + stale + "</td></tr>";
   }).join("");
   root.innerHTML =
@@ -215,6 +236,28 @@ function expandCancel(jid) {
     showNotif(data && data.state ? ("Cancel: " + data.state) : ("Cancel failed: " + ((data && data.error) || "unknown")));
     expandPoll();
   }).catch(function () { showNotif("Cancel endpoint unreachable"); });
+}
+
+function expandReportView() {
+  const holder = document.getElementById("expandReport");
+  const j = expandState.job;
+  if (!holder || !j || !j.report || !j.report.md) return;
+  if (holder.dataset.shown === "1") { holder.innerHTML = ""; holder.dataset.shown = ""; return; }
+  holder.innerHTML = '<p class="muted small">Loading report…</p>';
+  fetch(j.report.md, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.text();
+  }).then(function (md) {
+    const html = (typeof mdRender === "function") ? mdRender(md) : "<pre>" + escHtml(md) + "</pre>";
+    holder.innerHTML = '<div class="panel" style="margin-top:8px"><div class="bt-head"><div><h3 style="margin:0">Job report</h3></div>' +
+      '<div class="bt-head-btns"><button class="btn sm" data-act="expandReportView">✕ Close</button>' +
+      (j.report.json ? ' <a class="btn sm" href="' + escHtml(j.report.json) + '" target="_blank" rel="noopener">Raw JSON</a>' : "") +
+      "</div></div>" + html + "</div>";
+    holder.dataset.shown = "1";
+    holder.scrollIntoView({ block: "nearest" });
+  }).catch(function (e) {
+    holder.innerHTML = '<p class="muted small">Could not load report (' + escHtml(String(e && e.message || e)) + ").</p>";
+  });
 }
 
 function expandRefresh() {  fetch("/api/expand/status").then(function (res) {

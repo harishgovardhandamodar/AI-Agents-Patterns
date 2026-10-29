@@ -37,9 +37,11 @@ function booksLandscapeLine(tid, land) {
     " scenarios · " + escHtml(land.cascades) + " cascades";
 }
 
-function booksOutCell(o) {
+function booksOutCell(o, href) {
   if (!o || !o.exists) return '<span class="muted">missing</span>';
-  return escHtml(booksFmtSize(o.size)) + ' <span class="muted small">' + escHtml(booksFmtTime(o.mtime)) + "</span>";
+  const label = escHtml(booksFmtSize(o.size)) + ' <span class="muted small">' + escHtml(booksFmtTime(o.mtime)) + "</span>";
+  if (href || (o && o.path)) return '<a href="' + escHtml(href || o.path) + '" target="_blank" rel="noopener">' + label + "</a>";
+  return label;
 }
 
 function booksJobHtml() {
