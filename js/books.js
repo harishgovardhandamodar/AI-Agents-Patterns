@@ -193,6 +193,7 @@ function initBooksTab() {
   if (typeof initExpand === "function") initExpand();
   if (typeof initPower === "function") initPower();
 }
+tabLoaders.books = function () { initBooksTab(); };
 
 function booksPollLatest() {
   fetch("/api/books/job").then(function (res) {
