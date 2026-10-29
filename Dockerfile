@@ -16,7 +16,9 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Copy only what the server actually serves.
+# Copy only what the server actually serves, plus the deterministic
+# build scripts (Bookshelf rebuilds; PDFs need node, which this image
+# intentionally omits — those steps report "node not on PATH" and skip).
 COPY serve.py    ./serve.py
 COPY index.html  ./index.html
 COPY sw.js       ./sw.js
@@ -24,6 +26,7 @@ COPY css         ./css
 COPY js          ./js
 COPY data        ./data
 COPY design      ./design
+COPY tools       ./tools
 
 # Run unprivileged.
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser

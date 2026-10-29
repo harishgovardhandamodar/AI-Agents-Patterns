@@ -61,6 +61,8 @@ Published on `0.0.0.0:${APP_PORT:-5175}`. It is reachable immediately from:
 
 This rides on the Tailscale already running on the host, so **no auth key is needed**. Change the port with `APP_PORT` in a `.env` file.
 
+Mutating endpoints (`/api/books/*`, `/api/expand/*`) accept same-origin browser traffic as-is; scripts and `curl` need the operator token printed at startup (`docker logs ai-agent-patterns | grep OPERATOR_TOKEN`, or set `OPERATOR_TOKEN` in `.env`).
+
 **Dedicated Tailscale node** (its own hostname and an HTTPS URL) via the sidecar pattern:
 
 ```bash

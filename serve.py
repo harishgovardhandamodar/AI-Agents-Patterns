@@ -1342,6 +1342,8 @@ if __name__ == "__main__":
         print(f"AI Agent Patterns & Guardrails → http://localhost:{PORT}")
         b = ", ".join("%s(%s)" % (x["name"], x["url"]) for x in _backend_list())
         print(f"LLM proxy: model={DEFAULT_MODEL} backends=[{b}]")
+        print("OPERATOR_TOKEN (for mutating /api/books/* and /api/expand/* "
+              "calls from non-browser clients):", OPERATOR_TOKEN, flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

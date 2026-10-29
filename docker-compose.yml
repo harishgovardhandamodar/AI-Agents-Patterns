@@ -26,6 +26,15 @@ services:
       - "0.0.0.0:${APP_PORT:-5175}:8080"
     environment:
       PORT: "8080"
+      # Bind all interfaces INSIDE the container: published ports DNAT to the
+      # container IP, so the loopback default would refuse LAN traffic.
+      # (Hostile networks are still gated per-request: same-origin browser
+      # traffic is exempt, everything else needs OPERATOR_TOKEN.)
+      HOST: "0.0.0.0"
+      # Operator token for mutating endpoints (/api/books/*, /api/expand/*)
+      # from non-browser clients. Empty = server generates one per boot and
+      # prints it: docker logs ai-agent-patterns | grep -i token
+      # OPERATOR_TOKEN: "put-a-long-random-secret-here"
       # Local reasoning model, reached server-side through the /api/llm proxy.
       # host.docker.internal resolves to the host via extra_hosts below.
       FOX_LLM_URL: "${FOX_LLM_URL:-http://host.docker.internal:8210}"
@@ -35,6 +44,11 @@ services:
       LLM_READ_TIMEOUT: "${LLM_READ_TIMEOUT:-600}"
       LLM_FIRST_TOKEN_TIMEOUT: "${LLM_FIRST_TOKEN_TIMEOUT:-60}"
       LLM_STALL_TIMEOUT: "${LLM_STALL_TIMEOUT:-45}"
+      # Model-expansion backend (Expander tab). The container has no local
+      # Ollama, so default to the axiom node; override for a host-side one.
+      EXPAND_MODEL: "${EXPAND_MODEL:-qwen3.8:latest}"
+      EXPAND_URL: "${EXPAND_URL:-http://100.101.3.115:11434/api/generate}"
+      AXIOM_OLLAMA_URL: "${AXIOM_OLLAMA_URL:-http://100.101.3.115:11434}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     read_only: true
