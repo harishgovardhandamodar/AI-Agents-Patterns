@@ -59,7 +59,10 @@ const browser = await puppeteer.launch({
   executablePath,
   headless: "new",
   protocolTimeout: 600_000,
-  args: ["--no-sandbox", "--disable-setuid-sandbox", "--font-render-hinting=none"],
+  args: ["--no-sandbox", "--disable-setuid-sandbox", "--font-render-hinting=none",
+    // Container-safe: /dev/shm defaults to 64MB (crashes render tabs) and
+    // the rootfs is read-only (crashpad cannot write its database).
+    "--disable-dev-shm-usage", "--disable-crashpad", "--disable-crash-reporter", "--no-crash-upload"],
 });
 
 async function die(message) {
