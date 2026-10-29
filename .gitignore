@@ -42,3 +42,7 @@ Books/Humanized/.axiom/*.tmp.html
 # (ephemeral; analyzed numbers live in COMPARISON-REPORT.md)
 Books/Humanized/.axiom/checkpoints/*.hw.jsonl
 *.hw.jsonl
+# live per-chunk token telemetry (regenerable via expand_measured.py;
+# commit deliberately with finished reports, never as live state)
+Books/Humanized/.checkpoints/*.metrics.jsonl
+Books/Humanized/.axiom/checkpoints/*.metrics.jsonl
