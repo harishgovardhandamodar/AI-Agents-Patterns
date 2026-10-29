@@ -65,13 +65,99 @@ def sanitize(html):
     return html
 
 
+def _shield(text):
+    """Replace fenced-code, inline-code and math spans with placeholders
+    so Markdown's backslash/emphasis passes can't corrupt TeX.
+
+    Python-Markdown means well but eats math: `\\{` becomes `{` (so
+    `\\left\\{` hits a non-delimiter and MathJax bakes "Missing or
+    unrecognized delimiter" into the PDF) and `_x_` subscripts become
+    `<em>` tags mid-equation. Shielding hands MathJax the exact source
+    bytes; lone currency `$` never matches a paired span and flows
+    through untouched, exactly as MathJax would pair it.
+    """
+    store = {}
+
+    def stash(s):
+        key = "ZXQSHIELD%04dQXZ" % len(store)
+        store[key] = s
+        return key
+
+    # HTML comments first: the edition header itself mentions ($/$$),
+    # which would otherwise open a bogus display-math span swallowing
+    # the rest of the chapter (and any placeholders already stashed).
+    # Comments are not MathJax text nodes, so verbatim restore is safe.
+    text = re.sub(r"<!--.*?-->", lambda m: stash(m.group(0)), text,
+                  flags=re.DOTALL)
+    # fenced code may contain $ _ \\ that are not math/markup
+    text = re.sub(r"```.*?```", lambda m: stash(m.group(0)), text,
+                  flags=re.DOTALL)
+    # inline code, same reason (single line only)
+    text = re.sub(r"`[^`\n]+`", lambda m: stash(m.group(0)), text)
+    # display math, then inline math; an escaped \\$ never opens/closes
+    text = re.sub(r"(?<!\\)\$\$.+?(?<!\\)\$\$",
+                  lambda m: stash(m.group(0)), text, flags=re.DOTALL)
+    text = re.sub(r"(?<!\\)\$(?!\$).+?(?<!\\)\$",
+                  lambda m: stash(m.group(0)), text)
+    return text, store
+
+
+def _unshield(html, store):
+    """Restore placeholders as pre-rendered HTML (code) or verbatim TeX.
+
+    Loops to a fixpoint: a stashed span can contain an earlier
+    placeholder (e.g. math around inline code), which a single pass
+    would leave behind as literal ZXQSHIELD text.
+    """
+    import html as _html
+
+    def fence_to_html(s):
+        m = re.match(r"```(\w*)\n(.*?)```$", s, flags=re.DOTALL)
+        lang, body = (m.group(1), m.group(2)) if m else ("", s)
+        cls = (f' class="language-{lang}"' if lang else "")
+        return "<pre><code%s>%s</code></pre>" % (
+            cls, _html.escape(body.rstrip("\n"), quote=False))
+
+    def one(h):
+        for key, orig in store.items():
+            if orig.startswith("```"):
+                h = h.replace(key, fence_to_html(orig))
+            elif orig.startswith("`"):
+                h = h.replace(
+                    key, "<code>%s</code>" % _html.escape(orig[1:-1],
+                                                          quote=False))
+            else:
+                h = h.replace(key, orig)
+        return h
+
+    for _ in range(5):
+        new = one(html)
+        if new == html:
+            break
+        html = new
+    # Restored fences are block elements: drop the <p> wrapper Markdown
+    # put around their placeholder so <pre> stays top-level (as the
+    # fenced_code extension used to emit it).
+    html = re.sub(r"<p>(<pre><code(?: class=\"language-\w+\")?>.*?</code></pre>)</p>",
+                  r"\1", html, flags=re.DOTALL)
+    return html
+
+
 def md_to_pdf(src, dst):
     from playwright.sync_api import sync_playwright
     text = open(src, encoding="utf-8").read()
-    # escape currency dollars so MathJax doesn't pair them as math
-    text = re.sub(r"(?<!\\)\$(?=\d)", r"\\$", text)
+    # Escape unambiguous currency dollars so MathJax doesn't pair them as
+    # math. ONLY thousands-grouped amounts ($50,000) and k-suffix ($60k) —
+    # the same definition tools/qa_books.py uses. A broad \$(?=digit) rule
+    # is wrong here: legitimate math opens with digits ($0.03$, $1-r_j$,
+    # $50 \times 2.5 = 125$) and escaping those breaks pairing for the rest
+    # of the paragraph, baking "unrecognized delimiter" errors into the PDF.
+    text = re.sub(r"\$(?=\d{1,3}(?:,\d{3})+(?:\.\d+)?)", r"\\$", text)
+    text = re.sub(r"\$(?=\d+k\b)", r"\\$", text)
+    text, shielded = _shield(text)
     html = markdown.markdown(text, extensions=["fenced_code", "tables",
                                               "toc", "sane_lists"])
+    html = _unshield(html, shielded)
     html = sanitize(html)
     if re.search(r"<script\b", html, re.IGNORECASE):
         raise RuntimeError("sanitizer left a <script> behind")
@@ -110,6 +196,22 @@ def md_to_pdf(src, dst):
                 raise RuntimeError("mermaid: " + pg.evaluate("window.__mermaidErr"))
             if pg.evaluate("window.__mathErr || null"):
                 raise RuntimeError("mathjax: " + pg.evaluate("window.__mathErr"))
+            # Startup resolving does NOT imply per-equation success: this
+            # vendored MathJax renders bad TeX as inline error text (no
+            # mjx-merror element — it formats the message into the SVG
+            # output) and keeps going. Fail loud instead of baking red
+            # error text into a shipped PDF. These phrases never appear as
+            # legitimate book prose (verified by grep over book/*.md).
+            body_text = pg.evaluate("document.body.innerText || ''")
+            errs = re.findall(
+                r"Missing or unrecognized delimiter[^\n]{0,80}"
+                r"|Undefined control sequence[^\n]{0,80}"
+                r"|Math input error[^\n]{0,80}", body_text)
+            if errs:
+                seen = sorted(set(e.strip() for e in errs))
+                raise RuntimeError(
+                    f"mathjax: {len(errs)} equation errors "
+                    f"({seen[0][:120]}...)")
             bad = [e for e in errors if "mermaid" in e.lower()
                    or "mathjax" in e.lower() or "mjax" in e.lower()]
             if bad:

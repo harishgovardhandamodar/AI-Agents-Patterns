@@ -131,3 +131,41 @@ Everything that decides whether a book ships — diagram fidelity (4 breaks in
 goes to the frontier author, 5-for-5 with zero leaks. Recommendation stands:
 frontier versions canonical; local outputs archived as high-recall raw
 material (`Books/Humanized/.axiom/` + `AXIOM-*.pdf`), never a replacement.
+## Regeneration (2026-10-29): same books, measured pipeline, solo
+
+All four small books were regenerated from scratch (checkpoints cleared)
+through `tools/expand_measured.py` — `qwen3.8:latest` on axiom, one book at
+a time, annotate-first prompt. Previous generation ran 4-way parallel under
+contention (~210–260 s/chunk); this one ran solo (~60 s/chunk, ~92 tok/s
+sustained). Per-job yield reports: `Books/Humanized/runs/EXPAND-*.md`.
+
+### Yield: previous (Oct 2026, unmeasured, parallel) vs current (measured, solo)
+
+| Book | Chars prev → curr | Ratio | D/T/P prev → curr | Mermaid | Wall | Egress tok |
+|---|---|---|---|---|---|---|
+| FIELD (37 ch) | 687,274 → 638,725 | 4.2x → 7.41x | 105/62/64 → 93/49/50 | 37 → 37 exact | 160 min → 38 min | 204,313 |
+| WORKFLOWS (56 ch) | 1,015,495 → 926,437 | 5.1x → 8.38x | 162/94/96 → 159/81/81 | 32 → 31 exact | 210 min → 58 min | 308,761 |
+| ROGUE (48 ch) | 834,373 → 823,882 | 4.0x → 5.39x | 129/70/74 → 129/69/69 | 25 → 24 (−1, as before) | 195 min → 52 min | 281,946 |
+| OPENSHELL (63 ch) | 1,186,902 → 1,084,025 | 5.0x → 6.92x | 175/107/107 → 175/89/91 | 27 → 26 exact | 219 min → 65 min | 338,304 |
+
+Retries: FIELD 1, WORKFLOWS 3, ROGUE 1, OPENSHELL 0. Unaccepted chunks: 0
+everywhere. Totals: 204 chunks, 3 h 33 min wall, 1,133,324 egress tokens.
+
+### Quality deltas
+
+- **Latex leaks:** 11–21 per book raw, all `\begin{cases}`-in-math — machine-fixed by `tools/clean_math.py` (FIELD 19, WORKFLOWS 10, ROGUE 12, OPENSHELL 13 blocks), 0 residual. Reports were refreshed after cleaning so they describe the final artifacts.
+- **Unpaired `$`:** 0 in WORKFLOWS/OPENSHELL (PASS). FIELD and ROGUE each show 1 — both are lone currency dollars in prose (`$50,000 purchase`, `$180 jacket`), the known benign class, not broken math.
+- **Mermaid:** exact on FIELD/WORKFLOWS/OPENSHELL (previous gen invented one extra each in WORKFLOWS/OPENSHELL). ROGUE drops one diagram (24/25) — same as previous gen.
+- **Formal density is lighter this time** (e.g. FIELD 307 → 192 total blocks) while prose volume is higher (ratios up 4–5x → 5.4–8.4x). Same contract, different trade: more explanation, fewer Definition/Theorem/Proof markers per kilobyte.
+
+### Renderer fix (same day)
+
+The fresh PDFs baked MathJax "Missing or unrecognized delimiter" errors
+(SELF-LEARNING-AGENTS pp 2/38/52/135, FIELD pp 22/112/121, WORKFLOWS pp
+28/59/175). Two compounding causes, both in `tools/render_humanized_pdf.py`:
+(1) the currency escape `\$ (?= \d)` destroyed legitimate digit-opening math
+(`$0.03$`, `$50 \times 2.5 = 125$`); (2) Python-Markdown rewrote TeX before
+MathJax saw it (`\{` → `{` breaks `\left\{`; `_x_` subscripts became `<em>`
+tags). Fixed by escaping only unambiguous currency (thousands/`k`-suffix,
+same definition `qa_books.py` uses) and shielding `$…$`/`$$…$$` spans from
+Markdown. All five PDFs re-rendered clean (fail-loud `mjx` error gate added).
