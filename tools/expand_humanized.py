@@ -100,6 +100,8 @@ def main(src, dst, ckpt):
     print(f"{src}: {len(secs)} chunks", flush=True)
     raw = open(src, encoding="utf-8").read()
     sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    if os.path.dirname(ckpt):
+        os.makedirs(os.path.dirname(ckpt), exist_ok=True)
     done = json.load(open(ckpt, encoding="utf-8")) if os.path.exists(ckpt) else {}
     meta = done.get("_meta")
     if meta and (meta.get("source_sha256") != sha or meta.get("model") != MODEL):

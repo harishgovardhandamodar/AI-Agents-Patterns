@@ -22,6 +22,10 @@ services:
       dockerfile: Dockerfile
     image: ai-agent-patterns:latest
     container_name: ai-agent-patterns
+    # Run as the host user so bind-mounted book/ and Books/ stay writable
+    # and outputs are host-owned (the image rootfs stays read-only and the
+    # process is still non-root).
+    user: "${UID:-1000}:${GID:-1000}"
     ports:
       - "0.0.0.0:${APP_PORT:-5175}:8080"
     environment:
@@ -51,6 +55,12 @@ services:
       AXIOM_OLLAMA_URL: "${AXIOM_OLLAMA_URL:-http://100.101.3.115:11434}"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    # Writable bind mounts: the image rootfs is read-only, and book builds
+    # + humanized expansions write into book/ and Books/. Mount the repo's
+    # dirs so outputs persist on the host and checkpoints survive restarts.
+    volumes:
+      - ./book:/app/book
+      - ./Books:/app/Books
     read_only: true
     tmpfs:
       - /tmp

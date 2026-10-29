@@ -557,7 +557,8 @@ def books_launch(params):
         jid = "%d-%d" % (int(time.time()), _BOOK_JOB_SEQ[0])
         job = {"id": jid, "state": "queued", "steps": [], "log": [],
                "params": {"targets": targets, "pdf": bool(params.get("pdf", True))},
-               "started_at": 0, "finished_at": 0, "cancel": False, "proc": None}
+               "started_at": 0, "finished_at": 0, "cancel": False, "proc": None,
+               "report": None}
         _BOOK_JOBS[jid] = job
         if len(_BOOK_JOBS) > 5:
             for old in sorted(_BOOK_JOBS)[:-5]:
@@ -736,10 +737,11 @@ def _run_expand_job(job):
         env = dict(os.environ)
         env["EXPAND_MODEL"] = p["model"]
         env["EXPAND_URL"] = _ollama_base(p["backend"]) + "/api/generate"
-        cmd = ["python3", "tools/expand_humanized.py",
-               src["src"], src["dst"],
-               os.path.join("Books/Humanized/.checkpoints",
-                            os.path.splitext(os.path.basename(src["src"]))[0] + ".expand.json")]
+        ckpt = os.path.join("Books/Humanized/.checkpoints",
+                            os.path.splitext(os.path.basename(src["src"]))[0] + ".expand.json")
+        metrics = os.path.splitext(ckpt)[0] + ".metrics.jsonl"
+        cmd = ["python3", "tools/expand_measured.py",
+               src["src"], src["dst"], ckpt, metrics]
         say("$ EXPAND_MODEL=%s EXPAND_URL=%s %s" % (p["model"], env["EXPAND_URL"], " ".join(cmd)))
         t0 = time.time()
         try:
@@ -780,6 +782,31 @@ def _run_expand_job(job):
             except Exception as e:
                 say("pdf failed: %s" % type(e).__name__)
                 job["steps"].append({"step": "pdf", "ok": False, "secs": 0})
+        if os.path.exists(os.path.join(ROOT, src["dst"])):
+            try:
+                pb = _power_backend()
+                r = subprocess.run(
+                    ["python3", "tools/expand_report.py",
+                     "--src", src["src"], "--dst", src["dst"],
+                     "--ckpt", ckpt, "--metrics", metrics,
+                     "--model", p["model"], "--backend", p["backend"],
+                     "--t-start", str(started),
+                     "--t-end", str(time.time()),
+                     "--outdir", "Books/Humanized/.reports",
+                     "--power-base", (pb or {}).get("url", "")],
+                    cwd=ROOT, capture_output=True, text=True, timeout=300)
+                rep_path = (r.stdout or "").strip().splitlines()
+                rep_path = rep_path[-1] if rep_path else ""
+                if r.returncode == 0 and rep_path:
+                    job["report"] = {
+                        "md": rep_path,
+                        "json": os.path.splitext(rep_path)[0] + ".json",
+                    }
+                    say("report: " + rep_path)
+                else:
+                    say("report failed: " + (r.stderr or "")[-500:])
+            except Exception as e:
+                say("report failed: %s" % type(e).__name__)
         job["state"] = "done" if all(s["ok"] for s in job["steps"]) else "error"
     finally:
         job["finished_at"] = time.time()
@@ -809,7 +836,8 @@ def expand_launch(params):
                "done": 0, "total": 0, "pid": 0,
                "params": {"source": source, "model": model, "backend": backend,
                           "pdf": bool(params.get("pdf", True))},
-               "started_at": 0, "finished_at": 0, "cancel": False, "proc": None}
+               "started_at": 0, "finished_at": 0, "cancel": False, "proc": None,
+               "report": None}
         _EXPAND_JOBS[jid] = job
         if len(_EXPAND_JOBS) > 5:
             for old in sorted(_EXPAND_JOBS)[:-5]:

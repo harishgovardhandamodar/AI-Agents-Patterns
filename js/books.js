@@ -54,8 +54,11 @@ function booksJobHtml() {
       " — " + (s.ok ? "ok" : "FAILED") + " (" + escHtml(s.secs) + "s)</li>";
   }).join("");
   const log = (j.log || []).slice(-14).map(escHtml).join("\n");
+  const rep = j.report && j.report.md
+    ? '<div class="muted small">Summary report: <a class="mono" href="' + escHtml(j.report.md) + '" target="_blank" rel="noopener">' + escHtml(j.report.md) + "</a></div>"
+    : "";
   return '<div class="panel" style="margin-top:10px"><h3>Build job <span class="muted small mono">' +
-    escHtml(j.id) + "</span> " + chip + "</h3>" +
+    escHtml(j.id) + "</span> " + chip + "</h3>" + rep +
     (busy ? '<div style="margin:6px 0"><button class="btn sm" data-act="booksCancel" data-args="' +
       dataArgs(j.id) + '">■ Cancel job</button></div>' : "") +
     (steps ? '<ul class="muted small">' + steps + "</ul>" : "") +
