@@ -231,7 +231,7 @@ SL_DIR = os.environ.get("SL_DIR", "/home/fox/WorkBook/self-learning-agents")
 
 
 # ------------------------------------------------------- bookshelf (books)
-# The six books are generated artifacts: tools/build_*.py read the catalog
+# The seven books are generated artifacts: tools/build_*.py read the catalog
 # (main, rogue) plus the sibling lab checkout (self) and emit Markdown +
 # print HTML; tools/render_pdf.mjs typesets the PDFs. The Bookshelf panel on
 # the Overview tab drives this pipeline: collect the landscape inventory,
@@ -328,6 +328,19 @@ BOOK_TARGETS = {
                     "tools/build_field_book.py", "tools/field_book_prose.py",
                     "tools/field_book_data.py", "tools/openshell_book_data.py",
                     "tools/workflows_book_data.py"],
+    },
+    "secure": {
+        "label": "Securing Agentic Systems",
+        "build": ["python3", "tools/build_secure_book.py"],
+        "pdf": ["node", "tools/render_pdf.mjs", "book/securing-agents.html",
+                "book/Securing-Agents.pdf", "Securing Agentic Systems"],
+        "md": "book/SECURING-AGENTS.md",
+        "html": "book/securing-agents.html",
+        "pdf_out": "book/Securing-Agents.pdf",
+        "sources": ["data/patterns.json", "data/scenarios.json",
+                    "data/cascades.json", "data/traces.json",
+                    "data/coverage.json", "data/security_incidents.json",
+                    "tools/build_secure_book.py"],
     },
 }
 
@@ -710,6 +723,10 @@ EXPAND_SOURCES = {
                 "src": "book/AGENTIC-PATTERNS-AND-GUARDRAILS.md",
                 "dst": "Books/Humanized/AGENTIC-PATTERNS-AND-GUARDRAILS.md",
                 "pdf": "Books/Humanized/AGENTIC-PATTERNS-AND-GUARDRAILS.pdf"},
+    "secure": {"label": "Securing Agentic Systems",
+               "src": "book/SECURING-AGENTS.md",
+               "dst": "Books/Humanized/SECURING-AGENTS.md",
+               "pdf": "Books/Humanized/SECURING-AGENTS.pdf"},
 }
 
 _EXPAND_JOBS = {}

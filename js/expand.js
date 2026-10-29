@@ -104,7 +104,7 @@ function renderExpander() {
     return;
   }
   const busy = expandState.job && (expandState.job.state === "queued" || expandState.job.state === "running");
-  const order = ["field", "workflows", "rogue", "openshell", "self", "agentic"];
+  const order = ["field", "workflows", "rogue", "openshell", "self", "agentic", "secure"];
   const srcOpts = order.filter(function (sid) { return st.books && st.books[sid]; }).map(function (sid) {
     const b = st.books[sid];
     const ck = b.ckpt || {};
