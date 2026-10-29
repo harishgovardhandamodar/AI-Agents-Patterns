@@ -48,6 +48,9 @@ MANDATORY OUTPUT REQUIREMENTS (non-negotiable):
 A short paraphrase without mathematics is a FAILED response."""
 
 
+EDITION_PAGE = "## About this edition (read this first)\n\nThis edition was **expanded section-by-section by `{model}`**\n(Ollama, temperature {temp}, no seed) through `{tool}`, whose gate checks length plus Definition/Theorem/Proof markers — **not truth, not schema validity, not duplication**. Sections that failed all retries were published best-effort. **No independent human has verified this output.**\nWorked examples that name IDs, validators, or environment variables that do not resolve in `data/` or `tools/` are **illustrative fiction, not this repository's schema**. The counsel/researcher voices are **editorial personas, not independent reviewers of this expansion**.\nMachine-readable provenance: `{sidecar}` — or see the per-job report in `Books/Humanized/.reports/`. Verify every claim against `data/` before relying on it.\n"
+
+
 def atomic_sections(text):
     idx = [m.start() for m in re.finditer(r"(?m)^(#{1,2} )", text)]
     return [text[i:j].strip() for i, j in zip(idx, idx[1:] + [len(text)])]
@@ -177,10 +180,15 @@ def main(src, dst, ckpt, metrics):
         print(f"  [{i + 1}/{len(secs)}] {len(s)}ch -> {len(done[str(i)])}ch in {time.time() - t0:.0f}s :: {s.splitlines()[0][:60]}", flush=True)
     METRICS_FP.close()
     out = "\n\n".join(done[str(i)] for i in range(len(secs)))
+    import datetime as _dt  # local import: keeps top-level deps untouched
+    edition = EDITION_PAGE.format(
+        model=MODEL, temp=0.7, tool="tools/expand_measured.py",
+        sidecar=os.path.splitext(dst)[0] + ".provenance.json",
+        date=_dt.date.today().isoformat())
     header = ("<!-- Expanded: %s (temp 0.7). Human-voiced explanations + formal math ($/$$). "
               "Proofs formalize chapter claims only; verify before relying on them. -->\n\n" % MODEL)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    open(dst, "w", encoding="utf-8").write(header + out.strip() + "\n")
+    open(dst, "w", encoding="utf-8").write(header + edition + "\n" + out.strip() + "\n")
     print(f"WROTE {dst} ({len(out)} chars) in {time.time() - t_all:.0f}s wall", flush=True)
 
 
