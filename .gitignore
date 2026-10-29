@@ -31,6 +31,9 @@ book/Self-Learning-Agents.pdf.outline-spec.json
 # local social/draft copy — personal, not part of the project.
 LINKEDIN-POST.md
 
+# stray render outputs at repo root (renderers always write under Books/)
+/*.pdf
+
 # humanized renderer scratch files (P0-6/P1-8 hygiene)
 Books/Humanized/*.tmp.html
 Books/Humanized/*.norazor.pdf
