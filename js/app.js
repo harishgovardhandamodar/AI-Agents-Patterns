@@ -18,7 +18,8 @@ const DESIGN_DOCS = [
   { id: "09-battle-bench", file: "design/09-battle-bench.md", title: "Battle Bench — Testing Agents", group: "Safety", answers: "How the catalog tests itself: cases, adapters, the oracle, the adversary" },
   { id: "10-rogue-agents", file: "design/10-rogue-agents.md", title: "Rogue Agents — Detection & Quarantine", group: "Safety", answers: "Simulated insider threat: six rogue archetypes, three detectors, the quarantine workflow, live fire" },
   { id: "11-self-learning-addon", file: "design/11-self-learning-addon.md", title: "Self-Learning Add-on — Bridging the Lab", group: "Architecture", answers: "The sibling lab on :8220: status bridge, concept map, and the data flow the supplement book is built from" },
-  { id: "12-research-graphs", file: "design/12-research-graphs.md", title: "Research Graphs — Self-Learning × RL", group: "Architecture", answers: "Two knowledge graphs, five shared concepts, cross-graph links, trails and collectors" }
+  { id: "12-research-graphs", file: "design/12-research-graphs.md", title: "Research Graphs — Self-Learning × RL", group: "Architecture", answers: "Two knowledge graphs, five shared concepts, cross-graph links, trails and collectors" },
+  { id: "13-generation-pipeline", file: "design/13-generation-pipeline.md", title: "Generation Pipeline — Research to Books", group: "Generation", answers: "Landscape to book in six stages, axiom/local orchestration, dated runs, gates" }
 ];
 
 /* ---------------- theme ---------------- */
