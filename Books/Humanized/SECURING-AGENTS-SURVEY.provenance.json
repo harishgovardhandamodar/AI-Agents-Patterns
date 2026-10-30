@@ -1,0 +1,13 @@
+{"edition": "Books/Humanized/SECURING-AGENTS-SURVEY.md",
+ "generated_at": "2026-10-30",
+ "generator": "hand-authored (Muse Spark 1.3 Contributor)",
+ "method": "hand-authored",
+ "model": null,
+ "note": "Companion survey to Securing Agentic Systems. All counts trace to data/*.json; all incidents trace to data/security_incidents.json. No independent review has been recorded.",
+ "prompt_version": null,
+ "reviewers": [],
+ "sections": "unreviewed",
+ "seed": null,
+ "source": "book/SECURING-AGENTS.md",
+ "source_sha256": "see book/SECURING-AGENTS.md at commit time",
+ "temperature": null}
