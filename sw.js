@@ -14,7 +14,7 @@
  * Bump VERSION whenever the shell changes; activate() drops older caches.
  * The precache list is kept in sync by test/data.test.mjs.
  */
-const VERSION = "aap-v22";
+const VERSION = "aap-v23";
 
 const PRECACHE = [
   "index.html",
@@ -77,6 +77,7 @@ const PRECACHE = [
   "design/11-self-learning-addon.md",
   "design/12-research-graphs.md",
   "design/13-generation-pipeline.md",
+  "design/14-operator-field-notes.md",
 ];
 
 /* Cache the *decoded* body: fetch() hands back a decompressed stream while

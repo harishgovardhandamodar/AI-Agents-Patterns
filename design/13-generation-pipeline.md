@@ -18,6 +18,19 @@ flowchart LR
 
 A stage never revises the previous stage's contract — it only implements it. If humanizing invents a fact, grounding rejects it at validation; if planning reorders the threat model, design re-approves it. The chain is sequential on purpose: each gate is cheaper than the incident its absence would cause.
 
+## 1a. Operator Field Notes (Continuous Input)
+
+Running alongside the chain is a second input: the operator's bench experiments and observations (`design/14-operator-field-notes.md`). Measured findings — solo versus contended throughput, renderer failure modes, model selection trials — enter grounding as calibrated facts and planning as constraints, the same way incident entries do. An observation with a date and a checkable outcome changes the pipeline; one without stays a diary entry.
+
+```mermaid
+flowchart LR
+    O[Field notes<br/>dated + checkable] --> G2[Grounding<br/>calibrated facts]
+    O --> P2[Planning<br/>constraints]
+    G2 --> H2[Humanizing<br/>tuned contract]
+    P2 --> H2
+```
+<!-- fig: Operator notes as a standing side-input -->
+
 ## 2. Grounding: Claims Must Resolve
 
 Grounding is the load-bearing stage. Every scenario, pattern, and incident ID referenced in backticks must resolve in `data/*.json`, checked mechanically at build time — the build fails otherwise. Counts are read from the catalog at build time, never typed. Dates, vectors, and statuses come from the incident register, where each entry carries confirmed, reported, or class status.
