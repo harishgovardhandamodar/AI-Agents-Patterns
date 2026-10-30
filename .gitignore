@@ -52,3 +52,4 @@ Books/Humanized/.axiom/checkpoints/*.metrics.jsonl
 # Books/Humanized/runs/<STEM>-<ts>.* (regenerable, never committed).
 book/runs/
 Books/Humanized/runs/
+Sample/An Illustrated Guide to AI Agents - Visual Intuition for Reasoning, Multimodal, and Diffusion LLMs.pdf
