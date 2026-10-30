@@ -218,10 +218,67 @@ function initBooks() {
   booksPollLatest();
 }
 
+const collectionsState = {
+  status: null,      /* GET /api/collections */
+  booted: false
+};
+
+function collectionsFileCell(f) {
+  if (!f || !f.exists) return '<span class="muted">missing</span>';
+  return '<a href="' + escHtml(f.path) + '" target="_blank" rel="noopener">' +
+    escHtml(booksFmtSize(f.size)) + '</a> <span class="muted small">' +
+    escHtml(booksFmtTime(f.mtime)) + "</span>";
+}
+
+function renderCollections() {
+  const root = el("collections");
+  if (!root) return;
+  const st = collectionsState.status;
+  if (!st) {
+    root.innerHTML = '<p class="muted small">Collections status unavailable (static host only — run <span class="mono">python3 serve.py</span> for live inventory).</p>';
+    return;
+  }
+  const order = ["omnibus", "survey", "policy"];
+  const rows = order.filter(function (cid) { return st.collections && st.collections[cid]; }).map(function (cid) {
+    const c = st.collections[cid];
+    const f = c.files || {};
+    return "<tr><td><b>" + escHtml(c.label) + "</b><br><span class=\"muted small\">" +
+      escHtml(c.desc || "") + "</span></td>" +
+      "<td>" + collectionsFileCell(f.md) + "</td>" +
+      "<td>" + collectionsFileCell(f.pdf) + "</td></tr>";
+  }).join("");
+  root.innerHTML =
+    '<p class="muted small" style="margin:0">Static compiled volumes and companion documents — no rebuild, no expansion, just the files.</p>' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Collection</th><th>Markdown</th><th>PDF</th></tr></thead>' +
+    "<tbody>" + rows + "</tbody></table></div>";
+}
+
+function collectionsRefresh() {
+  fetch("/api/collections").then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function (data) {
+    collectionsState.status = data;
+    renderCollections();
+  }).catch(function () {
+    collectionsState.status = null;
+    renderCollections();
+  });
+}
+
+function initCollections() {
+  if (!el("collections")) return;
+  if (collectionsState.booted) { renderCollections(); return; }
+  collectionsState.booted = true;
+  renderCollections();
+  collectionsRefresh();
+}
+
 function initBooksTab() {
   if (typeof initBooks === "function") initBooks();
   if (typeof initExpand === "function") initExpand();
   if (typeof initPower === "function") initPower();
+  if (typeof initCollections === "function") initCollections();
 }
 tabLoaders.books = function () { initBooksTab(); };
 

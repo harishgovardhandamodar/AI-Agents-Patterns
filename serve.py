@@ -29,6 +29,7 @@ Endpoints (all read-only proxies, no secrets, no auth):
     GET  /api/expand/models?backend= -> Ollama model list on axiom/local
     POST /api/expand/launch -> launch a background expansion ({source, model, backend, pdf})
     GET  /api/expand/job?id= -> expansion job state, progress and log tail
+    GET  /api/collections -> static compiled volumes + supplements inventory
     GET  /api/power?... -> relay to the axiom power observer (GPU+CPU watts,
                          energy + raw samples; ok:false when unreachable)
 
@@ -767,6 +768,34 @@ def _ckpt_info(src):
     return {"exists": True, "cached": cached, "path": os.path.relpath(ckpt, ROOT)}
 
 
+# ------------------------------------------------- collections (static)
+# Compiled volumes and companion documents. These are static build
+# artifacts, not pipeline targets: no rebuild, no expansion — just
+# existence, size and freshness for the Books tab Collections panel.
+COLLECTIONS = {
+    "omnibus": {"label": "The Agentic Systems Collection",
+                "desc": "Complete works: all 7 deterministic books, all 7 humanized editions, survey + policy. Assembled by tools/build_omnibus.py.",
+                "files": {"pdf": "Books/Collected/COMPLETE-WORKS.pdf",
+                          "md": "Books/Collected/COMPLETE-WORKS.md"}},
+    "survey": {"label": "Securing Agentic Systems: A Survey",
+               "desc": "Companion survey: taxonomy, layers, domains, detection, response, governance, open problems.",
+               "files": {"md": "Books/Humanized/SECURING-AGENTS-SURVEY.md",
+                         "pdf": "Books/Humanized/SECURING-AGENTS-SURVEY.pdf"}},
+    "policy": {"label": "Security and Privacy Policy of AI Agents",
+               "desc": "Governing policy: roles, data tiers, access, tool governance, logging, response, retention, audit.",
+               "files": {"md": "Books/Humanized/AI-AGENT-SECURITY-PRIVACY-POLICY.md",
+                         "pdf": "Books/Humanized/AI-AGENT-SECURITY-PRIVACY-POLICY.pdf"}},
+}
+
+
+def collections_status():
+    items = {}
+    for cid, c in COLLECTIONS.items():
+        items[cid] = {"label": c["label"], "desc": c["desc"],
+                      "files": {k: _finfo(v) for k, v in c["files"].items()}}
+    return {"collections": items, "time": time.time()}
+
+
 def expand_status():
     books = {}
     for sid, s in EXPAND_SOURCES.items():
@@ -1318,6 +1347,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             backend = (q.get("backend") or ["axiom"])[0][:16]
             return self._json(expand_models(backend))
+        if path == "/api/collections":
+            return self._json(collections_status())
         if path == "/api/expand/job":
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             jid = (q.get("id") or [""])[0][:64]
