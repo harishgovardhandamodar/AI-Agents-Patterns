@@ -122,6 +122,42 @@ test("server trigger endpoints and deployment are wired", () => {
   assert.ok(read("js/inspect.js").includes("api/inspect/launch"), "tab must call the launch endpoint");
   assert.ok(serve.includes('k != "proc"'), "inspect_job must project out the live Popen");
 });
+test("execution/model node selection is wired", () => {
+  const serve = read("serve.py");
+  for (const s of ["INSPECT_NODES", "exec_node", "model_node", "inspect_merge_run",
+      "_run_inspect_proxy", "_inspect_launch_remote", "inspect_model_env",
+      '"nodes"', "irFormExecNode", "irFormModelNode", "irRunPb"]) {
+    assert.ok(serve.includes(s) || read("js/inspect.js").includes(s), `missing ${s}`);
+  }
+  const out = execFileSync("python3", ["-c", [
+    "import os, sys",
+    "sys.path.insert(0, '.')",
+    "for k in ['INSPECT_NODE_DGX_URL','INSPECT_NODE_DGX_OLLAMA','INSPECT_NODE_DGX_TOKEN','AXIOM_LLM_URL','INSPECT_NODE_AXIOM_URL']:",
+    "    os.environ.pop(k, None)",
+    "os.environ['INSPECT_NODE_PROBE_TIMEOUT'] = '0.2'",
+    "import serve",
+    "assert 'error' in serve.inspect_launch({'playbook':'golden.py','exec_node':'nope'})",
+    "assert 'error' in serve.inspect_launch({'playbook':'golden.py','model_node':'nope'})",
+    "r = serve.inspect_launch({'playbook':'golden.py','model':'ollama/qwen3:8b','model_node':'dgx'})",
+    "assert 'error' in r and 'INSPECT_NODE_DGX_OLLAMA' in r['error'], r",
+    "r = serve.inspect_launch({'playbook':'golden.py','exec_node':'dgx'})",
+    "assert 'error' in r and 'INSPECT_NODE_DGX_URL' in r['error'], r",
+    "env, err = serve.inspect_model_env('ollama/qwen3:8b', 'axiom')",
+    "assert err is None and env.get('OLLAMA_HOST','').endswith(':11434'), (env, err)",
+    "env, err = serve.inspect_model_env('mockllm/model', 'dgx')",
+    "assert err is None and env == {}, (env, err)",
+    "import tempfile, json, os as _o",
+    "tmp = _o.path.join(tempfile.mkdtemp(), 'runs.json')",
+    "serve.inspect_merge_run({'id':'r1','created':'2026-01-01','task':'t','samples':[]}, tmp)",
+    "serve.inspect_merge_run({'id':'r2','created':'2026-01-02','task':'t','samples':[]}, tmp)",
+    "serve.inspect_merge_run({'id':'r1','created':'2026-01-01','task':'t2','samples':[]}, tmp)",
+    "doc = json.load(open(tmp))",
+    "assert [x['id'] for x in doc['runs']] == ['r1','r2'], doc",
+    "assert doc['runs'][0]['task'] == 't2'",
+    "print('node-selection-OK')",
+  ].join("\n")], { cwd: ROOT, encoding: "utf8" });
+  assert.match(out, /node-selection-OK/);
+});
 test("importer CLI works without the inspect_ai dependency", () => {
   const out = execFileSync("python3", ["tools/inspect_log_import.py", "--help"], {
     cwd: ROOT,

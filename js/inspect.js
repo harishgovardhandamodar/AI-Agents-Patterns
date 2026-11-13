@@ -20,7 +20,7 @@ const irState = {
   sample: -1,        /* selected sample index within the run (-1 = none) */
   view: "runs",      /* main view: runs | playbooks */
   pb: null,          /* expanded playbook file in the playbooks view */
-  form: { model: "", solver: "", limit: "" },  /* launch form (display-only until Run) */
+  form: { model: "", solver: "", limit: "", exec_node: "local", model_node: "local" },  /* launch form (display-only until Run) */
   server: null,      /* /api/inspect/status (null = unreachable / not fetched) */
   liveRuns: null,    /* /api/inspect/runs doc (null = use baked dataset) */
   jobId: null,       /* followed eval job */
@@ -166,6 +166,29 @@ function irFormModel(v) { irState.form.model = String(v || ""); }
 function irFormSolver(v) { irState.form.solver = String(v || ""); }
 function irFormLimit(v) { irState.form.limit = String(v || ""); }
 
+function irNodes() {
+  const st = irState.server;
+  if (st && Array.isArray(st.nodes) && st.nodes.length) return st.nodes;
+  return [{ id: "local", label: "Dashboard host (this server)",
+            exec: "local", exec_configured: true, exec_reachable: true,
+            model_ollama: "", model_openai: "" }];
+}
+
+function irNodeById(id) {
+  return irNodes().filter(n => n.id === id)[0] || irNodes()[0];
+}
+
+function irNodeChip(n) {
+  if (n.id === "local") return '<span class="chip ok">local</span>';
+  if (!n.exec_configured) return '<span class="chip">' + escHtml(n.label) + " · not configured</span>";
+  if (n.exec_reachable === true) return '<span class="chip ok">' + escHtml(n.label) + " · reachable</span>";
+  if (n.exec_reachable === false) return '<span class="chip risk">' + escHtml(n.label) + " · unreachable</span>";
+  return '<span class="chip">' + escHtml(n.label) + "</span>";
+}
+
+function irFormExecNode(v) { irState.form.exec_node = String(v || "local"); }
+function irFormModelNode(v) { irState.form.model_node = String(v || "local"); }
+
 async function irRunPb(file, task) {
   const st = irState.server;
   if (!st || !st.available) {
@@ -176,7 +199,8 @@ async function irRunPb(file, task) {
   const body = {
     playbook: file, task: task || "",
     model: (f.model || st.default_model || "mockllm/model").trim(),
-    solver: f.solver || "", limit: parseInt(f.limit || "0", 10) || 0
+    solver: f.solver || "", limit: parseInt(f.limit || "0", 10) || 0,
+    exec_node: f.exec_node || "local", model_node: f.model_node || "local"
   };
   let res = null;
   try {
@@ -242,6 +266,8 @@ function irJobHtml(job) {
   const p = job.params || {};
   return '<div class="dp-kvlist">' +
     '<div class="dp-kv"><dt>Job</dt><dd class="mono">' + escHtml(String(job.id || irState.jobId || "?")) + "</dd></div>" +
+    (p.exec_node && p.exec_node !== "local" ? '<div class="dp-kv"><dt>Exec node</dt><dd class="mono">' + escHtml(String(p.exec_node)) + (p.remote_job ? " · remote job " + escHtml(String(p.remote_job)) : "") + "</dd></div>" : "") +
+    (p.model_node && p.model_node !== "local" ? '<div class="dp-kv"><dt>Model node</dt><dd class="mono">' + escHtml(String(p.model_node)) + "</dd></div>" : "") +
     '<div class="dp-kv"><dt>State</dt><dd><span class="chip' + (job.state === "done" ? " ok" : active ? "" : " risk") + '">' + escHtml(String(job.state)) + "</span></dd></div>" +
     (p.cmd ? '<div class="dp-kv"><dt>Command</dt><dd class="mono">' + escHtml(p.cmd.join(" ")).slice(0, 220) + "</dd></div>" : "") +
     (job.run ? '<div class="dp-kv"><dt>Imported run</dt><dd class="mono">' + escHtml(String(job.run)) + "</dd></div>" : "") +
@@ -283,7 +309,8 @@ function irPlaybooksView() {
       "</div>";
   }).join("");
 
-  return '<div class="panel"><h3>Eval backend</h3><div style="margin-bottom:8px">' + statusLine + "</div>" +
+  return '<div class="panel"><h3>Eval backend</h3><div style="margin-bottom:8px">' + statusLine + " " +
+    irNodes().map(irNodeChip).join(" ") + "</div>" +
     '<div class="ir-form">' +
     '<label>Model<br><input id="irModel" class="input sm" style="max-width:280px" value="' + escHtml(f.model || (st && st.default_model) || "mockllm/model") +
     '" data-input="irFormModel" data-first="value" placeholder="mockllm/model"></label> ' +
@@ -292,7 +319,16 @@ function irPlaybooksView() {
       '<option value="' + s + '"' + (f.solver === s ? " selected" : "") + ">" + (s || "playbook default") + "</option>").join("") +
     "</select></label> " +
     '<label>Samples<br><input id="irLimit" class="input sm" type="number" min="0" max="1000" style="max-width:90px" value="' + escHtml(f.limit) +
-    '" data-input="irFormLimit" data-first="value" placeholder="all"></label>' +
+    '" data-input="irFormLimit" data-first="value" placeholder="all"></label><br>' +
+    '<label>Execute on<br><select id="irExecNode" class="input sm" data-change="irFormExecNode" data-first="value">' +
+    irNodes().filter(n => n.id === "local" || n.exec_configured).map(n =>
+      '<option value="' + escHtml(n.id) + '"' + (f.exec_node === n.id ? " selected" : "") + ">" + escHtml(n.label) + "</option>").join("") +
+    "</select></label> " +
+    '<label>Model on<br><select id="irModelNode" class="input sm" data-change="irFormModelNode" data-first="value">' +
+    irNodes().map(n =>
+      '<option value="' + escHtml(n.id) + '"' + (f.model_node === n.id ? " selected" : "") + ">" + escHtml(n.label) + "</option>").join("") +
+    "</select></label> " +
+    '<span class="muted small">model routing applies to <span class="mono">ollama/…</span> ids (sets <span class="mono">OLLAMA_HOST</span>); other providers use their own env.</span>' +
     "</div>" +
     (avail ? "" : "<p class='muted small'>Triggering needs the server (serve.py) with the inspect CLI installed — otherwise run the playbooks locally and import the logs:</p><pre class='mono small'>inspect eval inspect_harness/playbooks/scenarios.py --model openai/gpt-5\npython3 tools/inspect_log_import.py logs/*.eval</pre>") +
     "</div>" +

@@ -31,7 +31,7 @@ Endpoints (all read-only proxies, no secrets, no auth):
     GET  /api/expand/job?id= -> expansion job state, progress and log tail
     GET  /api/collections -> static compiled volumes + supplements inventory
     GET  /api/inspect/status -> playbook inventory + eval backend + recent logs
-    POST /api/inspect/launch -> run a playbook ({playbook, task, model, solver, limit})
+    POST /api/inspect/launch -> run a playbook ({playbook, task, model, solver, limit, exec_node, model_node})
     GET  /api/inspect/job?id= -> eval job state and log tail
     GET  /api/inspect/runs -> imported run dataset (logs/ copy, else baked data)
     GET  /api/power?... -> relay to the axiom power observer (GPU+CPU watts,
@@ -68,6 +68,14 @@ import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
+
+try:
+    import mimetypes as _mime
+    _mime.add_type("application/vnd.openxmlformats-officedocument.presentationml.presentation", ".pptx")
+    _mime.add_type("application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".docx")
+except Exception:
+    pass
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5175
 # Bind host. Default is loopback-only: the book/expand endpoints launch
@@ -712,6 +720,103 @@ INSPECT_RUNS_FILE = os.path.join(INSPECT_LOG_DIR, "inspect_runs.json")
 INSPECT_SOLVERS = ("pattern_baseline", "pattern_react")
 INSPECT_DEFAULT_MODEL = os.environ.get("INSPECT_MODEL", "mockllm/model")
 
+# Execution + model nodes for playbook launches. Both axes are global
+# Tailscale names: the same URLs work from any node, so a remote executor
+# applies the same model mapping. "local" is always this server.
+#   exec: where `inspect eval` runs. Remote entries proxy to that node's
+#     own /api/inspect/* endpoints (same image: endpoints + importer +
+#     inspect_ai) using its operator token; the finished run is merged back
+#     here, so the tab shows it with no manual import. Empty URL = hidden.
+#   model: which node's model serves inference. For `ollama/<model>` ids the
+#     launch sets OLLAMA_HOST to that node's Ollama; for `openai/<model>`
+#     ids it sets OPENAI_BASE_URL when a base is configured (key defaults
+#     to "ollama", which Ollama-compatible servers ignore). Anything else
+#     (mockllm, other providers) is unaffected — env passes through.
+_AXIOM_LLM = os.environ.get("AXIOM_LLM_URL", "http://100.101.3.115:8210").strip()
+INSPECT_NODES = {
+    "local": {
+        "label": "Dashboard host (this server)",
+        "exec_url": None,
+        "token": "",
+        "ollama": os.environ.get("INSPECT_NODE_LOCAL_OLLAMA", "http://127.0.0.1:11434"),
+        "openai_base": os.environ.get("INSPECT_NODE_LOCAL_OPENAI_BASE", ""),
+        "openai_key": os.environ.get("INSPECT_NODE_LOCAL_OPENAI_KEY", ""),
+    },
+    "axiom": {
+        "label": "axiom (Tailscale dual-GPU)",
+        "exec_url": os.environ.get("INSPECT_NODE_AXIOM_URL", "http://100.101.3.115:5175"),
+        "token": os.environ.get("INSPECT_NODE_AXIOM_TOKEN", ""),
+        "ollama": os.environ.get("INSPECT_NODE_AXIOM_OLLAMA",
+                                 os.environ.get("AXIOM_OLLAMA_URL", "http://100.101.3.115:11434")),
+        "openai_base": os.environ.get("INSPECT_NODE_AXIOM_OPENAI_BASE",
+                                      (_AXIOM_LLM.rstrip("/") + "/v1") if _AXIOM_LLM else ""),
+        "openai_key": os.environ.get("INSPECT_NODE_AXIOM_OPENAI_KEY", ""),
+    },
+    "dgx": {
+        "label": "axiom-dgx (Tailscale)",
+        "exec_url": os.environ.get("INSPECT_NODE_DGX_URL", ""),
+        "token": os.environ.get("INSPECT_NODE_DGX_TOKEN", ""),
+        "ollama": os.environ.get("INSPECT_NODE_DGX_OLLAMA", ""),
+        "openai_base": os.environ.get("INSPECT_NODE_DGX_OPENAI_BASE", ""),
+        "openai_key": os.environ.get("INSPECT_NODE_DGX_OPENAI_KEY", ""),
+    },
+}
+INSPECT_NODE_PROBE_TIMEOUT = float(os.environ.get("INSPECT_NODE_PROBE_TIMEOUT", "2") or 2)
+
+
+def _http_json(url, payload, headers=None, timeout=10):
+    """Minimal JSON client (GET when payload is None, else POST)."""
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=dict(headers or {}),
+                                 method="POST" if data is not None else "GET")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8") or "{}")
+
+
+def _inspect_probe(node):
+    try:
+        doc = _http_json(node["exec_url"].rstrip("/") + "/api/inspect/status",
+                         None, None, timeout=INSPECT_NODE_PROBE_TIMEOUT)
+        return bool(isinstance(doc, dict) and doc.get("playbooks") is not None)
+    except Exception:
+        return False
+
+
+def inspect_nodes_status():
+    out = []
+    probes = []
+    for nid, n in INSPECT_NODES.items():
+        item = {"id": nid, "label": n["label"],
+                "exec": "local" if not n.get("exec_url") else n["exec_url"],
+                "exec_configured": True if nid == "local" else bool(n.get("exec_url")),
+                "exec_reachable": True if nid == "local" else None,
+                "model_ollama": n.get("ollama") or "",
+                "model_openai": n.get("openai_base") or ""}
+        out.append(item)
+        if nid != "local" and n.get("exec_url"):
+            t = threading.Thread(target=lambda it=item, nd=n: it.update(
+                {"exec_reachable": _inspect_probe(nd)}), daemon=True)
+            probes.append(t)
+            t.start()
+    for t in probes:
+        t.join(timeout=INSPECT_NODE_PROBE_TIMEOUT + 1.5)
+    return out
+
+
+def inspect_model_env(model, node_id):
+    """Env overrides routing inference to a node. Returns (env, error)."""
+    n = INSPECT_NODES[node_id]
+    if model.startswith("ollama/"):
+        if not n.get("ollama"):
+            return None, ("no Ollama URL for node %s (set INSPECT_NODE_%s_OLLAMA)"
+                          % (node_id, node_id.upper()))
+        return {"OLLAMA_HOST": n["ollama"]}, None
+    if model.startswith("openai/") and n.get("openai_base"):
+        env = {"OPENAI_BASE_URL": n["openai_base"],
+               "OPENAI_API_KEY": n.get("openai_key") or os.environ.get("OPENAI_API_KEY", "ollama")}
+        return env, None
+    return {}, None
+
 _INSPECT_JOBS = {}
 _INSPECT_JOB_SEQ = [0]
 _INSPECT_LOCK = threading.Lock()
@@ -757,6 +862,7 @@ def inspect_status():
     man = _inspect_manifest()
     return {"available": bool(exe), "inspect": exe or "not on PATH",
             "default_model": INSPECT_DEFAULT_MODEL,
+            "nodes": inspect_nodes_status(),
             "playbooks": [{"file": p.get("file"), "kind": p.get("kind"),
                            "title": p.get("title"),
                            "task_count": p.get("task_count", 0)}
@@ -798,6 +904,18 @@ def inspect_launch(params):
         return {"error": "limit must be an integer"}
     if limit < 0 or limit > 1000:
         return {"error": "limit must be 0..1000 (0 = all samples)"}
+    exec_node = str(params.get("exec_node", "") or "local")[:16]
+    model_node = str(params.get("model_node", "") or "local")[:16]
+    if exec_node not in INSPECT_NODES:
+        return {"error": "unknown exec node (local, axiom, dgx)"}
+    if model_node not in INSPECT_NODES:
+        return {"error": "unknown model node (local, axiom, dgx)"}
+    model_env, model_err = inspect_model_env(model, model_node)
+    if model_err:
+        return {"error": model_err}
+    if exec_node != "local":
+        return _inspect_launch_remote(playbook, task, model, solver, limit,
+                                      exec_node, model_node, model_env)
     exe = _shutil.which("inspect")
     if not exe:
         return {"error": "inspect CLI not on PATH (pip install -r inspect_harness/requirements.txt)"}
@@ -817,7 +935,8 @@ def inspect_launch(params):
         job = {"id": jid, "state": "queued", "steps": [], "log": [],
                "params": {"playbook": playbook, "task": task or None, "model": model,
                           "solver": solver or None, "limit": limit or None,
-                          "cmd": cmd},
+                          "exec_node": "local", "model_node": model_node,
+                          "env": model_env, "cmd": cmd},
                "started_at": 0, "finished_at": 0, "cancel": False,
                "proc": None, "run": None}
         _INSPECT_JOBS[jid] = job
@@ -848,8 +967,12 @@ def _run_inspect_job(job):
 
     try:
         say("$ %s" % " ".join(job["params"]["cmd"]))
+        if job["params"].get("env"):
+            say("model routing: %s" % json.dumps(job["params"]["env"]))
         try:
-            proc = subprocess.Popen(job["params"]["cmd"], cwd=ROOT,
+            env = dict(os.environ)
+            env.update(job["params"].get("env", {}) or {})
+            proc = subprocess.Popen(job["params"]["cmd"], cwd=ROOT, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                     text=True)
             job["proc"] = proc
@@ -926,6 +1049,169 @@ def inspect_cancel(jid):
         except Exception:
             pass
     return {"job": job["id"], "state": "cancelling"}
+
+
+def _inspect_launch_remote(playbook, task, model, solver, limit,
+                             exec_node, model_node, model_env):
+    """Run the eval on another node via its own /api/inspect/* endpoints.
+
+    The remote executes locally there (exec_node is forced to local: no
+    proxy chains) with the same global model mapping; its finished run is
+    merged back here so the tab shows it with no manual import.
+    """
+    node = INSPECT_NODES[exec_node]
+    base = (node.get("exec_url") or "").rstrip("/")
+    if not base:
+        return {"error": "node %s has no exec URL (set INSPECT_NODE_%s_URL)"
+                % (exec_node, exec_node.upper())}
+    headers = {"Content-Type": "application/json"}
+    if node.get("token"):
+        headers["Authorization"] = "Bearer " + node["token"]
+    try:
+        st = _http_json(base + "/api/inspect/status", None, None, timeout=5)
+        if not isinstance(st, dict) or not st.get("available"):
+            return {"error": "node %s unreachable or has no inspect backend (%s)"
+                    % (exec_node, base)}
+    except Exception as e:
+        return {"error": "node %s unreachable at %s (%s) — is serve.py running there?"
+                % (exec_node, base, e)}
+    body = {"playbook": playbook, "task": task, "model": model, "solver": solver,
+            "limit": limit, "exec_node": "local", "model_node": model_node}
+    try:
+        res = _http_json(base + "/api/inspect/launch", body, headers, timeout=30)
+    except Exception as e:
+        return {"error": "node %s refused the launch (%s)" % (exec_node, e)}
+    if not isinstance(res, dict) or (res.get("error") and not res.get("busy")) or not res.get("job"):
+        return {"error": "node %s: %s" % (exec_node, (res or {}).get("error", "launch failed"))}
+    if res.get("busy"):
+        return {"job": res["job"], "busy": True,
+                "note": "node %s already has an eval running" % exec_node}
+    with _INSPECT_LOCK:
+        _INSPECT_JOB_SEQ[0] += 1
+        jid = "%d-%d" % (int(time.time()), _INSPECT_JOB_SEQ[0])
+        job = {"id": jid, "state": "queued", "mode": "proxy", "steps": [], "log": [],
+               "params": {"playbook": playbook, "task": task or None, "model": model,
+                          "solver": solver or None, "limit": limit or None,
+                          "exec_node": exec_node, "model_node": model_node,
+                          "remote_url": base, "remote_job": res["job"],
+                          "remote_token": node.get("token") or None,
+                          "cmd": ["POST", base + "/api/inspect/launch"]},
+               "started_at": 0, "finished_at": 0, "cancel": False,
+               "proc": None, "run": None}
+        _INSPECT_JOBS[jid] = job
+        if len(_INSPECT_JOBS) > 5:
+            for old in sorted(_INSPECT_JOBS)[:-5]:
+                del _INSPECT_JOBS[old]
+    threading.Thread(target=_run_inspect_proxy, args=(job,), daemon=True).start()
+    return {"job": jid, "state": "queued", "params": job["params"]}
+
+
+def _run_inspect_proxy(job):
+    started = time.time()
+    job["state"] = "running"
+    job["started_at"] = started
+    log = job["log"]
+
+    def say(line):
+        log.append(line)
+        del log[:-60]
+
+    p = job["params"]
+    base = p["remote_url"]
+    rjid = p["remote_job"]
+    headers = {"Content-Type": "application/json"}
+    if p.get("remote_token"):
+        headers["Authorization"] = "Bearer " + p["remote_token"]
+    say("proxying to %s job %s" % (p["exec_node"], rjid))
+    errs = 0
+    try:
+        while True:
+            if job.get("cancel"):
+                try:
+                    _http_json(base + "/api/inspect/cancel", {"job": rjid},
+                               headers, timeout=10)
+                except Exception:
+                    pass
+                job["state"] = "cancelled"
+                say("cancelled by operator (forwarded to %s)" % p["exec_node"])
+                return
+            try:
+                rj = _http_json(base + "/api/inspect/job?id=" + urllib.parse.quote(rjid or ""),
+                                None, headers, timeout=15)
+                errs = 0
+            except Exception as e:
+                errs += 1
+                say("remote poll failed (%d/3): %s" % (errs, e))
+                if errs >= 3:
+                    job["state"] = "failed"
+                    say("node %s unreachable; giving up" % p["exec_node"])
+                    return
+                time.sleep(5)
+                continue
+            if not isinstance(rj, dict) or "error" in rj:
+                job["state"] = "failed"
+                say("remote job error: %s" % ((rj or {}).get("error", rj)))
+                return
+            log[:] = ["[remote] " + str(l) for l in (rj.get("log") or [])[-60:]]
+            rs = rj.get("state")
+            if rs not in ("queued", "running", "cancelling"):
+                if rs == "done" and rj.get("run"):
+                    run = _fetch_remote_run(base, rj["run"], headers)
+                    if run is None:
+                        job["state"] = "failed"
+                        say("remote done but its run could not be fetched")
+                        return
+                    rid = inspect_merge_run(run)
+                    job["run"] = rid
+                    job["state"] = "done"
+                    job["steps"].append({"step": "proxy+import", "ok": True,
+                                         "secs": round(time.time() - started, 1)})
+                    say("done: run %s imported from %s" % (rid, p["exec_node"]))
+                else:
+                    job["state"] = rs if rs in ("failed", "cancelled") else "failed"
+                    say("remote job %s" % (rs or "in unknown state"))
+                return
+            time.sleep(2)
+    finally:
+        job["finished_at"] = time.time()
+
+
+def _fetch_remote_run(base, run_id, headers):
+    try:
+        doc = _http_json(base + "/api/inspect/runs", None, headers, timeout=30)
+    except Exception:
+        return None
+    for r in (doc.get("runs") or []):
+        if r.get("id") == run_id:
+            return r
+    return None
+
+
+def inspect_merge_run(run, out=None):
+    """Merge one normalized run record into the local dataset (by id)."""
+    out = out or INSPECT_RUNS_FILE
+    doc = {"version": 1, "runs": []}
+    try:
+        if os.path.exists(out):
+            with open(out, encoding="utf-8") as f:
+                loaded = json.load(f)
+            if isinstance(loaded, dict) and isinstance(loaded.get("runs"), list):
+                doc = loaded
+    except Exception:
+        pass
+    runs = [r for r in doc.get("runs", []) if r.get("id") != run.get("id")] + [run]
+    runs.sort(key=lambda r: (r.get("created", ""), r.get("id", "")))
+    d = os.path.dirname(out)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({"version": 1,
+                   "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "generator": "serve.py inspect proxy",
+                   "runs": runs},
+                  f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    return run.get("id")
 
 
 def inspect_job(jid):

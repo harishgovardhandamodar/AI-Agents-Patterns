@@ -64,10 +64,16 @@ run, so campaigns accumulate as history.
 
 The dashboard tab can also **trigger runs itself** (Labs → Inspect Runs →
 Playbooks): pick a playbook/task, model, solver and sample limit, press Run.
-The server runs `inspect eval` as a background job (`/api/inspect/launch`,
-same operator-token gate as the book builders) and auto-imports the finished
-log, so the run appears with no manual step. Same CLI as above works without
-the server; `INSPECT_MODEL` sets the server default (else `mockllm/model`).
+Two selectors choose **where the eval runs** (dashboard host, axiom,
+axiom-dgx — remote nodes run the same server image and the launch is
+proxied to their `/api/inspect/*`) and **which node serves the model**
+(`OLLAMA_HOST` for `ollama/…` ids). The server runs `inspect eval` as a
+background job (`/api/inspect/launch`, same operator-token gate as the book
+builders) and auto-imports the finished log, so the run appears with no
+manual step. Same CLI as above works without the server; `INSPECT_MODEL`
+sets the server default (else `mockllm/model`). Node addresses, tokens and
+Ollama URLs are env-configured — see `.env.example`
+(`INSPECT_NODE_AXIOM_URL`, `INSPECT_NODE_DGX_URL`, …).
 
 ## How it maps to the catalog
 
