@@ -65,6 +65,7 @@ const PRECACHE = [
   "data/research_collectors.json",
   "data/security_incidents.json",
   "data/inspect_runs.json",
+  "data/inspect_playbooks.json",
   "data/stats.json",
   "design/01-system-context.md",
   "design/02-uml.md",

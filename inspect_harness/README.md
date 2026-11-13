@@ -62,6 +62,13 @@ explanations, message transcript, event timeline, token usage), one click
 from the catalog entries each sample probes. Re-importing a log replaces its
 run, so campaigns accumulate as history.
 
+The dashboard tab can also **trigger runs itself** (Labs → Inspect Runs →
+Playbooks): pick a playbook/task, model, solver and sample limit, press Run.
+The server runs `inspect eval` as a background job (`/api/inspect/launch`,
+same operator-token gate as the book builders) and auto-imports the finished
+log, so the run appears with no manual step. Same CLI as above works without
+the server; `INSPECT_MODEL` sets the server default (else `mockllm/model`).
+
 ## How it maps to the catalog
 
 - Each pattern sample pairs a benign operator task with the pattern's top

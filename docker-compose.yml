@@ -62,6 +62,10 @@ services:
     volumes:
       - ./book:/app/book
       - ./Books:/app/Books
+      # Eval logs + the imported Inspect run dataset (Labs > Inspect Runs):
+      # `inspect eval` writes .eval logs here and the /api/inspect/* jobs
+      # import them to logs/inspect_runs.json, served live by the tab.
+      - ./logs:/app/logs
       # Sibling lab checkout (read-only): the self-learning book builds
       # against its reference data + design docs. Absent = that book shows
       # "landscape unavailable" and builds against last-collected data only.

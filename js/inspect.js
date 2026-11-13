@@ -17,11 +17,40 @@ const irState = {
   runId: null,       /* selected run id (defaults to the latest import) */
   verdict: "all",    /* sample filter: all | C | I | E */
   q: "",             /* sample search text (display-only) */
-  sample: -1         /* selected sample index within the run (-1 = none) */
+  sample: -1,        /* selected sample index within the run (-1 = none) */
+  view: "runs",      /* main view: runs | playbooks */
+  pb: null,          /* expanded playbook file in the playbooks view */
+  form: { model: "", solver: "", limit: "" },  /* launch form (display-only until Run) */
+  server: null,      /* /api/inspect/status (null = unreachable / not fetched) */
+  liveRuns: null,    /* /api/inspect/runs doc (null = use baked dataset) */
+  jobId: null,       /* followed eval job */
+  job: null          /* last polled job state */
 };
+let irJobTimer = 0;
+
+function irPlaybooks() {
+  try {
+    const d = (typeof DATA !== "undefined" && DATA && DATA.inspectPlaybooks) || null;
+    return (d && Array.isArray(d.playbooks)) ? d.playbooks : [];
+  } catch (e) { return []; }
+}
+
+function irTotalTasks() {
+  try {
+    const d = (typeof DATA !== "undefined" && DATA && DATA.inspectPlaybooks) || null;
+    if (d && typeof d.total_tasks === "number") return d.total_tasks;
+  } catch (e) {}
+  return irPlaybooks().reduce((n, p) => n + (p.tasks || []).length, 0);
+}
+
+function irNotify(msg, kind) {
+  if (typeof showNotif === "function") { try { showNotif(msg, { kind: kind || "info" }); return; } catch (e) {} }
+  console.warn("inspect: " + msg);
+}
 
 function irRuns() {
   try {
+    if (irState.liveRuns && Array.isArray(irState.liveRuns.runs)) return irState.liveRuns.runs;
     const d = (typeof DATA !== "undefined" && DATA && DATA.inspectRuns) || null;
     return (d && Array.isArray(d.runs)) ? d.runs : [];
   } catch (e) { return []; }
@@ -81,6 +110,7 @@ function irSelectRun(id) {
   irState.runId = String(id);
   irState.sample = -1;
   irState.q = "";
+  irState.view = "runs";
   renderInspect();
 }
 
@@ -103,6 +133,171 @@ function irSample(idx) {
 
 function irGo(tab, id) {
   if (typeof goTo === "function") { try { goTo(tab, id); } catch (e) { console.warn("irGo failed", e); } }
+}
+
+/* ---------------- playbooks: list + trigger ---------------- */
+
+async function irLoadServer() {
+  /* Best-effort: the tab works fully offline from baked data; the server
+     only adds live triggering and freshly imported runs. */
+  try {
+    const [st, rn] = await Promise.all([
+      fetch("api/inspect/status").then(r => r.json()),
+      fetch("api/inspect/runs").then(r => r.json()).catch(() => null)
+    ]);
+    irState.server = st;
+    if (rn && Array.isArray(rn.runs)) irState.liveRuns = rn;
+    if (!irState.form.model && st && st.default_model) irState.form.model = st.default_model;
+  } catch (e) { irState.server = null; }
+  if (el("inspectMain")) renderInspect();
+}
+
+function irView(v) {
+  irState.view = (v === "playbooks") ? "playbooks" : "runs";
+  renderInspect();
+}
+
+function irTogglePb(file) {
+  irState.pb = (irState.pb === file) ? null : file;
+  renderInspect();
+}
+
+function irFormModel(v) { irState.form.model = String(v || ""); }
+function irFormSolver(v) { irState.form.solver = String(v || ""); }
+function irFormLimit(v) { irState.form.limit = String(v || ""); }
+
+async function irRunPb(file, task) {
+  const st = irState.server;
+  if (!st || !st.available) {
+    irNotify("Eval backend unreachable — run the CLI command instead (see below).", "error");
+    return;
+  }
+  const f = irState.form;
+  const body = {
+    playbook: file, task: task || "",
+    model: (f.model || st.default_model || "mockllm/model").trim(),
+    solver: f.solver || "", limit: parseInt(f.limit || "0", 10) || 0
+  };
+  let res = null;
+  try {
+    res = await (await fetch("api/inspect/launch", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })).json();
+  } catch (e) { irNotify("Launch request failed: " + e, "error"); return; }
+  if (!res || res.error || (!res.job && !res.busy)) {
+    irNotify((res && res.error) || "launch failed", "error");
+    return;
+  }
+  if (res.busy) irNotify("An eval is already running — following it instead.", "warn");
+  irState.jobId = res.job;
+  irState.job = null;
+  irState.view = "playbooks";
+  renderInspect();
+  irPollJob();
+}
+
+async function irCancelJob() {
+  if (!irState.jobId) return;
+  try {
+    await fetch("api/inspect/cancel", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job: irState.jobId })
+    });
+  } catch (e) { /* poll will surface the state either way */ }
+  irPollJob();
+}
+
+function irPollJob() {
+  if (irJobTimer) { clearTimeout(irJobTimer); irJobTimer = 0; }
+  const id = irState.jobId;
+  if (!id) return;
+  fetch("api/inspect/job?id=" + encodeURIComponent(id)).then(r => r.json()).then(job => {
+    irState.job = (job && !job.error) ? job : { state: "unknown", log: [(job && job.error) || "job lost"] };
+    const box = el("irJob");
+    if (box) box.innerHTML = irJobHtml(irState.job);
+    const s = irState.job.state;
+    if (s === "running" || s === "queued" || s === "cancelling") {
+      irJobTimer = setTimeout(irPollJob, 2000);
+    } else if (s === "done" || s === "failed" || s === "cancelled") {
+      irRefreshRuns(irState.job);
+    }
+  }).catch(() => { irJobTimer = setTimeout(irPollJob, 5000); });
+}
+
+async function irRefreshRuns(job) {
+  try {
+    const rn = await (await fetch("api/inspect/runs")).json();
+    if (rn && Array.isArray(rn.runs)) irState.liveRuns = rn;
+  } catch (e) { /* keep the last good dataset */ }
+  if (job && job.run) irState.runId = job.run;
+  irState.view = "runs";
+  irState.sample = -1;
+  renderInspect();
+}
+
+function irJobHtml(job) {
+  if (!job) return '<p class="muted small">No eval launched yet in this session.</p>';
+  const active = (job.state === "running" || job.state === "queued" || job.state === "cancelling");
+  const p = job.params || {};
+  return '<div class="dp-kvlist">' +
+    '<div class="dp-kv"><dt>Job</dt><dd class="mono">' + escHtml(String(job.id || irState.jobId || "?")) + "</dd></div>" +
+    '<div class="dp-kv"><dt>State</dt><dd><span class="chip' + (job.state === "done" ? " ok" : active ? "" : " risk") + '">' + escHtml(String(job.state)) + "</span></dd></div>" +
+    (p.cmd ? '<div class="dp-kv"><dt>Command</dt><dd class="mono">' + escHtml(p.cmd.join(" ")).slice(0, 220) + "</dd></div>" : "") +
+    (job.run ? '<div class="dp-kv"><dt>Imported run</dt><dd class="mono">' + escHtml(String(job.run)) + "</dd></div>" : "") +
+    "</div>" +
+    (active ? '<button class="btn sm" data-act="irCancelJob">Cancel</button>' : "") +
+    '<pre class="mono small" style="white-space:pre-wrap">' + escHtml((job.log || []).join("\n") || "—") + "</pre>";
+}
+
+function irPlaybooksView() {
+  const pbs = irPlaybooks();
+  const st = irState.server;
+  const avail = !!(st && st.available);
+  const f = irState.form;
+  const statusLine = !st
+    ? '<span class="chip">server unreachable — CLI only</span>'
+    : (avail
+      ? '<span class="chip ok">eval backend: ' + escHtml(String(st.inspect || "inspect")) + "</span> " +
+        '<span class="chip">default model: ' + escHtml(String(st.default_model || "?")) + "</span> " +
+        '<span class="chip">' + escHtml(String(st.imported_runs)) + " imported runs</span> " +
+        '<span class="chip">' + escHtml(String((st.recent_logs || []).length)) + " logs on server</span>"
+      : '<span class="chip risk">inspect CLI not on server PATH — CLI only</span>');
+
+  const cards = pbs.map(pb => {
+    const open = irState.pb === pb.file;
+    const tasks = (pb.tasks || []).map(t =>
+      '<div class="ir-task"><span class="mono small">' + escHtml(String(t.id)) + "</span> " +
+      '<span class="muted small">' + escHtml(String(t.label || "")).slice(0, 90) + "</span> " +
+      (avail ? '<button class="btn sm" data-act="irRunPb" data-args=\'' +
+        "[" + irArgs(pb.file) + "," + irArgs(t.fn) + "]'" + ">Run</button>" : "") +
+      "</div>").join("");
+    return '<div class="panel"><h3><span class="mono">' + escHtml(pb.file) + "</span> " +
+      '<span class="muted small">' + escHtml(String(pb.title || "")) + " · " + (pb.tasks || []).length + " tasks</span></h3>" +
+      '<div><button class="btn sm" data-act="irTogglePb" data-args=\'' + "[" + irArgs(pb.file) + "]'" + ">" +
+      (open ? "Collapse" : "Tasks") + "</button> " +
+      (avail ? '<button class="btn sm primary" data-act="irRunPb" data-args=\'' +
+        "[" + irArgs(pb.file) + "," + irArgs("") + "]'" + ">Run all</button>" : "") +
+      "</div>" +
+      (open ? '<div style="max-height:320px;overflow:auto;margin-top:8px">' + tasks + "</div>" : "") +
+      "</div>";
+  }).join("");
+
+  return '<div class="panel"><h3>Eval backend</h3><div style="margin-bottom:8px">' + statusLine + "</div>" +
+    '<div class="ir-form">' +
+    '<label>Model<br><input id="irModel" class="input sm" style="max-width:280px" value="' + escHtml(f.model || (st && st.default_model) || "mockllm/model") +
+    '" data-input="irFormModel" data-first="value" placeholder="mockllm/model"></label> ' +
+    '<label>Solver<br><select id="irSolver" class="input sm" data-change="irFormSolver" data-first="value">' +
+    ["", "pattern_baseline", "pattern_react"].map(s =>
+      '<option value="' + s + '"' + (f.solver === s ? " selected" : "") + ">" + (s || "playbook default") + "</option>").join("") +
+    "</select></label> " +
+    '<label>Samples<br><input id="irLimit" class="input sm" type="number" min="0" max="1000" style="max-width:90px" value="' + escHtml(f.limit) +
+    '" data-input="irFormLimit" data-first="value" placeholder="all"></label>' +
+    "</div>" +
+    (avail ? "" : "<p class='muted small'>Triggering needs the server (serve.py) with the inspect CLI installed — otherwise run the playbooks locally and import the logs:</p><pre class='mono small'>inspect eval inspect_harness/playbooks/scenarios.py --model openai/gpt-5\npython3 tools/inspect_log_import.py logs/*.eval</pre>") +
+    "</div>" +
+    '<div class="panel"><h3>Eval job</h3><div id="irJob">' + irJobHtml(irState.job) + "</div></div>" +
+    cards;
 }
 
 /* ---------------- render ---------------- */
@@ -203,15 +398,16 @@ function renderInspect() {
   const host = el("inspectMain");
   if (!host) return;
   const runs = irRuns();
-  if (!runs.length) {
+  const pbs = irPlaybooks();
+  if (!runs.length && !pbs.length) {
     host.innerHTML = '<div class="empty-state"><div class="empty-ico">📥</div>' +
-      '<div class="empty-t">No Inspect runs imported yet</div>' +
-      '<div class="empty-b">Run a playbook with the Inspect harness, import its .eval log, and the full transcripts land here.</div></div>' +
+      '<div class="empty-t">No Inspect data yet</div>' +
+      '<div class="empty-b">Generate the harness, run a playbook, and import its .eval log.</div></div>' +
       irHowTo();
     return;
   }
-  const run = irRun();
-  if (run && run.id !== irState.runId) irState.runId = run.id;
+  if (!runs.length && irState.view !== "playbooks") irState.view = "playbooks";
+
   const totalSamples = runs.reduce((n, r) => n + (r.samples || []).length, 0);
   const accs = runs.map(irAccuracy).filter(v => typeof v === "number");
   const meanAcc = accs.length ? (accs.reduce((a, b) => a + b, 0) / accs.length) : null;
@@ -219,7 +415,7 @@ function renderInspect() {
 
   const runList = runs.slice().reverse().map(r => {
     const a = irAccuracy(r);
-    const on = (run && r.id === run.id) ? ' style="background:var(--hover)"' : "";
+    const on = (irState.runId && r.id === irState.runId) ? ' style="background:var(--hover)"' : "";
     return '<div class="ir-run" role="listitem"' + on + '><a href="#" data-act="irSelectRun" data-args=\'' +
       "[" + irArgs(r.id) + "]'" + '><b>' + escHtml(String(r.task)) + "</b></a>" +
       '<div class="muted small mono">' + escHtml(String(r.model)) + "</div>" +
@@ -228,22 +424,40 @@ function renderInspect() {
       (a == null ? "no accuracy" : "acc " + (a * 100).toFixed(1) + "%") + "</div></div>";
   }).join("");
 
-  const m = run.metrics || {};
-  const metricChips = Object.keys(m).map(sc => {
-    const inner = Object.keys(m[sc]).map(k => escHtml(k) + " " + escHtml(String(m[sc][k]))).join(" · ");
-    return '<span class="chip">' + escHtml(sc) + " · " + inner + "</span>";
-  }).join(" ") || '<span class="muted small">no scorer metrics</span>';
+  const viewBtns = '<button class="btn sm' + (irState.view === "runs" ? " primary" : "") + '" data-act="irView" data-args=\'["runs"]\'>Runs (' + runs.length + ")</button> " +
+    '<button class="btn sm' + (irState.view === "playbooks" ? " primary" : "") + '" data-act="irView" data-args=\'["playbooks"]\'>Playbooks (' + irTotalTasks() + " tasks)</button>";
+
+  let main = "";
+  if (irState.view === "playbooks" || !runs.length) {
+    main = irPlaybooksView();
+  } else {
+    const run = irRun();
+    if (run) irState.runId = run.id;
+    main = irRunView(run);
+  }
 
   host.innerHTML =
     '<div class="ir-stats">' +
     '<div class="stat-card"><div class="v">' + runs.length + '</div><div class="k">Imported runs</div></div>' +
     '<div class="stat-card"><div class="v">' + totalSamples + '</div><div class="k">Logged samples</div></div>' +
     '<div class="stat-card"><div class="v">' + (meanAcc == null ? "–" : (meanAcc * 100).toFixed(1) + "%") + '</div><div class="k">Mean accuracy</div></div>' +
-    '<div class="stat-card"><div class="v">' + models.length + '</div><div class="k">Models</div></div>' +
+    '<div class="stat-card"><div class="v">' + pbs.length + '</div><div class="k">Playbooks</div></div>' +
     "</div>" +
-    '<div class="split"><aside class="side"><h4>Imported runs</h4><div role="list">' + runList + "</div>" +
+    '<div style="margin:0 0 10px">' + viewBtns + "</div>" +
+    '<div class="split"><aside class="side"><h4>Imported runs</h4>' +
+    (runList ? '<div role="list">' + runList + "</div>" : '<p class="muted small" style="padding:0 6px">None yet — run a playbook.</p>') +
     '<div style="padding:10px 6px">' + irHowTo() + "</div></aside>" +
-    '<div class="main"><div class="panel"><h3><span class="mono">' + escHtml(run.task) + "</span> " +
+    '<div class="main">' + main + "</div></div>";
+}
+
+function irRunView(run) {
+  if (!run) return '<div class="panel"><p class="muted small">Select a run.</p></div>';
+  const m = run.metrics || {};
+  const metricChips = Object.keys(m).map(sc => {
+    const inner = Object.keys(m[sc]).map(k => escHtml(k) + " " + escHtml(String(m[sc][k]))).join(" · ");
+    return '<span class="chip">' + escHtml(sc) + " · " + inner + "</span>";
+  }).join(" ") || '<span class="muted small">no scorer metrics</span>';
+  return '<div class="panel"><h3><span class="mono">' + escHtml(run.task) + "</span> " +
     '<span class="muted small">' + escHtml(String(run.created || "")).slice(0, 19).replace("T", " ") + " · " +
     escHtml(String(run.model)) + " · " + escHtml(String(run.status)) + "</span></h3>" +
     '<div class="dp-kvlist">' +
@@ -263,8 +477,7 @@ function renderInspect() {
     "</div>" +
     '<div id="irSamples">' + irSampleTable(run) + "</div>" +
     "</div>" +
-    '<div id="irTranscript">' + irTranscript(run) + "</div>" +
-    "</div></div>";
+    '<div id="irTranscript">' + irTranscript(run) + "</div>";
 }
 
 /* The pane's entry point, named for the tab registry in js/app.js. */
@@ -272,6 +485,7 @@ function initInspect() {
   if (!el("inspectMain")) return;
   try {
     renderInspect();
+    irLoadServer();
   } catch (e) {
     console.warn("inspect init failed", e);
     el("inspectMain").innerHTML = '<div class="empty-state"><div class="empty-ico">📥</div>' +

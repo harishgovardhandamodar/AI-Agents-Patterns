@@ -30,6 +30,10 @@ Endpoints (all read-only proxies, no secrets, no auth):
     POST /api/expand/launch -> launch a background expansion ({source, model, backend, pdf})
     GET  /api/expand/job?id= -> expansion job state, progress and log tail
     GET  /api/collections -> static compiled volumes + supplements inventory
+    GET  /api/inspect/status -> playbook inventory + eval backend + recent logs
+    POST /api/inspect/launch -> run a playbook ({playbook, task, model, solver, limit})
+    GET  /api/inspect/job?id= -> eval job state and log tail
+    GET  /api/inspect/runs -> imported run dataset (logs/ copy, else baked data)
     GET  /api/power?... -> relay to the axiom power observer (GPU+CPU watts,
                          energy + raw samples; ok:false when unreachable)
 
@@ -694,6 +698,247 @@ def books_job(jid):
     return latest
 
 
+# ------------------------------------------------- inspect playbooks
+# The Labs > Inspect Runs tab lists the generated playbooks
+# (data/inspect_playbooks.json) and can trigger runs server-side: the job
+# below shells out to `inspect eval`, then auto-imports the produced .eval
+# log via tools/inspect_log_import.py so the tab shows the fresh run.
+# Same trust model as the book/expand builders: same-origin browser traffic
+# is exempt, anything else needs OPERATOR_TOKEN. Eval logs land in logs/
+# (bind-mounted writable in docker-compose); the imported dataset is served
+# from logs/inspect_runs.json when present, else the baked data file.
+INSPECT_LOG_DIR = os.path.join(ROOT, "logs")
+INSPECT_RUNS_FILE = os.path.join(INSPECT_LOG_DIR, "inspect_runs.json")
+INSPECT_SOLVERS = ("pattern_baseline", "pattern_react")
+INSPECT_DEFAULT_MODEL = os.environ.get("INSPECT_MODEL", "mockllm/model")
+
+_INSPECT_JOBS = {}
+_INSPECT_JOB_SEQ = [0]
+_INSPECT_LOCK = threading.Lock()
+
+
+def _inspect_manifest():
+    try:
+        with open(os.path.join(ROOT, "data", "inspect_playbooks.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"version": 1, "playbooks": [], "total_tasks": 0}
+
+
+def _inspect_playbook_lookup():
+    """file -> set(fn): every launch target must come from the manifest,
+    so no request can smuggle a path traversal into the eval command."""
+    out = {}
+    for pb in _inspect_manifest().get("playbooks", []):
+        f = pb.get("file", "")
+        if f and f.endswith(".py") and "/" not in f:
+            out[f] = {t.get("fn", "") for t in pb.get("tasks", []) if t.get("fn")}
+    return out
+
+
+def inspect_status():
+    import shutil as _shutil
+    exe = _shutil.which("inspect")
+    try:
+        logs = sorted(
+            ({"name": f, "mtime": os.stat(os.path.join(INSPECT_LOG_DIR, f)).st_mtime,
+              "size": os.stat(os.path.join(INSPECT_LOG_DIR, f)).st_size}
+             for f in os.listdir(INSPECT_LOG_DIR) if f.endswith(".eval")),
+            key=lambda r: r["mtime"], reverse=True)[:10]
+    except OSError:
+        logs = []
+    try:
+        with open(INSPECT_RUNS_FILE if os.path.exists(INSPECT_RUNS_FILE)
+                   else os.path.join(ROOT, "data", "inspect_runs.json"),
+                   encoding="utf-8") as f:
+            imported = len(json.load(f).get("runs", []))
+    except Exception:
+        imported = 0
+    man = _inspect_manifest()
+    return {"available": bool(exe), "inspect": exe or "not on PATH",
+            "default_model": INSPECT_DEFAULT_MODEL,
+            "playbooks": [{"file": p.get("file"), "kind": p.get("kind"),
+                           "title": p.get("title"),
+                           "task_count": p.get("task_count", 0)}
+                          for p in man.get("playbooks", [])],
+            "total_tasks": man.get("total_tasks", 0),
+            "log_dir": os.path.relpath(INSPECT_LOG_DIR, ROOT),
+            "recent_logs": logs, "imported_runs": imported,
+            "time": time.time()}
+
+
+def inspect_runs():
+    for cand in (INSPECT_RUNS_FILE, os.path.join(ROOT, "data", "inspect_runs.json")):
+        try:
+            with open(cand, encoding="utf-8") as f:
+                doc = json.load(f)
+            if isinstance(doc, dict) and isinstance(doc.get("runs"), list):
+                return doc
+        except Exception:
+            continue
+    return {"version": 1, "runs": []}
+
+
+def inspect_launch(params):
+    import shutil as _shutil
+    lookup = _inspect_playbook_lookup()
+    playbook = str(params.get("playbook", "") or "")[:64]
+    task = str(params.get("task", "") or "")[:64]
+    if playbook not in lookup:
+        return {"error": "unknown playbook (see /api/inspect/status)"}
+    if task and task not in lookup[playbook]:
+        return {"error": "unknown task for this playbook"}
+    model = str(params.get("model", "") or INSPECT_DEFAULT_MODEL)[:160]
+    solver = str(params.get("solver", "") or "")[:64]
+    if solver and solver not in INSPECT_SOLVERS:
+        return {"error": "unknown solver (pattern_baseline, pattern_react)"}
+    try:
+        limit = int(params.get("limit", 0) or 0)
+    except (TypeError, ValueError):
+        return {"error": "limit must be an integer"}
+    if limit < 0 or limit > 1000:
+        return {"error": "limit must be 0..1000 (0 = all samples)"}
+    exe = _shutil.which("inspect")
+    if not exe:
+        return {"error": "inspect CLI not on PATH (pip install -r inspect_harness/requirements.txt)"}
+    with _INSPECT_LOCK:
+        for j in _INSPECT_JOBS.values():
+            if j["state"] in ("queued", "running"):
+                return {"job": j["id"], "busy": True,
+                        "note": "an eval is already running; refusing to stack another"}
+        _INSPECT_JOB_SEQ[0] += 1
+        jid = "%d-%d" % (int(time.time()), _INSPECT_JOB_SEQ[0])
+        target = "inspect_harness/playbooks/" + playbook + ("@" + task if task else "")
+        cmd = [exe, "eval", target, "--model", model, "--log-dir", INSPECT_LOG_DIR]
+        if solver:
+            cmd += ["--solver", solver]
+        if limit:
+            cmd += ["--limit", str(limit)]
+        job = {"id": jid, "state": "queued", "steps": [], "log": [],
+               "params": {"playbook": playbook, "task": task or None, "model": model,
+                          "solver": solver or None, "limit": limit or None,
+                          "cmd": cmd},
+               "started_at": 0, "finished_at": 0, "cancel": False,
+               "proc": None, "run": None}
+        _INSPECT_JOBS[jid] = job
+        if len(_INSPECT_JOBS) > 5:
+            for old in sorted(_INSPECT_JOBS)[:-5]:
+                del _INSPECT_JOBS[old]
+    os.makedirs(INSPECT_LOG_DIR, exist_ok=True)
+    threading.Thread(target=_run_inspect_job, args=(job,), daemon=True).start()
+    return {"job": jid, "state": "queued", "params": job["params"]}
+
+
+def _run_inspect_job(job):
+    started = time.time()
+    job["state"] = "running"
+    job["started_at"] = started
+    log = job["log"]
+
+    def say(line):
+        log.append(line)
+        del log[:-60]
+
+    try:
+        say("$ %s" % " ".join(job["params"]["cmd"]))
+        try:
+            proc = subprocess.Popen(job["params"]["cmd"], cwd=ROOT,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    text=True)
+            job["proc"] = proc
+            try:
+                stdout, _ = proc.communicate()
+            finally:
+                job["proc"] = None
+            tail = (stdout or "").strip().splitlines()[-12:]
+            say("\n".join(tail) if tail else "(no output)")
+            if job.get("cancel") or proc.returncode != 0:
+                job["state"] = "cancelled" if job.get("cancel") else "failed"
+                say("cancelled by operator" if job.get("cancel")
+                    else "inspect eval exited %d" % proc.returncode)
+                return
+        except OSError as e:
+            job["state"] = "failed"
+            say("could not start inspect: %s" % e)
+            return
+        # Newest .eval written after this job started is ours; import it so
+        # the dashboard shows the fresh run without a manual step.
+        try:
+            cands = [(os.stat(os.path.join(INSPECT_LOG_DIR, f)).st_mtime, f)
+                     for f in os.listdir(INSPECT_LOG_DIR) if f.endswith(".eval")]
+        except OSError:
+            cands = []
+        fresh = [f for m, f in sorted(cands) if m >= started - 5]
+        if not fresh:
+            job["state"] = "done"
+            say("eval finished but no .eval log found (nothing to import)")
+            return
+        newest = os.path.join(INSPECT_LOG_DIR, fresh[-1])
+        say("importing %s" % fresh[-1])
+        try:
+            proc = subprocess.Popen(
+                [sys.executable, "tools/inspect_log_import.py", newest,
+                 "--out", INSPECT_RUNS_FILE],
+                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            job["proc"] = proc
+            try:
+                out, _ = proc.communicate(timeout=300)
+            finally:
+                job["proc"] = None
+            say((out or "").strip().splitlines()[-4:] and
+                "\n".join((out or "").strip().splitlines()[-4:]) or "(import quiet)")
+            if proc.returncode != 0:
+                job["state"] = "failed"
+                say("log import failed (exit %d)" % proc.returncode)
+                return
+        except Exception as e:
+            job["state"] = "failed"
+            say("log import error: %s" % e)
+            return
+        job["run"] = os.path.splitext(fresh[-1])[0]
+        job["state"] = "done"
+        job["steps"].append({"step": "eval+import", "ok": True,
+                             "secs": round(time.time() - started, 1)})
+        say("done: run %s is on the Inspect Runs tab" % job["run"])
+    finally:
+        job["finished_at"] = time.time()
+
+
+def inspect_cancel(jid):
+    with _INSPECT_LOCK:
+        job = _INSPECT_JOBS.get((jid or "")[:64])
+        if job is None:
+            return {"error": "unknown job"}
+        if job["state"] not in ("queued", "running"):
+            return {"job": job["id"], "state": job["state"], "note": "not running"}
+        job["cancel"] = True
+        proc = job.get("proc")
+    if proc is not None:
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+    return {"job": job["id"], "state": "cancelling"}
+
+
+def inspect_job(jid):
+    def pub(job):
+        # "proc" is a live Popen while the eval runs — never serializable,
+        # so project it out (and report liveness explicitly instead).
+        d = {k: v for k, v in job.items() if k != "proc"}
+        d["active"] = job.get("proc") is not None
+        return d
+    if jid:
+        job = _INSPECT_JOBS.get(jid)
+        if job is None:
+            return {"error": "unknown job"}
+        return pub(job)
+    if not _INSPECT_JOBS:
+        return {"job": None}
+    latest = _INSPECT_JOBS[sorted(_INSPECT_JOBS)[-1]]
+    return pub(latest)
+
+
 # ------------------------------------------------- humanizer (expand)
 # The Books/Humanized/*.md expansions are model-generated artifacts:
 # tools/expand_humanized.py rewrites each book/*.md section-by-section
@@ -1343,12 +1588,29 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._json(job)
         if path == "/api/expand/status":
             return self._json(expand_status())
+        if path == "/api/slides/status":
+            return self._json(slides_status())
         if path == "/api/expand/models":
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            backend = (q.get("backend") or ["axiom"])[0][:16]
+            return self._json(expand_models(backend))
+        if path == "/api/slides/models":
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             backend = (q.get("backend") or ["axiom"])[0][:16]
             return self._json(expand_models(backend))
         if path == "/api/collections":
             return self._json(collections_status())
+        if path == "/api/inspect/status":
+            return self._json(inspect_status())
+        if path == "/api/inspect/runs":
+            return self._json(inspect_runs())
+        if path == "/api/inspect/job":
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            jid = (q.get("id") or [""])[0][:64]
+            job = inspect_job(jid)
+            if "error" in job:
+                return self._json(job, 404)
+            return self._json(job)
         if path == "/api/expand/job":
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             jid = (q.get("id") or [""])[0][:64]
@@ -1365,7 +1627,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path == "/api/llm/chat":
             return self._chat()
         if path in ("/api/books/build", "/api/expand/launch",
-                    "/api/books/cancel", "/api/expand/cancel"):
+                    "/api/books/cancel", "/api/expand/cancel",
+                    "/api/slides/launch", "/api/slides/cancel",
+                    "/api/inspect/launch", "/api/inspect/cancel"):
             err = self._require_operator()
             if err:
                 return self._json(err, 401 if "required" in err.get("error", "") else 403)
@@ -1377,8 +1641,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 out = books_launch(params)
             elif path == "/api/expand/launch":
                 out = expand_launch(params)
+            elif path == "/api/slides/launch":
+                out = slides_launch(params)
             elif path == "/api/books/cancel":
                 out = books_cancel(params.get("job", ""))
+            elif path == "/api/inspect/launch":
+                out = inspect_launch(params)
+            elif path == "/api/inspect/cancel":
+                out = inspect_cancel(params.get("job", ""))
+            elif path == "/api/slides/cancel":
+                out = slides_cancel(params.get("job", ""))
             else:
                 out = expand_cancel(params.get("job", ""))
             if "error" in out:

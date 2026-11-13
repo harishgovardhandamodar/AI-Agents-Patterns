@@ -52,4 +52,7 @@ Books/Humanized/.axiom/checkpoints/*.metrics.jsonl
 # Books/Humanized/runs/<STEM>-<ts>.* (regenerable, never committed).
 book/runs/
 Books/Humanized/runs/
+# Inspect eval logs + the imported run dataset served by the Inspect Runs
+# tab (regenerable via tools/inspect_log_import.py, never committed).
+logs/
 Sample/An Illustrated Guide to AI Agents - Visual Intuition for Reasoning, Multimodal, and Diffusion LLMs.pdf

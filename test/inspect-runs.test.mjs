@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -83,6 +83,45 @@ test("inspect tab is wired into the shell", () => {
   assert.ok(sw.includes('"data/inspect_runs.json"'), "sw.js must precache data/inspect_runs.json");
 });
 
+test("playbook manifest covers every task and sample", () => {
+  const man = load("data/inspect_playbooks.json");
+  assert.equal(man.version, 1);
+  assert.ok(Array.isArray(man.playbooks) && man.playbooks.length >= 12, "expect 9 category + scenarios + cascades + golden playbooks");
+  let total = 0;
+  for (const pb of man.playbooks) {
+    assert.ok(/^[A-Za-z0-9_]+\.py$/.test(pb.file), `bad playbook file: ${pb.file}`);
+    assert.ok(existsSync(join(ROOT, "inspect_harness", "playbooks", pb.file)), `missing playbook ${pb.file}`);
+    assert.ok(Array.isArray(pb.tasks) && pb.tasks.length, `no tasks in ${pb.file}`);
+    assert.equal(pb.task_count, pb.tasks.length, `task_count disagrees in ${pb.file}`);
+    total += pb.tasks.length;
+    const src = readFileSync(join(ROOT, "inspect_harness", "playbooks", pb.file), "utf8");
+    for (const t of pb.tasks) {
+      assert.ok(src.includes(`def ${t.fn}(`), `manifest task ${t.fn} missing from ${pb.file}`);
+      assert.ok(typeof t.id === "string" && t.id.length, `task ${t.fn} needs an id`);
+      if (t.id !== "*") assert.ok(catalogIds.has(t.id), `manifest task id ${t.id} matches no catalog entry`);
+    }
+  }
+  assert.equal(man.total_tasks, total, "total_tasks disagrees");
+  assert.ok(total >= 353, `expect >= 353 tasks, got ${total}`);
+});
+
+test("server trigger endpoints and deployment are wired", () => {
+  const serve = read("serve.py");
+  for (const route of ["/api/inspect/status", "/api/inspect/launch", "/api/inspect/cancel",
+    "/api/inspect/job", "/api/inspect/runs"]) {
+    assert.ok(serve.includes(`"${route}"`), `serve.py missing ${route}`);
+  }
+  for (const fn of ["def inspect_status", "def inspect_launch", "def inspect_cancel",
+    "def inspect_job", "def inspect_runs"]) {
+    assert.ok(serve.includes(fn), `serve.py missing ${fn}`);
+  }
+  assert.ok(read("docker-compose.yml").includes("./logs:/app/logs"), "compose must mount ./logs");
+  assert.ok(read(".gitignore").split("\n").some((l) => l.trim() === "logs/"), ".gitignore must exclude logs/");
+  assert.ok(read("Dockerfile").includes("COPY inspect_harness"), "image must ship inspect_harness");
+  assert.ok(read("Dockerfile").includes("inspect_harness/requirements.txt"), "image must install inspect_ai");
+  assert.ok(read("js/inspect.js").includes("api/inspect/launch"), "tab must call the launch endpoint");
+  assert.ok(serve.includes('k != "proc"'), "inspect_job must project out the live Popen");
+});
 test("importer CLI works without the inspect_ai dependency", () => {
   const out = execFileSync("python3", ["tools/inspect_log_import.py", "--help"], {
     cwd: ROOT,

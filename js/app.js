@@ -2122,12 +2122,13 @@ async function loadAll() {
        remaining datasets load in parallel; cascades (the largest, ~423 KB) is
        awaited only by the panes that need it, keeping it off the first-pane
        path. Traces stay eager because the Overview stat cards read its count. */
-    const [pats, scns, trcs, cova, iruns] = await Promise.all([
+    const [pats, scns, trcs, cova, iruns, ipbs] = await Promise.all([
       get("data/patterns.json"), get("data/scenarios.json"),
       get("data/traces.json"), get("data/coverage.json").catch(() => null),
-      get("data/inspect_runs.json").catch(() => null)
+      get("data/inspect_runs.json").catch(() => null),
+      get("data/inspect_playbooks.json").catch(() => null)
     ]);
-    DATA = { patterns: pats, scenarios: scns, traces: trcs, cascades: null, coverage: cova, inspectRuns: iruns };
+    DATA = { patterns: pats, scenarios: scns, traces: trcs, cascades: null, coverage: cova, inspectRuns: iruns, inspectPlaybooks: ipbs };
     const paintCounts = () => {
       el("dataStatus").textContent = `${pats.patterns.length} patterns · ${scns.scenarios.length} scenarios · ${trcs.traces.length} traces · ${DATA.cascades ? DATA.cascades.cascades.length : "…"} cascades`;
       paintBadges();

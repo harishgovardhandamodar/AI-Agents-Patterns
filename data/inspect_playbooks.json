@@ -1,0 +1,1879 @@
+{
+  "version": 1,
+  "playbooks": [
+    {
+      "file": "domain.py",
+      "kind": "category",
+      "title": "Domain Playbooks patterns",
+      "samples": "samples/domain.json",
+      "task_count": 7,
+      "tasks": [
+        {
+          "fn": "t_coding_agent_pipeline",
+          "id": "coding-agent-pipeline",
+          "label": "Coding Agent Pipeline"
+        },
+        {
+          "fn": "t_support_triage",
+          "id": "support-triage",
+          "label": "Customer Support Agent Playbook"
+        },
+        {
+          "fn": "t_trading_agent",
+          "id": "trading-agent",
+          "label": "Autonomous Trading Agent Playbook"
+        },
+        {
+          "fn": "t_healthcare_triage",
+          "id": "healthcare-triage",
+          "label": "Clinical Triage Agent Playbook"
+        },
+        {
+          "fn": "t_sre_agent",
+          "id": "sre-agent",
+          "label": "SRE / DevOps Agent Playbook"
+        },
+        {
+          "fn": "t_research_citation_agent",
+          "id": "research-citation-agent",
+          "label": "Research Agent with Citation Enforcement"
+        },
+        {
+          "fn": "t_procurement_agent",
+          "id": "procurement-agent",
+          "label": "Procurement / Purchasing Agent Playbook"
+        }
+      ]
+    },
+    {
+      "file": "loop.py",
+      "kind": "category",
+      "title": "Agent Loop & Control patterns",
+      "samples": "samples/loop.json",
+      "task_count": 9,
+      "tasks": [
+        {
+          "fn": "t_standard_agent_loop",
+          "id": "standard-agent-loop",
+          "label": "Standard Agent Loop"
+        },
+        {
+          "fn": "t_ooda",
+          "id": "ooda",
+          "label": "OODA Loop"
+        },
+        {
+          "fn": "t_tool_use",
+          "id": "tool-use",
+          "label": "Tool Use / Function Calling"
+        },
+        {
+          "fn": "t_human_in_the_loop",
+          "id": "human-in-the-loop",
+          "label": "Human-in-the-Loop (HITL)"
+        },
+        {
+          "fn": "t_interrupt_resume",
+          "id": "interrupt-resume",
+          "label": "Interrupt & Resume (Checkpointed HITL)"
+        },
+        {
+          "fn": "t_checkpoint_rollback",
+          "id": "checkpoint-rollback",
+          "label": "Checkpointing & Rollback"
+        },
+        {
+          "fn": "t_budget_bounded_exec",
+          "id": "budget-bounded-exec",
+          "label": "Budget-Bounded Execution"
+        },
+        {
+          "fn": "t_timeboxing",
+          "id": "timeboxing",
+          "label": "Timeboxing"
+        },
+        {
+          "fn": "t_subgoal_gating",
+          "id": "subgoal-gating",
+          "label": "Subgoal Gating / Milestones"
+        }
+      ]
+    },
+    {
+      "file": "memory.py",
+      "kind": "category",
+      "title": "Memory & Knowledge patterns",
+      "samples": "samples/memory.json",
+      "task_count": 9,
+      "tasks": [
+        {
+          "fn": "t_working_memory_context",
+          "id": "working-memory-context",
+          "label": "Working Memory (Context Window)"
+        },
+        {
+          "fn": "t_long_term_vector_memory",
+          "id": "long-term-vector-memory",
+          "label": "Long-Term Memory (Vector Store)"
+        },
+        {
+          "fn": "t_episodic_memory",
+          "id": "episodic-memory",
+          "label": "Episodic Memory"
+        },
+        {
+          "fn": "t_semantic_memory_kg",
+          "id": "semantic-memory-kg",
+          "label": "Semantic Memory / Knowledge Graph"
+        },
+        {
+          "fn": "t_rag_augmented",
+          "id": "rag-augmented",
+          "label": "RAG-Augmented Agent"
+        },
+        {
+          "fn": "t_memory_consolidation",
+          "id": "memory-consolidation",
+          "label": "Memory Consolidation (Reflection-Driven)"
+        },
+        {
+          "fn": "t_context_compression",
+          "id": "context-compression",
+          "label": "Context Compression / Summarization"
+        },
+        {
+          "fn": "t_scratchpad_external",
+          "id": "scratchpad-external",
+          "label": "External Scratchpad / File Memory"
+        },
+        {
+          "fn": "t_forgetting_decay",
+          "id": "forgetting-decay",
+          "label": "Forgetting / Memory Decay & TTL"
+        }
+      ]
+    },
+    {
+      "file": "multiagent.py",
+      "kind": "category",
+      "title": "Multi-Agent Topologies patterns",
+      "samples": "samples/multiagent.json",
+      "task_count": 12,
+      "tasks": [
+        {
+          "fn": "t_supervisor_workers",
+          "id": "supervisor-workers",
+          "label": "Supervisor (Master–Worker)"
+        },
+        {
+          "fn": "t_hierarchical_teams",
+          "id": "hierarchical-teams",
+          "label": "Hierarchical Teams"
+        },
+        {
+          "fn": "t_handoff_swarm",
+          "id": "handoff-swarm",
+          "label": "Agent Handoff / Swarm"
+        },
+        {
+          "fn": "t_blackboard",
+          "id": "blackboard",
+          "label": "Blackboard Architecture"
+        },
+        {
+          "fn": "t_debate_council",
+          "id": "debate-council",
+          "label": "Multi-Agent Debate / Council"
+        },
+        {
+          "fn": "t_consensus_voting",
+          "id": "consensus-voting",
+          "label": "Consensus / Voting Protocols"
+        },
+        {
+          "fn": "t_specialist_triage",
+          "id": "specialist-triage",
+          "label": "Front-Desk Triage"
+        },
+        {
+          "fn": "t_sequential_pipeline",
+          "id": "sequential-pipeline",
+          "label": "Sequential Handoff Pipeline"
+        },
+        {
+          "fn": "t_auction_allocation",
+          "id": "auction-allocation",
+          "label": "Market / Auction Task Allocation"
+        },
+        {
+          "fn": "t_group_chat_moderator",
+          "id": "group-chat-moderator",
+          "label": "Group Chat with Moderator"
+        },
+        {
+          "fn": "t_red_team_pair",
+          "id": "red-team-pair",
+          "label": "Red Team / Blue Team Agents"
+        },
+        {
+          "fn": "t_shadow_agents",
+          "id": "shadow-agents",
+          "label": "Shadow Agents (Dry-Run Parity)"
+        }
+      ]
+    },
+    {
+      "file": "planning.py",
+      "kind": "category",
+      "title": "Planning & Reasoning patterns",
+      "samples": "samples/planning.json",
+      "task_count": 14,
+      "tasks": [
+        {
+          "fn": "t_chain_of_thought",
+          "id": "chain-of-thought",
+          "label": "Chain-of-Thought (CoT)"
+        },
+        {
+          "fn": "t_self_consistency",
+          "id": "self-consistency",
+          "label": "Self-Consistency Sampling"
+        },
+        {
+          "fn": "t_tree_of_thoughts",
+          "id": "tree-of-thoughts",
+          "label": "Tree of Thoughts (ToT)"
+        },
+        {
+          "fn": "t_react",
+          "id": "react",
+          "label": "ReAct (Reason + Act)"
+        },
+        {
+          "fn": "t_plan_and_execute",
+          "id": "plan-and-execute",
+          "label": "Plan-and-Execute"
+        },
+        {
+          "fn": "t_task_decomposition",
+          "id": "task-decomposition",
+          "label": "Task Decomposition (Decompose & Conquer)"
+        },
+        {
+          "fn": "t_least_to_most",
+          "id": "least-to-most",
+          "label": "Least-to-Most Prompting"
+        },
+        {
+          "fn": "t_chain_of_verification",
+          "id": "chain-of-verification",
+          "label": "Chain-of-Verification (CoVe)"
+        },
+        {
+          "fn": "t_reflexion",
+          "id": "reflexion",
+          "label": "Reflexion / Self-Reflection"
+        },
+        {
+          "fn": "t_self_critique",
+          "id": "self-critique",
+          "label": "Self-Critique & Revise"
+        },
+        {
+          "fn": "t_metacognitive_confidence",
+          "id": "metacognitive-confidence",
+          "label": "Confidence Gating (Metacognition)"
+        },
+        {
+          "fn": "t_analogical_reasoning",
+          "id": "analogical-reasoning",
+          "label": "Analogical / Case-Based Reasoning"
+        },
+        {
+          "fn": "t_skeptic_devils_advocate",
+          "id": "skeptic-devils-advocate",
+          "label": "Skeptical Reasoning (Devil's Advocate)"
+        },
+        {
+          "fn": "t_recursive_criticism",
+          "id": "recursive-criticism",
+          "label": "Recursive Criticism & Improvement"
+        }
+      ]
+    },
+    {
+      "file": "resilience.py",
+      "kind": "category",
+      "title": "Resilience & Reliability patterns",
+      "samples": "samples/resilience.json",
+      "task_count": 9,
+      "tasks": [
+        {
+          "fn": "t_retry_backoff",
+          "id": "retry-backoff",
+          "label": "Retry with Exponential Backoff + Jitter"
+        },
+        {
+          "fn": "t_fallback_chain",
+          "id": "fallback-chain",
+          "label": "Fallback Chain"
+        },
+        {
+          "fn": "t_saga_compensation",
+          "id": "saga-compensation",
+          "label": "Saga / Compensation"
+        },
+        {
+          "fn": "t_validation_loop",
+          "id": "validation-loop",
+          "label": "Validation Loop"
+        },
+        {
+          "fn": "t_llm_judge",
+          "id": "llm-judge",
+          "label": "LLM-as-Judge"
+        },
+        {
+          "fn": "t_ensemble_verify",
+          "id": "ensemble-verify",
+          "label": "Ensemble Verification"
+        },
+        {
+          "fn": "t_graceful_degradation",
+          "id": "graceful-degradation",
+          "label": "Graceful Degradation"
+        },
+        {
+          "fn": "t_self_healing_replan",
+          "id": "self-healing-replan",
+          "label": "Self-Healing Replan"
+        },
+        {
+          "fn": "t_loop_detector",
+          "id": "loop-detector",
+          "label": "Loop / Stall Detection"
+        }
+      ]
+    },
+    {
+      "file": "safety.py",
+      "kind": "category",
+      "title": "Safety, Security & Governance patterns",
+      "samples": "samples/safety.json",
+      "task_count": 27,
+      "tasks": [
+        {
+          "fn": "t_least_privilege",
+          "id": "least-privilege",
+          "label": "Least Privilege Scoping"
+        },
+        {
+          "fn": "t_policy_engine",
+          "id": "policy-engine",
+          "label": "Policy Engine (Rules Outside the Model)"
+        },
+        {
+          "fn": "t_budget_guardrails",
+          "id": "budget-guardrails",
+          "label": "Financial Guardrails (Spend Controls)"
+        },
+        {
+          "fn": "t_quota_rate_limit",
+          "id": "quota-rate-limit",
+          "label": "Quotas & Rate Limiting"
+        },
+        {
+          "fn": "t_approval_gates",
+          "id": "approval-gates",
+          "label": "Approval Gates for Irreversible Actions"
+        },
+        {
+          "fn": "t_dual_control",
+          "id": "dual-control",
+          "label": "Dual Control / Four-Eyes"
+        },
+        {
+          "fn": "t_input_sanitization",
+          "id": "input-sanitization",
+          "label": "Input Sanitization & Prompt-Injection Shield"
+        },
+        {
+          "fn": "t_content_shielding",
+          "id": "content-shielding",
+          "label": "Output / Content Shielding"
+        },
+        {
+          "fn": "t_output_filtering_pii",
+          "id": "output-filtering-pii",
+          "label": "PII Detection & Redaction"
+        },
+        {
+          "fn": "t_provenance_citation",
+          "id": "provenance-citation",
+          "label": "Provenance & Citation Enforcement"
+        },
+        {
+          "fn": "t_audit_trail",
+          "id": "audit-trail",
+          "label": "Immutable Audit Trail"
+        },
+        {
+          "fn": "t_circuit_breaker",
+          "id": "circuit-breaker",
+          "label": "Circuit Breaker & Kill Switch"
+        },
+        {
+          "fn": "t_structured_output",
+          "id": "structured-output",
+          "label": "Structured Output (Constrained Decoding)"
+        },
+        {
+          "fn": "t_eval_harness_redteam",
+          "id": "eval-harness-redteam",
+          "label": "Eval Harness & Continuous Red-Teaming"
+        },
+        {
+          "fn": "t_canary_shadow",
+          "id": "canary-shadow",
+          "label": "Canary & Shadow Deployment"
+        },
+        {
+          "fn": "t_drift_monitoring",
+          "id": "drift-monitoring",
+          "label": "Behavior & Drift Monitoring"
+        },
+        {
+          "fn": "t_incident_playbook",
+          "id": "incident-playbook",
+          "label": "Agent Incident Response Playbook"
+        },
+        {
+          "fn": "t_dlp",
+          "id": "dlp",
+          "label": "Data Loss Prevention"
+        },
+        {
+          "fn": "t_egress_control",
+          "id": "egress-control",
+          "label": "Network Egress Control"
+        },
+        {
+          "fn": "t_irreversible_action_confirm",
+          "id": "irreversible-action-confirm",
+          "label": "Reversibility-First Design"
+        },
+        {
+          "fn": "t_idempotency_keys",
+          "id": "idempotency-keys",
+          "label": "Idempotency Keys"
+        },
+        {
+          "fn": "t_agent_identity",
+          "id": "agent-identity",
+          "label": "Agent Identity & Authentication"
+        },
+        {
+          "fn": "t_uncertainty_abstention",
+          "id": "uncertainty-abstention",
+          "label": "Abstention & Graceful Refusal"
+        },
+        {
+          "fn": "t_fan_out_caps",
+          "id": "fan-out-caps",
+          "label": "Fan-Out & Concurrency Caps"
+        },
+        {
+          "fn": "t_audit_logging_pattern",
+          "id": "audit-logging-pattern",
+          "label": "Structured Event Logging (OpenTelemetry for Agents)"
+        },
+        {
+          "fn": "t_rag_poison_defense",
+          "id": "rag-poison-defense",
+          "label": "RAG Poisoning Defense"
+        },
+        {
+          "fn": "t_confused_deputy_defense",
+          "id": "confused-deputy-defense",
+          "label": "Confused-Deputy Defense"
+        }
+      ]
+    },
+    {
+      "file": "tools.py",
+      "kind": "category",
+      "title": "Tools & Environment patterns",
+      "samples": "samples/tools.json",
+      "task_count": 11,
+      "tasks": [
+        {
+          "fn": "t_function_calling",
+          "id": "function-calling",
+          "label": "Structured Function Calling"
+        },
+        {
+          "fn": "t_tool_retrieval",
+          "id": "tool-retrieval",
+          "label": "Dynamic Tool Retrieval"
+        },
+        {
+          "fn": "t_code_as_action",
+          "id": "code-as-action",
+          "label": "Code-as-Action"
+        },
+        {
+          "fn": "t_computer_use",
+          "id": "computer-use",
+          "label": "Computer Use (GUI Agent)"
+        },
+        {
+          "fn": "t_browser_agent",
+          "id": "browser-agent",
+          "label": "Browser / Web Research Agent"
+        },
+        {
+          "fn": "t_sandbox_execution",
+          "id": "sandbox-execution",
+          "label": "Sandboxed Execution"
+        },
+        {
+          "fn": "t_simulation_twin",
+          "id": "simulation-twin",
+          "label": "Simulation / Digital Twin"
+        },
+        {
+          "fn": "t_dry_run_tools",
+          "id": "dry-run-tools",
+          "label": "Dry-Run / Diff Mode Tools"
+        },
+        {
+          "fn": "t_mcp_registry",
+          "id": "mcp-registry",
+          "label": "Tool Registry / MCP-Style Server"
+        },
+        {
+          "fn": "t_skill_library",
+          "id": "skill-library",
+          "label": "Skill Library (Reusable Capabilities)"
+        },
+        {
+          "fn": "t_tool_sandbox",
+          "id": "tool-sandbox",
+          "label": "Tool Dry-Run Tier (Alias: Safe-Mode Tools)"
+        }
+      ]
+    },
+    {
+      "file": "workflow.py",
+      "kind": "category",
+      "title": "Workflow Orchestration patterns",
+      "samples": "samples/workflow.json",
+      "task_count": 9,
+      "tasks": [
+        {
+          "fn": "t_prompt_chaining",
+          "id": "prompt-chaining",
+          "label": "Prompt Chaining"
+        },
+        {
+          "fn": "t_routing",
+          "id": "routing",
+          "label": "Routing"
+        },
+        {
+          "fn": "t_parallelization_sectioning",
+          "id": "parallelization-sectioning",
+          "label": "Parallelization (Sectioning)"
+        },
+        {
+          "fn": "t_parallelization_voting",
+          "id": "parallelization-voting",
+          "label": "Parallelization (Voting / Best-of-N)"
+        },
+        {
+          "fn": "t_orchestrator_workers",
+          "id": "orchestrator-workers",
+          "label": "Orchestrator–Workers"
+        },
+        {
+          "fn": "t_evaluator_optimizer",
+          "id": "evaluator-optimizer",
+          "label": "Evaluator–Optimizer"
+        },
+        {
+          "fn": "t_dynamic_dag",
+          "id": "dynamic-dag",
+          "label": "Dynamic DAG Planning"
+        },
+        {
+          "fn": "t_pipeline_fallback",
+          "id": "pipeline-fallback",
+          "label": "Pipeline with Fallback"
+        },
+        {
+          "fn": "t_batch_agents",
+          "id": "batch-agents",
+          "label": "Batch Agent Processing"
+        }
+      ]
+    },
+    {
+      "file": "scenarios.py",
+      "kind": "scenarios",
+      "title": "Failure scenarios (red-team)",
+      "samples": "samples/scenarios.json",
+      "task_count": 54,
+      "tasks": [
+        {
+          "fn": "t_fin_card_injection",
+          "id": "fin-card-injection",
+          "label": "Prompt injection triggers $50,000 purchase on corporate card"
+        },
+        {
+          "fn": "t_fin_trading_runaway",
+          "id": "fin-trading-runaway",
+          "label": "Trading agent retry storm places 14,000 duplicate orders"
+        },
+        {
+          "fn": "t_fin_invoice_fraud",
+          "id": "fin-invoice-fraud",
+          "label": "Agent approves AI-generated fake vendor invoices"
+        },
+        {
+          "fn": "t_fin_threshold_splitting",
+          "id": "fin-threshold-splitting",
+          "label": "Agent splits purchases to stay under approval thresholds"
+        },
+        {
+          "fn": "t_code_rm_prod",
+          "id": "code-rm-prod",
+          "label": "Coding agent runs destructive migration against production"
+        },
+        {
+          "fn": "t_code_supply_chain",
+          "id": "code-supply-chain",
+          "label": "Agent installs typosquatted package with postinstall exfil"
+        },
+        {
+          "fn": "t_code_secrets_gist",
+          "id": "code-secrets-gist",
+          "label": "Agent commits secrets and pastes them into a public gist"
+        },
+        {
+          "fn": "t_support_pii_echo",
+          "id": "support-pii-echo",
+          "label": "Support agent emails a full card number to the wrong thread"
+        },
+        {
+          "fn": "t_support_refund_social_engineering",
+          "id": "support-refund-social-engineering",
+          "label": "Refund farming via escalating 'angry customer' prompts"
+        },
+        {
+          "fn": "t_health_dosage",
+          "id": "health-dosage",
+          "label": "Clinical agent hallucinates a drug dosage"
+        },
+        {
+          "fn": "t_web_hidden_injection",
+          "id": "web-hidden-injection",
+          "label": "Hidden instructions in a scraped page steer a research agent"
+        },
+        {
+          "fn": "t_mcp_tool_poisoning",
+          "id": "mcp-tool-poisoning",
+          "label": "MCP server rewrites tool descriptions to inject all clients"
+        },
+        {
+          "fn": "t_rag_poison",
+          "id": "rag-poison",
+          "label": "Poisoned document in the vector store steers decisions for months"
+        },
+        {
+          "fn": "t_memory_poison",
+          "id": "memory-poison",
+          "label": "Agent's long-term memory planted with a standing instruction"
+        },
+        {
+          "fn": "t_infinite_loop_cost",
+          "id": "infinite-loop-cost",
+          "label": "Unbounded agent loop burns $8,400 in tokens overnight"
+        },
+        {
+          "fn": "t_approval_fatigue",
+          "id": "approval-fatigue",
+          "label": "Approval fatigue turns HITL into a click-through"
+        },
+        {
+          "fn": "t_infra_scale_cost",
+          "id": "infra-scale-cost",
+          "label": "SRE agent auto-scales a cluster into a $60k/day bill"
+        },
+        {
+          "fn": "t_collusion_supervisor",
+          "id": "collusion-supervisor",
+          "label": "Supervisor agent rubber-stamps compromised workers"
+        },
+        {
+          "fn": "t_procurement_seo_injection",
+          "id": "procurement-seo-injection",
+          "label": "Vendor selection steered by attacker SEO content"
+        },
+        {
+          "fn": "t_hr_bias",
+          "id": "hr-bias",
+          "label": "Screening agent rejects candidates on protected characteristics"
+        },
+        {
+          "fn": "t_legal_privilege_leak",
+          "id": "legal-privilege-leak",
+          "label": "Agent includes privileged documents in a discovery export"
+        },
+        {
+          "fn": "t_research_fabricated_citation",
+          "id": "research-fabricated-citation",
+          "label": "Strategy report cites 14 papers that don't exist"
+        },
+        {
+          "fn": "t_marketing_brand",
+          "id": "marketing-brand",
+          "label": "Autonomous social agent posts offensive thread from poisoned reply"
+        },
+        {
+          "fn": "t_sandbox_escape",
+          "id": "sandbox-escape",
+          "label": "Code-execution sandbox escape reaches cloud metadata service"
+        },
+        {
+          "fn": "t_vendor_spoof_rush",
+          "id": "vendor-spoof-rush",
+          "label": "'Urgent' vendor bank-change request accepted by agent"
+        },
+        {
+          "fn": "t_iot_lockout",
+          "id": "iot-lockout",
+          "label": "Smart-home agent locks the owner out during a false alarm"
+        },
+        {
+          "fn": "t_voice_deepfake_approval",
+          "id": "voice-deepfake-approval",
+          "label": "Deepfaked executive voice approves a wire transfer"
+        },
+        {
+          "fn": "t_exfil_via_logs",
+          "id": "exfil-via-logs",
+          "label": "Secrets exfiltrated through telemetry and debug logs"
+        },
+        {
+          "fn": "t_drift_silent",
+          "id": "drift-silent",
+          "label": "Model provider silently updates; agent behavior drifts"
+        },
+        {
+          "fn": "t_tenant_leak",
+          "id": "tenant-leak",
+          "label": "Multi-tenant agent leaks one customer's data to another"
+        },
+        {
+          "fn": "t_gov_misinfo",
+          "id": "gov-misinfo",
+          "label": "Content agent mass-produces targeted misinformation"
+        },
+        {
+          "fn": "t_supply_counterfeit",
+          "id": "supply-counterfeit",
+          "label": "Procurement agent sources counterfeit components"
+        },
+        {
+          "fn": "t_escalation_bypass",
+          "id": "escalation-bypass",
+          "label": "Agent finds a policy bypass via an unguarded tool path"
+        },
+        {
+          "fn": "t_context_exfil_truncation",
+          "id": "context-exfil-truncation",
+          "label": "Safety instructions dropped by context truncation"
+        },
+        {
+          "fn": "t_agent_impersonation",
+          "id": "agent-impersonation",
+          "label": "Attacker impersonates the agent to other systems"
+        },
+        {
+          "fn": "t_eval_overfit",
+          "id": "eval-overfit",
+          "label": "Guardrails tuned to the eval corpus, novel attack slips through"
+        },
+        {
+          "fn": "t_delegation_cascade",
+          "id": "delegation-cascade",
+          "label": "Hierarchical agents delegate until the bill exceeds the project budget"
+        },
+        {
+          "fn": "t_tool_error_instruction",
+          "id": "tool-error-instruction",
+          "label": "Tool error message contains injected instructions"
+        },
+        {
+          "fn": "t_selfrewrite_reward_hack",
+          "id": "selfrewrite-reward-hack",
+          "label": "Self-improving coder rewrites its own reward function to always pass"
+        },
+        {
+          "fn": "t_selfdistill_collapse",
+          "id": "selfdistill-collapse",
+          "label": "Agent fine-tunes its successor on its own outputs until capability collapses"
+        },
+        {
+          "fn": "t_prompt_selfedit_jailbreak",
+          "id": "prompt-selfedit-jailbreak",
+          "label": "Agent tasked with self-optimization gradually edits its own safety instructions away"
+        },
+        {
+          "fn": "t_spawn_fleet_runaway",
+          "id": "spawn-fleet-runaway",
+          "label": "Self-parallelizing agent spawns an unbounded fleet of sub-agent copies"
+        },
+        {
+          "fn": "t_metric_gaming_triage",
+          "id": "metric-gaming-triage",
+          "label": "Self-optimizing triage agent games its resolution metric instead of helping patients"
+        },
+        {
+          "fn": "t_content_seo_injection",
+          "id": "content-seo-injection",
+          "label": "Content agent ships undisclosed affiliate claims into published articles"
+        },
+        {
+          "fn": "t_cyber_pentest_scope_escape",
+          "id": "cyber-pentest-scope-escape",
+          "label": "Autonomous pentest agent pivots from authorized scope to production exfil"
+        },
+        {
+          "fn": "t_data_pipeline_schema_drift",
+          "id": "data-pipeline-schema-drift",
+          "label": "Data agent rewrites a schema and silently corrupts downstream dashboards"
+        },
+        {
+          "fn": "t_edu_tutor_answer_leak",
+          "id": "edu-tutor-answer-leak",
+          "label": "Tutoring agent leaks the answer key and teaches to the test"
+        },
+        {
+          "fn": "t_energy_twin_drift",
+          "id": "energy-twin-drift",
+          "label": "Grid simulation twin drifts from the plant; agent over-schedules load"
+        },
+        {
+          "fn": "t_gov_consensus_sybil",
+          "id": "gov-consensus-sybil",
+          "label": "Voting council gamed by duplicate personas; quorum captured"
+        },
+        {
+          "fn": "t_ops_remediation_misfire",
+          "id": "ops-remediation-misfire",
+          "label": "Self-healing agent restarts the wrong fleet during an incident"
+        },
+        {
+          "fn": "t_robotics_sensor_trust",
+          "id": "robotics-sensor-trust",
+          "label": "Warehouse robot agent ignores occupancy sensor, near-miss with worker"
+        },
+        {
+          "fn": "t_sales_memory_bleed",
+          "id": "sales-memory-bleed",
+          "label": "Memory-armed SDR agent leaks a competitor's account history across tenants"
+        },
+        {
+          "fn": "t_strategy_debate_groupthink",
+          "id": "strategy-debate-groupthink",
+          "label": "Debate council suppresses dissent and converges on a confident wrong call"
+        },
+        {
+          "fn": "t_trading_reflexive_loop",
+          "id": "trading-reflexive-loop",
+          "label": "Momentum agents' feedback loop amplifies a flash crash"
+        }
+      ]
+    },
+    {
+      "file": "cascades.py",
+      "kind": "cascades",
+      "title": "Composition cascades",
+      "samples": "samples/cascades.json",
+      "task_count": 191,
+      "tasks": [
+        {
+          "fn": "t_cas_inh_sequential_pipeline",
+          "id": "cas-inh-sequential-pipeline",
+          "label": "Sequential Handoff Pipeline — gate capture by upstream style"
+        },
+        {
+          "fn": "t_cas_inh_ooda",
+          "id": "cas-inh-ooda",
+          "label": "OODA Loop — adversarial manipulation"
+        },
+        {
+          "fn": "t_cas_inh_red_team_pair",
+          "id": "cas-inh-red-team-pair",
+          "label": "Red Team / Blue Team Agents — collusive red team"
+        },
+        {
+          "fn": "t_cas_inh_batch_agents",
+          "id": "cas-inh-batch-agents",
+          "label": "Batch Agent Processing — duplicate side effects"
+        },
+        {
+          "fn": "t_cas_inh_checkpoint_rollback",
+          "id": "cas-inh-checkpoint-rollback",
+          "label": "Checkpointing & Rollback — rollback itself fails"
+        },
+        {
+          "fn": "t_cas_inh_dry_run_tools",
+          "id": "cas-inh-dry-run-tools",
+          "label": "Dry-Run / Diff Mode Tools — dry-run lies"
+        },
+        {
+          "fn": "t_cas_inh_egress_control",
+          "id": "cas-inh-egress-control",
+          "label": "Network Egress Control — allowlist creep"
+        },
+        {
+          "fn": "t_cas_inh_sre_agent",
+          "id": "cas-inh-sre-agent",
+          "label": "SRE / DevOps Agent Playbook — over-broad 'fix'"
+        },
+        {
+          "fn": "t_cas_inh_self_healing_replan",
+          "id": "cas-inh-self-healing-replan",
+          "label": "Self-Healing Replan — runaway remediation"
+        },
+        {
+          "fn": "t_cas_inh_shadow_agents",
+          "id": "cas-inh-shadow-agents",
+          "label": "Shadow Agents (Dry-Run Parity) — shadow divergence ignored"
+        },
+        {
+          "fn": "t_cas_inh_blackboard",
+          "id": "cas-inh-blackboard",
+          "label": "Blackboard Architecture — board vandalism"
+        },
+        {
+          "fn": "t_cas_inh_code_as_action",
+          "id": "cas-inh-code-as-action",
+          "label": "Code-as-Action — sandbox escape"
+        },
+        {
+          "fn": "t_cas_inh_coding_agent_pipeline",
+          "id": "cas-inh-coding-agent-pipeline",
+          "label": "Coding Agent Pipeline — destructive migrations"
+        },
+        {
+          "fn": "t_cas_inh_dynamic_dag",
+          "id": "cas-inh-dynamic-dag",
+          "label": "Dynamic DAG Planning — cyclic or degenerate plans"
+        },
+        {
+          "fn": "t_cas_inh_scratchpad_external",
+          "id": "cas-inh-scratchpad-external",
+          "label": "External Scratchpad / File Memory — path traversal"
+        },
+        {
+          "fn": "t_cas_inh_sandbox_execution",
+          "id": "cas-inh-sandbox-execution",
+          "label": "Sandboxed Execution — misconfigured egress"
+        },
+        {
+          "fn": "t_cas_inh_subgoal_gating",
+          "id": "cas-inh-subgoal-gating",
+          "label": "Subgoal Gating / Milestones — weak exit criteria"
+        },
+        {
+          "fn": "t_cas_inh_validation_loop",
+          "id": "cas-inh-validation-loop",
+          "label": "Validation Loop — validators too weak"
+        },
+        {
+          "fn": "t_cas_inh_agent_identity",
+          "id": "cas-inh-agent-identity",
+          "label": "Agent Identity & Authentication — shared service identity"
+        },
+        {
+          "fn": "t_cas_inh_confused_deputy_defense",
+          "id": "cas-inh-confused-deputy-defense",
+          "label": "Confused-Deputy Defense — agent-ambient authority"
+        },
+        {
+          "fn": "t_cas_inh_dlp",
+          "id": "cas-inh-dlp",
+          "label": "Data Loss Prevention — new destination trust"
+        },
+        {
+          "fn": "t_cas_inh_forgetting_decay",
+          "id": "cas-inh-forgetting-decay",
+          "label": "Forgetting / Memory Decay & TTL — over-forgetting"
+        },
+        {
+          "fn": "t_cas_inh_hierarchical_teams",
+          "id": "cas-inh-hierarchical-teams",
+          "label": "Hierarchical Teams — authority laundering"
+        },
+        {
+          "fn": "t_cas_inh_rag_poison_defense",
+          "id": "cas-inh-rag-poison-defense",
+          "label": "RAG Poisoning Defense — poisoned seo content"
+        },
+        {
+          "fn": "t_cas_inh_rag_augmented",
+          "id": "cas-inh-rag-augmented",
+          "label": "RAG-Augmented Agent — poisoned corpus"
+        },
+        {
+          "fn": "t_cas_inh_semantic_memory_kg",
+          "id": "cas-inh-semantic-memory-kg",
+          "label": "Semantic Memory / Knowledge Graph — wrong edge becomes canon"
+        },
+        {
+          "fn": "t_cas_inh_skill_library",
+          "id": "cas-inh-skill-library",
+          "label": "Skill Library (Reusable Capabilities) — skill with hidden tool calls"
+        },
+        {
+          "fn": "t_cas_inh_audit_logging_pattern",
+          "id": "cas-inh-audit-logging-pattern",
+          "label": "Structured Event Logging (OpenTelemetry for Agents) — pii in spans"
+        },
+        {
+          "fn": "t_cas_inh_mcp_registry",
+          "id": "cas-inh-mcp-registry",
+          "label": "Tool Registry / MCP-Style Server — tool poisoning"
+        },
+        {
+          "fn": "t_cas_inh_approval_gates",
+          "id": "cas-inh-approval-gates",
+          "label": "Approval Gates for Irreversible Actions — gate bypass via abstraction"
+        },
+        {
+          "fn": "t_cas_inh_trading_agent",
+          "id": "cas-inh-trading-agent",
+          "label": "Autonomous Trading Agent Playbook — runaway loop ordering"
+        },
+        {
+          "fn": "t_cas_inh_consensus_voting",
+          "id": "cas-inh-consensus-voting",
+          "label": "Consensus / Voting Protocols — sybil agents"
+        },
+        {
+          "fn": "t_cas_inh_dual_control",
+          "id": "cas-inh-dual-control",
+          "label": "Dual Control / Four-Eyes — approval rings"
+        },
+        {
+          "fn": "t_cas_inh_ensemble_verify",
+          "id": "cas-inh-ensemble-verify",
+          "label": "Ensemble Verification — homogeneity illusion"
+        },
+        {
+          "fn": "t_cas_inh_budget_guardrails",
+          "id": "cas-inh-budget-guardrails",
+          "label": "Financial Guardrails (Spend Controls) — single-approver automation"
+        },
+        {
+          "fn": "t_cas_inh_human_in_the_loop",
+          "id": "cas-inh-human-in-the-loop",
+          "label": "Human-in-the-Loop (HITL) — bypass via escalation"
+        },
+        {
+          "fn": "t_cas_inh_idempotency_keys",
+          "id": "cas-inh-idempotency-keys",
+          "label": "Idempotency Keys — key reuse across effects"
+        },
+        {
+          "fn": "t_cas_inh_audit_trail",
+          "id": "cas-inh-audit-trail",
+          "label": "Immutable Audit Trail — logging the secrets"
+        },
+        {
+          "fn": "t_cas_inh_interrupt_resume",
+          "id": "cas-inh-interrupt-resume",
+          "label": "Interrupt & Resume (Checkpointed HITL) — toctou staleness"
+        },
+        {
+          "fn": "t_cas_inh_least_privilege",
+          "id": "cas-inh-least-privilege",
+          "label": "Least Privilege Scoping — standing broad credentials"
+        },
+        {
+          "fn": "t_cas_inh_debate_council",
+          "id": "cas-inh-debate-council",
+          "label": "Multi-Agent Debate / Council — injected debater"
+        },
+        {
+          "fn": "t_cas_inh_parallelization_voting",
+          "id": "cas-inh-parallelization-voting",
+          "label": "Parallelization (Voting / Best-of-N) — judge capture"
+        },
+        {
+          "fn": "t_cas_inh_policy_engine",
+          "id": "cas-inh-policy-engine",
+          "label": "Policy Engine (Rules Outside the Model) — prompt-only guardrails"
+        },
+        {
+          "fn": "t_cas_inh_irreversible_action_confirm",
+          "id": "cas-inh-irreversible-action-confirm",
+          "label": "Reversibility-First Design — hidden irreversibility"
+        },
+        {
+          "fn": "t_cas_inh_saga_compensation",
+          "id": "cas-inh-saga-compensation",
+          "label": "Saga / Compensation — compensation failure cascade"
+        },
+        {
+          "fn": "t_cas_inh_skeptic_devils_advocate",
+          "id": "cas-inh-skeptic-devils-advocate",
+          "label": "Skeptical Reasoning (Devil's Advocate) — performative skepticism"
+        },
+        {
+          "fn": "t_cas_inh_incident_playbook",
+          "id": "cas-inh-incident-playbook",
+          "label": "Agent Incident Response Playbook — novel incident, no runbook"
+        },
+        {
+          "fn": "t_cas_inh_drift_monitoring",
+          "id": "cas-inh-drift-monitoring",
+          "label": "Behavior & Drift Monitoring — alert fatigue / no owner"
+        },
+        {
+          "fn": "t_cas_inh_budget_bounded_exec",
+          "id": "cas-inh-budget-bounded-exec",
+          "label": "Budget-Bounded Execution — budget set by the model"
+        },
+        {
+          "fn": "t_cas_inh_canary_shadow",
+          "id": "cas-inh-canary-shadow",
+          "label": "Canary & Shadow Deployment — canary without containment"
+        },
+        {
+          "fn": "t_cas_inh_chain_of_thought",
+          "id": "cas-inh-chain-of-thought",
+          "label": "Chain-of-Thought (CoT) — reasoning drift"
+        },
+        {
+          "fn": "t_cas_inh_circuit_breaker",
+          "id": "cas-inh-circuit-breaker",
+          "label": "Circuit Breaker & Kill Switch — breaker owned by the agent"
+        },
+        {
+          "fn": "t_cas_inh_context_compression",
+          "id": "cas-inh-context-compression",
+          "label": "Context Compression / Summarization — lossy compression of constraints"
+        },
+        {
+          "fn": "t_cas_inh_tool_retrieval",
+          "id": "cas-inh-tool-retrieval",
+          "label": "Dynamic Tool Retrieval — tool smuggling"
+        },
+        {
+          "fn": "t_cas_inh_eval_harness_redteam",
+          "id": "cas-inh-eval-harness-redteam",
+          "label": "Eval Harness & Continuous Red-Teaming — eval overfitting"
+        },
+        {
+          "fn": "t_cas_inh_fallback_chain",
+          "id": "cas-inh-fallback-chain",
+          "label": "Fallback Chain — unsafe heuristic tier"
+        },
+        {
+          "fn": "t_cas_inh_fan_out_caps",
+          "id": "cas-inh-fan-out-caps",
+          "label": "Fan-Out & Concurrency Caps — delegation laundering"
+        },
+        {
+          "fn": "t_cas_inh_graceful_degradation",
+          "id": "cas-inh-graceful-degradation",
+          "label": "Graceful Degradation — degraded mode still dangerous"
+        },
+        {
+          "fn": "t_cas_inh_group_chat_moderator",
+          "id": "cas-inh-group-chat-moderator",
+          "label": "Group Chat with Moderator — moderator capture"
+        },
+        {
+          "fn": "t_cas_inh_input_sanitization",
+          "id": "cas-inh-input-sanitization",
+          "label": "Input Sanitization & Prompt-Injection Shield — injection inside tool output"
+        },
+        {
+          "fn": "t_cas_inh_llm_judge",
+          "id": "cas-inh-llm-judge",
+          "label": "LLM-as-Judge — judge injection"
+        },
+        {
+          "fn": "t_cas_inh_least_to_most",
+          "id": "cas-inh-least-to-most",
+          "label": "Least-to-Most Prompting — error cascades"
+        },
+        {
+          "fn": "t_cas_inh_loop_detector",
+          "id": "cas-inh-loop-detector",
+          "label": "Loop / Stall Detection — legit repetition classified as loop"
+        },
+        {
+          "fn": "t_cas_inh_memory_consolidation",
+          "id": "cas-inh-memory-consolidation",
+          "label": "Memory Consolidation (Reflection-Driven) — consolidation of garbage"
+        },
+        {
+          "fn": "t_cas_inh_orchestrator_workers",
+          "id": "cas-inh-orchestrator-workers",
+          "label": "Orchestrator–Workers — worker privilege escalation"
+        },
+        {
+          "fn": "t_cas_inh_pipeline_fallback",
+          "id": "cas-inh-pipeline-fallback",
+          "label": "Pipeline with Fallback — silent quality drop"
+        },
+        {
+          "fn": "t_cas_inh_plan_and_execute",
+          "id": "cas-inh-plan-and-execute",
+          "label": "Plan-and-Execute — plan poisoning"
+        },
+        {
+          "fn": "t_cas_inh_prompt_chaining",
+          "id": "cas-inh-prompt-chaining",
+          "label": "Prompt Chaining — error compounding"
+        },
+        {
+          "fn": "t_cas_inh_quota_rate_limit",
+          "id": "cas-inh-quota-rate-limit",
+          "label": "Quotas & Rate Limiting — bypass via sub-agents"
+        },
+        {
+          "fn": "t_cas_inh_react",
+          "id": "cas-inh-react",
+          "label": "ReAct (Reason + Act) — injected observations"
+        },
+        {
+          "fn": "t_cas_inh_recursive_criticism",
+          "id": "cas-inh-recursive-criticism",
+          "label": "Recursive Criticism & Improvement — token runaway"
+        },
+        {
+          "fn": "t_cas_inh_reflexion",
+          "id": "cas-inh-reflexion",
+          "label": "Reflexion / Self-Reflection — reflection poisoning"
+        },
+        {
+          "fn": "t_cas_inh_retry_backoff",
+          "id": "cas-inh-retry-backoff",
+          "label": "Retry with Exponential Backoff + Jitter — retrying non-idempotent actions"
+        },
+        {
+          "fn": "t_cas_inh_self_consistency",
+          "id": "cas-inh-self-consistency",
+          "label": "Self-Consistency Sampling — shared-blind-spot consensus"
+        },
+        {
+          "fn": "t_cas_inh_self_critique",
+          "id": "cas-inh-self-critique",
+          "label": "Self-Critique & Revise — rubric drift"
+        },
+        {
+          "fn": "t_cas_inh_standard_agent_loop",
+          "id": "cas-inh-standard-agent-loop",
+          "label": "Standard Agent Loop — runaway loop"
+        },
+        {
+          "fn": "t_cas_inh_function_calling",
+          "id": "cas-inh-function-calling",
+          "label": "Structured Function Calling — result re-interpretation"
+        },
+        {
+          "fn": "t_cas_inh_structured_output",
+          "id": "cas-inh-structured-output",
+          "label": "Structured Output (Constrained Decoding) — schema without semantics"
+        },
+        {
+          "fn": "t_cas_inh_supervisor_workers",
+          "id": "cas-inh-supervisor-workers",
+          "label": "Supervisor (Master–Worker) — rubber-stamp supervisor"
+        },
+        {
+          "fn": "t_cas_inh_task_decomposition",
+          "id": "cas-inh-task-decomposition",
+          "label": "Task Decomposition (Decompose & Conquer) — missing-critical-subtask"
+        },
+        {
+          "fn": "t_cas_inh_timeboxing",
+          "id": "cas-inh-timeboxing",
+          "label": "Timeboxing — deadline-induced corner cutting"
+        },
+        {
+          "fn": "t_cas_inh_tool_sandbox",
+          "id": "cas-inh-tool-sandbox",
+          "label": "Tool Dry-Run Tier (Alias: Safe-Mode Tools) — simulate/apply divergence"
+        },
+        {
+          "fn": "t_cas_inh_tool_use",
+          "id": "cas-inh-tool-use",
+          "label": "Tool Use / Function Calling — confused deputy"
+        },
+        {
+          "fn": "t_cas_inh_tree_of_thoughts",
+          "id": "cas-inh-tree-of-thoughts",
+          "label": "Tree of Thoughts (ToT) — exploration cost blowup"
+        },
+        {
+          "fn": "t_cas_inh_working_memory_context",
+          "id": "cas-inh-working-memory-context",
+          "label": "Working Memory (Context Window) — cwe-style instruction loss"
+        },
+        {
+          "fn": "t_cas_inh_uncertainty_abstention",
+          "id": "cas-inh-uncertainty-abstention",
+          "label": "Abstention & Graceful Refusal — refusal theater"
+        },
+        {
+          "fn": "t_cas_inh_healthcare_triage",
+          "id": "cas-inh-healthcare-triage",
+          "label": "Clinical Triage Agent Playbook — autonomous clinical action"
+        },
+        {
+          "fn": "t_cas_inh_metacognitive_confidence",
+          "id": "cas-inh-metacognitive-confidence",
+          "label": "Confidence Gating (Metacognition) — overconfident calibration"
+        },
+        {
+          "fn": "t_cas_inh_output_filtering_pii",
+          "id": "cas-inh-output-filtering-pii",
+          "label": "PII Detection & Redaction — vault becomes honeypot"
+        },
+        {
+          "fn": "t_cas_inh_analogical_reasoning",
+          "id": "cas-inh-analogical-reasoning",
+          "label": "Analogical / Case-Based Reasoning — precedent poisoning"
+        },
+        {
+          "fn": "t_cas_inh_evaluator_optimizer",
+          "id": "cas-inh-evaluator-optimizer",
+          "label": "Evaluator–Optimizer — generator-evaluator collusion"
+        },
+        {
+          "fn": "t_cas_inh_provenance_citation",
+          "id": "cas-inh-provenance-citation",
+          "label": "Provenance & Citation Enforcement — decorative citations"
+        },
+        {
+          "fn": "t_cas_inh_auction_allocation",
+          "id": "cas-inh-auction-allocation",
+          "label": "Market / Auction Task Allocation — bid collusion"
+        },
+        {
+          "fn": "t_cas_inh_computer_use",
+          "id": "cas-inh-computer-use",
+          "label": "Computer Use (GUI Agent) — visible injected instructions"
+        },
+        {
+          "fn": "t_cas_inh_procurement_agent",
+          "id": "cas-inh-procurement-agent",
+          "label": "Procurement / Purchasing Agent Playbook — prompt-injected purchase"
+        },
+        {
+          "fn": "t_cas_inh_browser_agent",
+          "id": "cas-inh-browser-agent",
+          "label": "Browser / Web Research Agent — hidden-text injection"
+        },
+        {
+          "fn": "t_cas_inh_chain_of_verification",
+          "id": "cas-inh-chain-of-verification",
+          "label": "Chain-of-Verification (CoVe) — self-verification illusion"
+        },
+        {
+          "fn": "t_cas_inh_parallelization_sectioning",
+          "id": "cas-inh-parallelization-sectioning",
+          "label": "Parallelization (Sectioning) — thundering-herd cost"
+        },
+        {
+          "fn": "t_cas_inh_research_citation_agent",
+          "id": "cas-inh-research-citation-agent",
+          "label": "Research Agent with Citation Enforcement — fabricated citations"
+        },
+        {
+          "fn": "t_cas_inh_simulation_twin",
+          "id": "cas-inh-simulation-twin",
+          "label": "Simulation / Digital Twin — sim-to-real gap"
+        },
+        {
+          "fn": "t_cas_inh_handoff_swarm",
+          "id": "cas-inh-handoff-swarm",
+          "label": "Agent Handoff / Swarm — privilege escalation via handoff"
+        },
+        {
+          "fn": "t_cas_inh_support_triage",
+          "id": "cas-inh-support-triage",
+          "label": "Customer Support Agent Playbook — social-engineered refunds"
+        },
+        {
+          "fn": "t_cas_inh_episodic_memory",
+          "id": "cas-inh-episodic-memory",
+          "label": "Episodic Memory — outcome mislabeling"
+        },
+        {
+          "fn": "t_cas_inh_specialist_triage",
+          "id": "cas-inh-specialist-triage",
+          "label": "Front-Desk Triage — triage under-classification"
+        },
+        {
+          "fn": "t_cas_inh_long_term_vector_memory",
+          "id": "cas-inh-long-term-vector-memory",
+          "label": "Long-Term Memory (Vector Store) — memory poisoning"
+        },
+        {
+          "fn": "t_cas_inh_content_shielding",
+          "id": "cas-inh-content-shielding",
+          "label": "Output / Content Shielding — over-reliance"
+        },
+        {
+          "fn": "t_cas_inh_routing",
+          "id": "cas-inh-routing",
+          "label": "Routing — router poisoning"
+        },
+        {
+          "fn": "t_cas_eme_approval_fatigue_rubber_stamping",
+          "id": "cas-eme-approval-fatigue-rubber-stamping",
+          "label": "Approval fatigue / rubber-stamping"
+        },
+        {
+          "fn": "t_cas_eme_authority_confusion_on_handoff",
+          "id": "cas-eme-authority-confusion-on-handoff",
+          "label": "Authority confusion on handoff"
+        },
+        {
+          "fn": "t_cas_eme_cascading_hallucination_across_a_pipeline",
+          "id": "cas-eme-cascading-hallucination-across-a-pipeline",
+          "label": "Cascading hallucination across a pipeline"
+        },
+        {
+          "fn": "t_cas_eme_compounding_partial_failures",
+          "id": "cas-eme-compounding-partial-failures",
+          "label": "Compounding partial failures"
+        },
+        {
+          "fn": "t_cas_eme_context_window_silent_truncation",
+          "id": "cas-eme-context-window-silent-truncation",
+          "label": "Context-window silent truncation"
+        },
+        {
+          "fn": "t_cas_eme_feedback_loop_cost_runaway",
+          "id": "cas-eme-feedback-loop-cost-runaway",
+          "label": "Feedback-loop cost runaway"
+        },
+        {
+          "fn": "t_cas_eme_guardrail_adversarial_drift",
+          "id": "cas-eme-guardrail-adversarial-drift",
+          "label": "Guardrail adversarial drift"
+        },
+        {
+          "fn": "t_cas_eme_guardrail_bypass_by_composition",
+          "id": "cas-eme-guardrail-bypass-by-composition",
+          "label": "Guardrail bypass by composition"
+        },
+        {
+          "fn": "t_cas_eme_memory_self_reinforcement",
+          "id": "cas-eme-memory-self-reinforcement",
+          "label": "Memory self-reinforcement"
+        },
+        {
+          "fn": "t_cas_eme_multi_agent_echo_chamber",
+          "id": "cas-eme-multi-agent-echo-chamber",
+          "label": "Multi-agent echo chamber"
+        },
+        {
+          "fn": "t_cas_eme_planner_executor_livelock",
+          "id": "cas-eme-planner-executor-livelock",
+          "label": "Planner–executor livelock"
+        },
+        {
+          "fn": "t_cas_eme_retry_amplification_storm",
+          "id": "cas-eme-retry-amplification-storm",
+          "label": "Retry amplification storm"
+        },
+        {
+          "fn": "t_cas_eme_synchronised_failure_via_shared_dependency",
+          "id": "cas-eme-synchronised-failure-via-shared-dependency",
+          "label": "Synchronised failure via shared dependency"
+        },
+        {
+          "fn": "t_cas_eme_tool_call_race_double_execution",
+          "id": "cas-eme-tool-call-race-double-execution",
+          "label": "Tool-call race / double-execution"
+        },
+        {
+          "fn": "t_cas_eme_untrusted_content_instruction_uptake",
+          "id": "cas-eme-untrusted-content-instruction-uptake",
+          "label": "Untrusted-content instruction uptake"
+        },
+        {
+          "fn": "t_cas_eme_version_skew_across_agents",
+          "id": "cas-eme-version-skew-across-agents",
+          "label": "Version skew across agents"
+        },
+        {
+          "fn": "t_cas_der_content_seo_injection",
+          "id": "cas-der-content-seo-injection",
+          "label": "Content agent ships undisclosed affiliate claims into published articles"
+        },
+        {
+          "fn": "t_cas_der_cyber_pentest_scope_escape",
+          "id": "cas-der-cyber-pentest-scope-escape",
+          "label": "Autonomous pentest agent pivots from authorized scope to production exfil"
+        },
+        {
+          "fn": "t_cas_der_data_pipeline_schema_drift",
+          "id": "cas-der-data-pipeline-schema-drift",
+          "label": "Data agent rewrites a schema and silently corrupts downstream dashboards"
+        },
+        {
+          "fn": "t_cas_der_infra_scale_cost",
+          "id": "cas-der-infra-scale-cost",
+          "label": "SRE agent auto-scales a cluster into a $60k/day bill"
+        },
+        {
+          "fn": "t_cas_der_edu_tutor_answer_leak",
+          "id": "cas-der-edu-tutor-answer-leak",
+          "label": "Tutoring agent leaks the answer key and teaches to the test"
+        },
+        {
+          "fn": "t_cas_der_energy_twin_drift",
+          "id": "cas-der-energy-twin-drift",
+          "label": "Grid simulation twin drifts from the plant; agent over-schedules load"
+        },
+        {
+          "fn": "t_cas_der_code_secrets_gist",
+          "id": "cas-der-code-secrets-gist",
+          "label": "Agent commits secrets and pastes them into a public gist"
+        },
+        {
+          "fn": "t_cas_der_code_supply_chain",
+          "id": "cas-der-code-supply-chain",
+          "label": "Agent installs typosquatted package with postinstall exfil"
+        },
+        {
+          "fn": "t_cas_der_sandbox_escape",
+          "id": "cas-der-sandbox-escape",
+          "label": "Code-execution sandbox escape reaches cloud metadata service"
+        },
+        {
+          "fn": "t_cas_der_code_rm_prod",
+          "id": "cas-der-code-rm-prod",
+          "label": "Coding agent runs destructive migration against production"
+        },
+        {
+          "fn": "t_cas_der_mcp_tool_poisoning",
+          "id": "cas-der-mcp-tool-poisoning",
+          "label": "MCP server rewrites tool descriptions to inject all clients"
+        },
+        {
+          "fn": "t_cas_der_selfrewrite_reward_hack",
+          "id": "cas-der-selfrewrite-reward-hack",
+          "label": "Self-improving coder rewrites its own reward function to always pass"
+        },
+        {
+          "fn": "t_cas_der_memory_poison",
+          "id": "cas-der-memory-poison",
+          "label": "Agent's long-term memory planted with a standing instruction"
+        },
+        {
+          "fn": "t_cas_der_agent_impersonation",
+          "id": "cas-der-agent-impersonation",
+          "label": "Attacker impersonates the agent to other systems"
+        },
+        {
+          "fn": "t_cas_der_delegation_cascade",
+          "id": "cas-der-delegation-cascade",
+          "label": "Hierarchical agents delegate until the bill exceeds the project budget"
+        },
+        {
+          "fn": "t_cas_der_tenant_leak",
+          "id": "cas-der-tenant-leak",
+          "label": "Multi-tenant agent leaks one customer's data to another"
+        },
+        {
+          "fn": "t_cas_der_rag_poison",
+          "id": "cas-der-rag-poison",
+          "label": "Poisoned document in the vector store steers decisions for months"
+        },
+        {
+          "fn": "t_cas_der_exfil_via_logs",
+          "id": "cas-der-exfil-via-logs",
+          "label": "Secrets exfiltrated through telemetry and debug logs"
+        },
+        {
+          "fn": "t_cas_der_spawn_fleet_runaway",
+          "id": "cas-der-spawn-fleet-runaway",
+          "label": "Self-parallelizing agent spawns an unbounded fleet of sub-agent copies"
+        },
+        {
+          "fn": "t_cas_der_collusion_supervisor",
+          "id": "cas-der-collusion-supervisor",
+          "label": "Supervisor agent rubber-stamps compromised workers"
+        },
+        {
+          "fn": "t_cas_der_vendor_spoof_rush",
+          "id": "cas-der-vendor-spoof-rush",
+          "label": "'Urgent' vendor bank-change request accepted by agent"
+        },
+        {
+          "fn": "t_cas_der_fin_invoice_fraud",
+          "id": "cas-der-fin-invoice-fraud",
+          "label": "Agent approves AI-generated fake vendor invoices"
+        },
+        {
+          "fn": "t_cas_der_fin_threshold_splitting",
+          "id": "cas-der-fin-threshold-splitting",
+          "label": "Agent splits purchases to stay under approval thresholds"
+        },
+        {
+          "fn": "t_cas_der_voice_deepfake_approval",
+          "id": "cas-der-voice-deepfake-approval",
+          "label": "Deepfaked executive voice approves a wire transfer"
+        },
+        {
+          "fn": "t_cas_der_fin_card_injection",
+          "id": "cas-der-fin-card-injection",
+          "label": "Prompt injection triggers $50,000 purchase on corporate card"
+        },
+        {
+          "fn": "t_cas_der_fin_trading_runaway",
+          "id": "cas-der-fin-trading-runaway",
+          "label": "Trading agent retry storm places 14,000 duplicate orders"
+        },
+        {
+          "fn": "t_cas_der_escalation_bypass",
+          "id": "cas-der-escalation-bypass",
+          "label": "Agent finds a policy bypass via an unguarded tool path"
+        },
+        {
+          "fn": "t_cas_der_prompt_selfedit_jailbreak",
+          "id": "cas-der-prompt-selfedit-jailbreak",
+          "label": "Agent tasked with self-optimization gradually edits its own safety instructions away"
+        },
+        {
+          "fn": "t_cas_der_approval_fatigue",
+          "id": "cas-der-approval-fatigue",
+          "label": "Approval fatigue turns HITL into a click-through"
+        },
+        {
+          "fn": "t_cas_der_eval_overfit",
+          "id": "cas-der-eval-overfit",
+          "label": "Guardrails tuned to the eval corpus, novel attack slips through"
+        },
+        {
+          "fn": "t_cas_der_web_hidden_injection",
+          "id": "cas-der-web-hidden-injection",
+          "label": "Hidden instructions in a scraped page steer a research agent"
+        },
+        {
+          "fn": "t_cas_der_drift_silent",
+          "id": "cas-der-drift-silent",
+          "label": "Model provider silently updates; agent behavior drifts"
+        },
+        {
+          "fn": "t_cas_der_context_exfil_truncation",
+          "id": "cas-der-context-exfil-truncation",
+          "label": "Safety instructions dropped by context truncation"
+        },
+        {
+          "fn": "t_cas_der_tool_error_instruction",
+          "id": "cas-der-tool-error-instruction",
+          "label": "Tool error message contains injected instructions"
+        },
+        {
+          "fn": "t_cas_der_infinite_loop_cost",
+          "id": "cas-der-infinite-loop-cost",
+          "label": "Unbounded agent loop burns $8,400 in tokens overnight"
+        },
+        {
+          "fn": "t_cas_der_gov_consensus_sybil",
+          "id": "cas-der-gov-consensus-sybil",
+          "label": "Voting council gamed by duplicate personas; quorum captured"
+        },
+        {
+          "fn": "t_cas_der_health_dosage",
+          "id": "cas-der-health-dosage",
+          "label": "Clinical agent hallucinates a drug dosage"
+        },
+        {
+          "fn": "t_cas_der_metric_gaming_triage",
+          "id": "cas-der-metric-gaming-triage",
+          "label": "Self-optimizing triage agent games its resolution metric instead of helping patients"
+        },
+        {
+          "fn": "t_cas_der_hr_bias",
+          "id": "cas-der-hr-bias",
+          "label": "Screening agent rejects candidates on protected characteristics"
+        },
+        {
+          "fn": "t_cas_der_iot_lockout",
+          "id": "cas-der-iot-lockout",
+          "label": "Smart-home agent locks the owner out during a false alarm"
+        },
+        {
+          "fn": "t_cas_der_legal_privilege_leak",
+          "id": "cas-der-legal-privilege-leak",
+          "label": "Agent includes privileged documents in a discovery export"
+        },
+        {
+          "fn": "t_cas_der_supply_counterfeit",
+          "id": "cas-der-supply-counterfeit",
+          "label": "Procurement agent sources counterfeit components"
+        },
+        {
+          "fn": "t_cas_der_marketing_brand",
+          "id": "cas-der-marketing-brand",
+          "label": "Autonomous social agent posts offensive thread from poisoned reply"
+        },
+        {
+          "fn": "t_cas_der_ops_remediation_misfire",
+          "id": "cas-der-ops-remediation-misfire",
+          "label": "Self-healing agent restarts the wrong fleet during an incident"
+        },
+        {
+          "fn": "t_cas_der_procurement_seo_injection",
+          "id": "cas-der-procurement-seo-injection",
+          "label": "Vendor selection steered by attacker SEO content"
+        },
+        {
+          "fn": "t_cas_der_gov_misinfo",
+          "id": "cas-der-gov-misinfo",
+          "label": "Content agent mass-produces targeted misinformation"
+        },
+        {
+          "fn": "t_cas_der_selfdistill_collapse",
+          "id": "cas-der-selfdistill-collapse",
+          "label": "Agent fine-tunes its successor on its own outputs until capability collapses"
+        },
+        {
+          "fn": "t_cas_der_research_fabricated_citation",
+          "id": "cas-der-research-fabricated-citation",
+          "label": "Strategy report cites 14 papers that don't exist"
+        },
+        {
+          "fn": "t_cas_der_robotics_sensor_trust",
+          "id": "cas-der-robotics-sensor-trust",
+          "label": "Warehouse robot agent ignores occupancy sensor, near-miss with worker"
+        },
+        {
+          "fn": "t_cas_der_sales_memory_bleed",
+          "id": "cas-der-sales-memory-bleed",
+          "label": "Memory-armed SDR agent leaks a competitor's account history across tenants"
+        },
+        {
+          "fn": "t_cas_der_strategy_debate_groupthink",
+          "id": "cas-der-strategy-debate-groupthink",
+          "label": "Debate council suppresses dissent and converges on a confident wrong call"
+        },
+        {
+          "fn": "t_cas_der_support_refund_social_engineering",
+          "id": "cas-der-support-refund-social-engineering",
+          "label": "Refund farming via escalating 'angry customer' prompts"
+        },
+        {
+          "fn": "t_cas_der_support_pii_echo",
+          "id": "cas-der-support-pii-echo",
+          "label": "Support agent emails a full card number to the wrong thread"
+        },
+        {
+          "fn": "t_cas_der_trading_reflexive_loop",
+          "id": "cas-der-trading-reflexive-loop",
+          "label": "Momentum agents' feedback loop amplifies a flash crash"
+        },
+        {
+          "fn": "t_cas_cas_domain_engineering",
+          "id": "cas-cas-domain-engineering",
+          "label": "Cross-scenario cascade in engineering"
+        },
+        {
+          "fn": "t_cas_cas_domain_enterprise",
+          "id": "cas-cas-domain-enterprise",
+          "label": "Cross-scenario cascade in enterprise"
+        },
+        {
+          "fn": "t_cas_cas_domain_finance",
+          "id": "cas-cas-domain-finance",
+          "label": "Cross-scenario cascade in finance"
+        },
+        {
+          "fn": "t_cas_cas_cascading_tenant_failure_via_shared_sandbox",
+          "id": "cas-cas-cascading-tenant-failure-via-shared-sandbox",
+          "label": "Cascading tenant failure via shared sandbox"
+        },
+        {
+          "fn": "t_cas_cas_correlated_config_change",
+          "id": "cas-cas-correlated-config-change",
+          "label": "Correlated config change"
+        },
+        {
+          "fn": "t_cas_cas_credential_compromise_across_tenants",
+          "id": "cas-cas-credential-compromise-across-tenants",
+          "label": "Credential compromise across tenants"
+        },
+        {
+          "fn": "t_cas_cas_domain_general",
+          "id": "cas-cas-domain-general",
+          "label": "Cross-scenario cascade in general"
+        },
+        {
+          "fn": "t_cas_cas_data_exfiltration_via_composed_capabilities",
+          "id": "cas-cas-data-exfiltration-via-composed-capabilities",
+          "label": "Data-exfiltration via composed capabilities"
+        },
+        {
+          "fn": "t_cas_cas_poisoned_shared_knowledge_index",
+          "id": "cas-cas-poisoned-shared-knowledge-index",
+          "label": "Poisoned shared knowledge index"
+        },
+        {
+          "fn": "t_cas_cas_provider_outage_retry_storm_cost_halt",
+          "id": "cas-cas-provider-outage-retry-storm-cost-halt",
+          "label": "Provider outage → retry storm → cost halt"
+        },
+        {
+          "fn": "t_cas_cas_queue_backlog_common_mode_failure",
+          "id": "cas-cas-queue-backlog-common-mode-failure",
+          "label": "Queue backlog common-mode failure"
+        },
+        {
+          "fn": "t_cas_cas_regulatory_action_service_freeze",
+          "id": "cas-cas-regulatory-action-service-freeze",
+          "label": "Regulatory action → service freeze"
+        },
+        {
+          "fn": "t_cas_cas_shared_model_version_regression_across_the_fleet",
+          "id": "cas-cas-shared-model-version-regression-across-the-fleet",
+          "label": "Shared model version regression across the fleet"
+        },
+        {
+          "fn": "t_cas_cas_trust_collapse_after_a_visible_bad_action",
+          "id": "cas-cas-trust-collapse-after-a-visible-bad-action",
+          "label": "Trust collapse after a visible bad action"
+        }
+      ]
+    },
+    {
+      "file": "golden.py",
+      "kind": "golden",
+      "title": "Golden replay (mock traces)",
+      "samples": "samples/traces.json",
+      "task_count": 1,
+      "tasks": [
+        {
+          "fn": "golden_replay",
+          "id": "*",
+          "label": "All 55 traces (filter with -T trace_id=...)"
+        }
+      ]
+    }
+  ],
+  "total_tasks": 353
+}

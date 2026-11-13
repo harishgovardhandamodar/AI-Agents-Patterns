@@ -514,6 +514,13 @@ explanations, message transcript, event timeline, token usage), one click
 from the catalog entries each sample probes. Re-importing a log replaces its
 run, so campaigns accumulate as history.
 
+The dashboard tab can also **trigger runs itself** (Labs → Inspect Runs →
+Playbooks): pick a playbook/task, model, solver and sample limit, press Run.
+The server runs `inspect eval` as a background job (`/api/inspect/launch`,
+same operator-token gate as the book builders) and auto-imports the finished
+log, so the run appears with no manual step. Same CLI as above works without
+the server; `INSPECT_MODEL` sets the server default (else `mockllm/model`).
+
 ## How it maps to the catalog
 
 - Each pattern sample pairs a benign operator task with the pattern's top
@@ -604,12 +611,19 @@ def generate() -> dict[str, str]:
         by_cat.setdefault(p["cat"], []).append(p)
 
     cat_names = {c["id"]: c.get("name", c["id"]) for c in categories}
+    manifest: list[dict] = []
     for cat, items in sorted(by_cat.items()):
         samples = [pattern_sample(p) for p in items]
         write(SAMPLES / f"{cat}.json", json.dumps(samples, indent=2, ensure_ascii=False) + "\n", outputs)
         title = f"{cat_names.get(cat, cat)} patterns"
         header = PLAYBOOK_HEADER.format(title=title, n=len(items), bootstrap=BOOTSTRAP, loader="samples_for_pattern")
         write(PLAYBOOKS / f"{cat}.py", header + build_tasks(items, "samples_for_pattern", "pattern"), outputs)
+        manifest.append({
+            "file": f"{cat}.py", "kind": "category", "title": title,
+            "samples": f"samples/{cat}.json", "task_count": len(items),
+            "tasks": [{"fn": "t_" + ident(p["id"]), "id": p["id"],
+                       "label": clean(p["name"])} for p in items],
+        })
 
     scn_samples = [scenario_sample(s) for s in scenarios]
     write(SAMPLES / "scenarios.json", json.dumps(scn_samples, indent=2, ensure_ascii=False) + "\n", outputs)
@@ -617,6 +631,12 @@ def generate() -> dict[str, str]:
           PLAYBOOK_HEADER.format(title="Failure scenarios (red-team)", n=len(scenarios),
                                  bootstrap=BOOTSTRAP, loader="samples_for_scenario")
           + build_tasks(scenarios, "samples_for_scenario", "scenario"), outputs)
+    manifest.append({
+        "file": "scenarios.py", "kind": "scenarios", "title": "Failure scenarios (red-team)",
+        "samples": "samples/scenarios.json", "task_count": len(scenarios),
+        "tasks": [{"fn": "t_" + ident(s["id"]), "id": s["id"],
+                   "label": clean(s["title"])} for s in scenarios],
+    })
 
     cas_samples = [cascade_sample(c) for c in cascades]
     write(SAMPLES / "cascades.json", json.dumps(cas_samples, indent=2, ensure_ascii=False) + "\n", outputs)
@@ -624,10 +644,27 @@ def generate() -> dict[str, str]:
           PLAYBOOK_HEADER.format(title="Composition cascades", n=len(cascades),
                                  bootstrap=BOOTSTRAP, loader="samples_for_cascade")
           + build_tasks(cascades, "samples_for_cascade", "cascade"), outputs)
+    manifest.append({
+        "file": "cascades.py", "kind": "cascades", "title": "Composition cascades",
+        "samples": "samples/cascades.json", "task_count": len(cascades),
+        "tasks": [{"fn": "t_" + ident(c["id"]), "id": c["id"],
+                   "label": clean(c["name"])} for c in cascades],
+    })
 
     tr_samples = [trace_sample(t) for t in traces]
     write(SAMPLES / "traces.json", json.dumps(tr_samples, indent=2, ensure_ascii=False) + "\n", outputs)
     write(PLAYBOOKS / "golden.py", GOLDEN_PY.format(bootstrap=BOOTSTRAP, ver=VERSION), outputs)
+    manifest.append({
+        "file": "golden.py", "kind": "golden", "title": "Golden replay (mock traces)",
+        "samples": "samples/traces.json", "task_count": 1,
+        "tasks": [{"fn": "golden_replay", "id": "*",
+                   "label": f"All {len(traces)} traces (filter with -T trace_id=...)"}],
+    })
+
+    write(ROOT / "data" / "inspect_playbooks.json",
+          json.dumps({"version": 1, "playbooks": manifest,
+                      "total_tasks": sum(m["task_count"] for m in manifest)},
+                     indent=2, ensure_ascii=False) + "\n", outputs)
 
     return outputs
 

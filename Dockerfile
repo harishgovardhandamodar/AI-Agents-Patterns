@@ -33,6 +33,7 @@ COPY js          ./js
 COPY data        ./data
 COPY design      ./design
 COPY tools       ./tools
+COPY inspect_harness ./inspect_harness
 COPY requirements.txt ./requirements.txt
 COPY package.json package-lock.json ./
 
@@ -64,6 +65,7 @@ RUN mkdir -p /app/node_modules && ln -sfn /opt/nodelibs/node_modules/puppeteer /
 RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
  && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir -r requirements.txt \
+ && pip install --no-cache-dir -r inspect_harness/requirements.txt \
  && pip install --no-cache-dir playwright \
  && python3 -m playwright install --with-deps chromium \
  && rm -rf /root/.cache
