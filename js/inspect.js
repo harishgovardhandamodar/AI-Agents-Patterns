@@ -306,7 +306,7 @@ function irHowTo() {
   return '<div class="panel"><h3>Import playbook logs</h3>' +
     '<p class="muted small">Run a playbook under the Inspect harness, then import its detailed log. ' +
     "Each sample keeps its full transcript, scores with explanations, token usage and event timeline.</p>" +
-    '<pre class="mono small">inspect eval inspect_harness/playbooks/scenarios.py --model openai/gpt-5\n' +
+    '<pre class="mono small" style="white-space:pre-wrap">inspect eval inspect_harness/playbooks/scenarios.py --model openai/gpt-5\n' +
     "python3 tools/inspect_log_import.py logs/*.eval\n" +
     "npm run serve  # or: python3 serve.py — then open this tab</pre>" +
     '<p class="muted small">Importer: <span class="mono">tools/inspect_log_import.py</span> → ' +
