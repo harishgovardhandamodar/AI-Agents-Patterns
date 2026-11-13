@@ -20,7 +20,8 @@ const DESIGN_DOCS = [
   { id: "11-self-learning-addon", file: "design/11-self-learning-addon.md", title: "Self-Learning Add-on — Bridging the Lab", group: "Architecture", answers: "The sibling lab on :8220: status bridge, concept map, and the data flow the supplement book is built from" },
   { id: "12-research-graphs", file: "design/12-research-graphs.md", title: "Research Graphs — Self-Learning × RL", group: "Architecture", answers: "Two knowledge graphs, five shared concepts, cross-graph links, trails and collectors" },
   { id: "13-generation-pipeline", file: "design/13-generation-pipeline.md", title: "Generation Pipeline — Research to Books", group: "Generation", answers: "Landscape to book in six stages, axiom/local orchestration, dated runs, gates" },
-  { id: "14-operator-field-notes", file: "design/14-operator-field-notes.md", title: "Operator Field Notes — Experiments & Observations", group: "Generation", answers: "Harish's bench input: dated findings that calibrate the pipeline, plus a capture template" }
+  { id: "14-operator-field-notes", file: "design/14-operator-field-notes.md", title: "Operator Field Notes — Experiments & Observations", group: "Generation", answers: "Harish's bench input: dated findings that calibrate the pipeline, plus a capture template" },
+  { id: "15-inspect-harness", file: "design/15-inspect-harness.md", title: "Inspect Harness — External Evals", group: "Safety", answers: "The UK AISI harness on this catalog: generated playbooks, log import, tab triggering, node routing" },
 ];
 
 /* ---------------- theme ---------------- */
