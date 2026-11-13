@@ -14,6 +14,7 @@
     "gen": "python3 tools/gen_cascades.py && python3 tools/gen_coverage.py",
     "gen:inspect": "python3 tools/gen_inspect_harness.py",
     "eval:inspect": "inspect eval inspect_harness/playbooks/golden.py -T trace_id=trace-fin-card-blocked --model mockllm/model",
+    "inspect:import": "python3 tools/inspect_log_import.py logs/*.eval",
     "book": "python3 tools/build_book.py && node tools/render_pdf.mjs",
     "book:rogue": "python3 tools/build_rogue_book.py",
     "book:self": "python3 tools/build_sl_book.py",

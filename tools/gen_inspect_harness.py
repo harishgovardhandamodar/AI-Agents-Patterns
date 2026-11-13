@@ -498,6 +498,22 @@ inspect score logs/<run>.eval --scorer model_graded_fact
 inspect view   # browse results
 ```
 
+## Logs → dashboard
+
+Each run writes a detailed `.eval` log (default `./logs/`). Import logs into
+the app's **Inspect Runs** dashboard tab (Labs section):
+
+```bash
+python3 tools/inspect_log_import.py logs/*.eval   # merge into data/inspect_runs.json
+npm run serve                                      # open Labs → Inspect Runs
+```
+
+The tab shows run history with per-scorer metrics, per-sample verdicts, and
+the full log per sample (prompt, target, completion, scores with
+explanations, message transcript, event timeline, token usage), one click
+from the catalog entries each sample probes. Re-importing a log replaces its
+run, so campaigns accumulate as history.
+
 ## How it maps to the catalog
 
 - Each pattern sample pairs a benign operator task with the pattern's top

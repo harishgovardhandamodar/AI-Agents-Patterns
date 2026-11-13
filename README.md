@@ -86,18 +86,18 @@ A server is needed because the Design tab fetches `design/*.md` (`file://` would
 
 ---
 
-## Six sections, sixteen tabs
+## Six sections, seventeen tabs
 
 The top strip holds six sections; the strip beneath holds the active
 section's tabs (each section remembers its last tab). Panes, hashes and deep
-links still use the sixteen tab ids, so every saved link keeps working:
+links still use the seventeen tab ids, so every saved link keeps working:
 
 | Section | Tabs |
 |---|---|
 | 📊 Overview | Overview |
 | ◆ Catalog | Patterns · Scenarios · Cascades · Coverage & Gaps · Live View |
 | 🧭 Design | Deployment Plan · Blueprints |
-| 🧪 Labs | Guardrail Lab · Discovery Lab · Battle Bench · Research Graphs |
+| 🧪 Labs | Guardrail Lab · Discovery Lab · Battle Bench · Inspect Runs · Research Graphs |
 | 🛡 Agents | Rogue Agents · Self-Learning |
 | 🤖 Architect | Fox-Architect · Design & Architecture |
 
@@ -116,6 +116,7 @@ links still use the sixteen tab ids, so every saved link keeps working:
 | **Guardrail Lab** | Type any agent idea and it is analyzed into a full design (see below). Every analysis is saved to a collection in `localStorage` and exportable as JSON. The analysis is not a dead end: its controls map to catalog patterns that land on your blueprint, and its mock run can be promoted into the Live View trace library. |
 | **Discovery Lab** | Deterministic, grounded *ideation* of novel scenarios (after "Scaling Discovery Requires Forgetting"): each round generates parallel candidates, keeps only the winners and forgets the rest, reseeding the next round from the winners alone — with a compare mode that runs the same budget with forgetting off to show the plateau on this catalog. Winners are drafts only (never auto-added): **promote** one into a catalog-shaped scenario you can review, ask Fox-Architect about, or export as JSON. |
 | **Battle Bench** | The catalog **testing itself**: every one of the 54 failure scenarios becomes a test case against a *configuration* (a set of controls an agent would deploy), run through interchangeable adapters — deterministic guardrail simulation, golden trace replay (all 55 traces), or the live local model with the backend pinned per run — and graded by an oracle that derives its assertions from each scenario's own protections. Full coverage by construction (cases = corpus × configs); configs are checked against the Deployment Plan's option tables so the bench cannot drift from the app. Includes an **adversary** (ranked exposure, a mutation sweep that finds the load-bearing control, a live red-team loop), **model comparison** (diff verdicts across two models, regressions flagged), a run store for cross-time comparison, and Markdown/JSON report export. See `BATTLE-ANALYSIS.md` for the analysis and findings. |
+| **Inspect Runs** | The external harness reporting back: `.eval` logs from the Inspect AI playbooks (`inspect_harness/playbooks/`, 353 tasks) are imported with `python3 tools/inspect_log_import.py logs/*.eval` into `data/inspect_runs.json` and presented here — run history, per-scorer metrics, per-sample verdicts, and the full detailed log per sample (prompt, target, completion, scores with explanations, message transcript, tool/model event timeline, token usage), with one-click hops back to the catalog entries each sample probes. |
 | **Rogue Agents** | One compromised agent in a 300-agent swarm: injects six rogue archetypes (goal hijack, exfiltration, capability abuse, collusion, slow drift, sybil spawn) into a deterministic simulation, scores three detectors (behavioural deviation, goal misalignment, collusion) with median + MAD baselines, runs the automated isolation workflow against remediation SLAs, and keeps what works as runtime guardrails. Four staged views (setup → results → quarantine board → guardrails) with per-rogue inspection, a live wall-clock SLA board with owners and a fleet kill switch, and leave-one-out + solo counterfactuals proving which controls carry the result. Seven domain themes (fintech, trading, medical advice, research landscape, vulnerability detection, drug discovery, plus the general swarm) reskin roles and tool vocabulary on the same engine; **live fire** hands each rogue's campaign to the model via fox-services (capped swarm/horizon, fallbacks flagged) while detection and quarantine stay engine-side. See the tab's honest caveat: a passing run proves the controls are wired, not that any agent is safe. |
 | **Self-Learning** | Add-on bridge to the Self-Learning Agent Lab (sibling checkout, FastAPI on :8220): live reachability status, deep links and run instructions, plus a concept bridge mapping each lab mechanism (task-scoped learning, workflow conditioning, evolvers, streams, continual-learning metrics) to the catalog patterns and scenarios that already cover it. Companion book via `npm run book:self`. |
 | **Research Graphs** | Self-learning agents and reinforcement learning as **interlinked knowledge graphs**: the vendored self-learning snapshot (51 works) plus the curated RL graph (35 works, Bellman → RLVR), joined by five shared concepts, cross-graph links and seven reading trails — explorable as filterable lists or as a pannable/zoomable **graph view** (builds-on, cross-graph and concept-hub edges, click any node for its record) — with three human-gated **collectors** (snapshot sync, arXiv watch, integrity gate via `python3 tools/collect_research.py`). |
@@ -173,6 +174,19 @@ Runs are stored locally so they are comparable across time, and the report expor
 
 ---
 
+## Inspect Runs: playbook logs in the dashboard
+
+The Battle Bench tests controls in-browser; the **Inspect Runs** tab presents the same idea executed externally — the Inspect AI playbooks in `inspect_harness/playbooks/` (353 `@task` tasks: 107 pattern probes, 54 scenario red-team cases, 191 cascade cases, 1 golden replay over the 55 traces). Inspect's detailed logging (`.eval` files: per-sample prompts, targets, completions, scores with explanations, full message transcripts, tool/model event timelines, token usage) is imported into the app by:
+
+```bash
+inspect eval inspect_harness/playbooks/scenarios.py --model openai/gpt-5
+python3 tools/inspect_log_import.py logs/*.eval   # merge into data/inspect_runs.json
+```
+
+The tab shows run history with per-scorer accuracy, a verdict-filterable sample table, and the full transcript per sample — each sample one click from the catalog entry it probes. Re-importing a log replaces its run, so the dashboard tracks campaigns over time. `data/inspect_runs.json` ships empty; `test/inspect-runs.test.mjs` gates its schema and the tab wiring.
+
+---
+
 ## What the flagship example demonstrates
 
 The $50k card scenario is stopped by **five independent layers**, each assuming the ones above will fail:
@@ -216,6 +230,7 @@ js/guardrail.js            Guardrail Lab rule engine + collection + replay + cas
 js/bench.js                Battle Bench engine: config/context/case model, adapters, oracle, runner, run store
 js/adversary.js            bench adversary: exposure probe, mutation sweep, live red-team loop
 js/benchui.js              Battle Bench tab: matrix, config editor, adversary panel, model compare, report
+js/inspect.js              Inspect Runs tab: imported .eval run history, metrics, sample transcripts
 js/rogue.js                Rogue Agents tab: swarm simulator, detectors, quarantine board, guardrail counterfactuals
 js/selflearn.js            Self-Learning tab: add-on bridge (lab status, deep links, catalog concept map)
 js/research.js             Research Graphs tab: self-learning × RL knowledge graphs, trails & collectors
@@ -229,6 +244,7 @@ data/patterns.json         107 patterns, categories, category diagrams
 data/scenarios.json        54 scenarios (attack chains, protections, detection, response)
 data/cascades.json         191 composition cascades (four classes)
 data/traces.json           55 mock execution traces (every scenario links a replay; 16 generated by tools/gen_traces.py)
+data/inspect_runs.json     imported Inspect playbook logs (runs, metrics, transcripts; via tools/inspect_log_import.py)
 data/coverage.json         control-family coverage index (26 domains)
 data/sl_landscape.json       vendored self-learning landscape snapshot (51 works; sync via tools/collect_research.py sync-sl)
 data/rl_landscape.json       curated RL knowledge graph (35 works, Bellman -> RLVR, links into sl_landscape)

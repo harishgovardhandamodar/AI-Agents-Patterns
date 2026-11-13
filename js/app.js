@@ -565,7 +565,7 @@ function replayTour() { skHelpClose(); onbShow(true); }
 function dlgSelfClose(e) { if (e && e.target === this) closeDetail(); }
 function blurOnEnter(e, el) { if (e && e.key === "Enter" && el) el.blur(); }
 
-/* ---------------- two-level tabs: 6 sections, 16 tabs ----------------
+/* ---------------- two-level tabs: 6 sections, 17 tabs ----------------
    The top strip holds section buttons; the strip beneath holds that
    section's tabs. Panes, tab ids, hashes and deep links are unchanged — only
    the bar is grouped — so every data-act="switchTab"/goTo call, the palette
@@ -574,7 +574,7 @@ const TAB_GROUPS = [
   { id: "overview", label: "📊 Overview", tabs: ["overview"] },
   { id: "catalog", label: "◆ Catalog", tabs: ["patterns", "scenarios", "cascades", "coverage", "live"] },
   { id: "design", label: "🧭 Design", tabs: ["deploy", "blueprint"] },
-  { id: "labs", label: "🧪 Labs", tabs: ["guard", "discovery", "bench", "research"] },
+  { id: "labs", label: "🧪 Labs", tabs: ["guard", "discovery", "bench", "inspect", "research"] },
   { id: "agents", label: "🛡 Agents", tabs: ["rogue", "selflearn"] },
   { id: "books", label: "📚 Books", tabs: ["books"] },
   { id: "architect", label: "🤖 Architect", tabs: ["copilot", "design"] },
@@ -593,6 +593,7 @@ const SUBTAB_LABELS = {
   guard: "🛡 Guardrail Lab",
   discovery: "🧪 Discovery Lab",
   bench: "⚔ Battle Bench",
+  inspect: "📥 Inspect Runs",
   rogue: "🛑 Rogue Agents",
   selflearn: "🧬 Self-Learning",
   books: "📚 Books",
@@ -2121,11 +2122,12 @@ async function loadAll() {
        remaining datasets load in parallel; cascades (the largest, ~423 KB) is
        awaited only by the panes that need it, keeping it off the first-pane
        path. Traces stay eager because the Overview stat cards read its count. */
-    const [pats, scns, trcs, cova] = await Promise.all([
+    const [pats, scns, trcs, cova, iruns] = await Promise.all([
       get("data/patterns.json"), get("data/scenarios.json"),
-      get("data/traces.json"), get("data/coverage.json").catch(() => null)
+      get("data/traces.json"), get("data/coverage.json").catch(() => null),
+      get("data/inspect_runs.json").catch(() => null)
     ]);
-    DATA = { patterns: pats, scenarios: scns, traces: trcs, cascades: null, coverage: cova };
+    DATA = { patterns: pats, scenarios: scns, traces: trcs, cascades: null, coverage: cova, inspectRuns: iruns };
     const paintCounts = () => {
       el("dataStatus").textContent = `${pats.patterns.length} patterns · ${scns.scenarios.length} scenarios · ${trcs.traces.length} traces · ${DATA.cascades ? DATA.cascades.cascades.length : "…"} cascades`;
       paintBadges();
@@ -2156,6 +2158,7 @@ async function loadAll() {
       has("initBlueprint") && ["blueprint", "Blueprints", () => initBlueprint()],
       has("initDiscovery") && ["discovery", "Discovery Lab", () => initDiscovery()],
       has("initBench") && ["bench", "Battle Bench", () => initBench()],
+      has("initInspect") && ["inspect", "Inspect Runs", () => initInspect()],
       has("initRogue") && ["rogue", "Rogue Agents", () => initRogue()],
       has("initSelflearn") && ["selflearn", "Self-Learning", () => initSelflearn()],
       has("initResearch") && ["research", "Research Graphs", () => initResearch()],
