@@ -825,6 +825,13 @@ def inspect_launch(params):
             for old in sorted(_INSPECT_JOBS)[:-5]:
                 del _INSPECT_JOBS[old]
     os.makedirs(INSPECT_LOG_DIR, exist_ok=True)
+    try:
+        probe = os.path.join(INSPECT_LOG_DIR, ".writability-probe")
+        with open(probe, "w") as f:
+            f.write("ok")
+        os.remove(probe)
+    except OSError:
+        return {"error": "log dir %s is not writable (on the host run: mkdir -p logs, owned by the compose user)" % os.path.relpath(INSPECT_LOG_DIR, ROOT)}
     threading.Thread(target=_run_inspect_job, args=(job,), daemon=True).start()
     return {"job": jid, "state": "queued", "params": job["params"]}
 
@@ -1793,7 +1800,7 @@ if __name__ == "__main__":
         print(f"AI Agent Patterns & Guardrails → http://localhost:{PORT}")
         b = ", ".join("%s(%s)" % (x["name"], x["url"]) for x in _backend_list())
         print(f"LLM proxy: model={DEFAULT_MODEL} backends=[{b}]")
-        print("OPERATOR_TOKEN (for mutating /api/books/* and /api/expand/* "
+        print("OPERATOR_TOKEN (for mutating /api/* "
               "calls from non-browser clients):", OPERATOR_TOKEN, flush=True)
         try:
             httpd.serve_forever()
