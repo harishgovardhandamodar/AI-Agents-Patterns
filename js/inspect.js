@@ -437,7 +437,7 @@ function renderInspect() {
   }
 
   host.innerHTML =
-    '<div class="ir-stats">' +
+    '<div class="ov-cards">' +
     '<div class="stat-card"><div class="v">' + runs.length + '</div><div class="k">Imported runs</div></div>' +
     '<div class="stat-card"><div class="v">' + totalSamples + '</div><div class="k">Logged samples</div></div>' +
     '<div class="stat-card"><div class="v">' + (meanAcc == null ? "–" : (meanAcc * 100).toFixed(1) + "%") + '</div><div class="k">Mean accuracy</div></div>' +
