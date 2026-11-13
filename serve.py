@@ -787,7 +787,7 @@ def inspect_nodes_status():
     probes = []
     for nid, n in INSPECT_NODES.items():
         item = {"id": nid, "label": n["label"],
-                "exec": "local" if not n.get("exec_url") else n["exec_url"],
+                "exec": "local" if nid == "local" else (n.get("exec_url") or ""),
                 "exec_configured": True if nid == "local" else bool(n.get("exec_url")),
                 "exec_reachable": True if nid == "local" else None,
                 "model_ollama": n.get("ollama") or "",
