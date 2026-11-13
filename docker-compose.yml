@@ -17,6 +17,7 @@ name: ai-agent-patterns
 
 services:
   web:
+    init: true
     build:
       context: .
       dockerfile: Dockerfile
