@@ -58,6 +58,11 @@ ENV NODE_PATH=/opt/nodelibs/node_modules \
 # ESM `import` ignores NODE_PATH, so link puppeteer into the app tree.
 RUN mkdir -p /app/node_modules && ln -sfn /opt/nodelibs/node_modules/puppeteer /app/node_modules/puppeteer && \
     chmod -R a+rX /opt/nodelibs
+# Debian 13 (trixie) slim no longer ships libatomic.so.1, and Playwright's
+# own driver Node needs it just to start — so `install --with-deps` cannot
+# self-repair. Install it up front.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+ && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir -r requirements.txt \
  && pip install --no-cache-dir playwright \
  && python3 -m playwright install --with-deps chromium \
