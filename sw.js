@@ -83,7 +83,11 @@ const PRECACHE = [
   "design/13-generation-pipeline.md",
   "design/14-operator-field-notes.md",
   "design/15-inspect-harness.md",
+  "design/16-alwayson.md",
   "design/17-explainer.md",
+  "design/alwayson-control.png",
+  "design/alwayson-hero.png",
+  "design/alwayson-loop.png",
 ];
 
 /* Cache the *decoded* body: fetch() hands back a decompressed stream while

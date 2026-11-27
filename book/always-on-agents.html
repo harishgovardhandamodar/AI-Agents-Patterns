@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Always-On Agents</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1a1a1a; font-size: 10.5pt; line-height: 1.55; margin: 0;
+}
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; color: #0b2545; break-after: avoid; }
+h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 10pt; }
+h2 { font-size: 13.5pt; margin: 18pt 0 6pt; border-bottom: 1px solid #d8dee6; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 9pt 16pt; padding-left: 8pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f2f4f7; padding: 0 2px; border-radius: 2px; }
+blockquote { margin: 8pt 0; padding: 6pt 10pt; border-left: 3px solid #0b2545; background: #f6f8fa; font-size: 10pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.2pt; }
+th, td { border: 1px solid #ccd4dd; padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eef2f6; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .02em; }
+tr { break-inside: avoid; }
+figure.diagram { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure.diagram svg { max-width: 100%; max-height: 230mm; height: auto; }
+figcaption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.4pt; color: #55606c; margin-top: 4pt; }
+.pb { page-break-after: always; break-after: page; height: 0; }
+h1.chapter, h1.part, h1.front { page-break-before: always; break-before: page; }
+h1.chapter + .pb { display: none; }
+.titlepage { text-align: center; padding-top: 22%; page-break-after: always; break-after: page; }
+.titlepage h1 { font-size: 30pt; color: #0b2545; margin-bottom: 12pt; }
+.tp-rule { width: 120px; height: 2px; background: #0b2545; margin: 0 auto 26pt; }
+.tp-sub { font-size: 13pt; font-style: italic; color: #33404d; margin-bottom: 30pt; }
+.tp-author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14pt; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6pt; }
+.tp-ed { font-size: 9.5pt; color: #55606c; }
+.toc { page-break-after: always; break-after: page; }
+.toc-part { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; margin: 12pt 0 4pt; color: #0b2545; }
+.toc ul { list-style: none; margin: 0 0 6pt 0; }
+.toc li { margin: 1.5pt 0; font-size: 9.6pt; }
+.toc a { display: flex; align-items: baseline; text-decoration: none; color: inherit; }
+.toc li a { color: #1a1a1a; }
+.toc-part a { color: #0b2545; }
+.toc .t { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 8pt; min-width: 8pt; border-bottom: .7pt dotted #9aa3ad; margin: 0 4pt; }
+.toc .pg { flex: 0 0 auto; min-width: 2.6em; text-align: right;
+           font-variant-numeric: tabular-nums; color: #55606c; }
+</style>
+</head>
+<body>
+<section class="titlepage"><div class="tp-rule"></div><h1>Always-On Agents</h1><p class="tp-sub">Recursive Self-Improvement Around the Clock — and What Humans Must Do to Stay in Control</p><p class="tp-author">Harish Govardhan Damodar</p><p class="tp-ed">First edition — November 2026</p><div class="tp-rule"></div></section>
+<p>A full hands-on guide to agents that recursively improve around the clock — and the human control plane that keeps them yours. Built on 107 patterns, 54 scenarios and 191 cascades, with 12 UML, activity and interaction diagrams. Generated from the catalog and design figures; nothing hand-typed from memory.</p>
+<div class="pb"></div>
+<h1 id="contents" class="">Contents</h1>
+<nav class="toc">
+<ul>
+<li><a href="#preface"><span class="t">Preface</span><span class="dots"></span><span class="pg" data-pg="preface">000</span></a></li>
+<li><a href="#introduction-the-3am-diff"><span class="t">Introduction: the 3am diff</span><span class="dots"></span><span class="pg" data-pg="introduction-the-3am-diff">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-i-foundations"><span class="t">Part I: Foundations</span><span class="dots"></span><span class="pg" data-pg="part-i-foundations">000</span></a></div>
+<ul>
+<li><a href="#chapter-1-what-recursive-self-improvement-is"><span class="t">Chapter 1 · What recursive self-improvement is</span><span class="dots"></span><span class="pg" data-pg="chapter-1-what-recursive-self-improvement-is">000</span></a></li>
+<li><a href="#chapter-2-the-24-7-ooda-loop"><span class="t">Chapter 2 · The 24/7 OODA loop</span><span class="dots"></span><span class="pg" data-pg="chapter-2-the-24-7-ooda-loop">000</span></a></li>
+<li><a href="#chapter-3-taxonomy-of-improvers"><span class="t">Chapter 3 · Taxonomy of improvers</span><span class="dots"></span><span class="pg" data-pg="chapter-3-taxonomy-of-improvers">000</span></a></li>
+<li><a href="#chapter-4-what-humans-must-never-delegate"><span class="t">Chapter 4 · What humans must never delegate</span><span class="dots"></span><span class="pg" data-pg="chapter-4-what-humans-must-never-delegate">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-ii-the-recursive-loop"><span class="t">Part II: The recursive loop</span><span class="dots"></span><span class="pg" data-pg="part-ii-the-recursive-loop">000</span></a></div>
+<ul>
+<li><a href="#chapter-5-stream-router-evolver-harness-grader"><span class="t">Chapter 5 · Stream, router, evolver, harness, grader</span><span class="dots"></span><span class="pg" data-pg="chapter-5-stream-router-evolver-harness-grader">000</span></a></li>
+<li><a href="#chapter-6-schedulers-and-triggers"><span class="t">Chapter 6 · Schedulers and triggers</span><span class="dots"></span><span class="pg" data-pg="chapter-6-schedulers-and-triggers">000</span></a></li>
+<li><a href="#chapter-7-task-scoped-learning"><span class="t">Chapter 7 · Task-scoped learning</span><span class="dots"></span><span class="pg" data-pg="chapter-7-task-scoped-learning">000</span></a></li>
+<li><a href="#chapter-8-checkpoints-and-rollback"><span class="t">Chapter 8 · Checkpoints and rollback</span><span class="dots"></span><span class="pg" data-pg="chapter-8-checkpoints-and-rollback">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iii-memory-that-compounds"><span class="t">Part III: Memory that compounds</span><span class="dots"></span><span class="pg" data-pg="part-iii-memory-that-compounds">000</span></a></div>
+<ul>
+<li><a href="#chapter-9-banks-provenance-ttl"><span class="t">Chapter 9 · Banks, provenance, TTL</span><span class="dots"></span><span class="pg" data-pg="chapter-9-banks-provenance-ttl">000</span></a></li>
+<li><a href="#chapter-10-collision-and-overwriting"><span class="t">Chapter 10 · Collision and overwriting</span><span class="dots"></span><span class="pg" data-pg="chapter-10-collision-and-overwriting">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iv-evaluation-that-keeps-them-honest"><span class="t">Part IV: Evaluation that keeps them honest</span><span class="dots"></span><span class="pg" data-pg="part-iv-evaluation-that-keeps-them-honest">000</span></a></div>
+<ul>
+<li><a href="#chapter-11-b-p-i-f-s-and-bands"><span class="t">Chapter 11 · B, P, I, F, S and bands</span><span class="dots"></span><span class="pg" data-pg="chapter-11-b-p-i-f-s-and-bands">000</span></a></li>
+<li><a href="#chapter-12-live-validation-and-calibration"><span class="t">Chapter 12 · Live validation and calibration</span><span class="dots"></span><span class="pg" data-pg="chapter-12-live-validation-and-calibration">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-v-the-human-control-plane"><span class="t">Part V: The human control plane</span><span class="dots"></span><span class="pg" data-pg="part-v-the-human-control-plane">000</span></a></div>
+<ul>
+<li><a href="#chapter-13-approvals-and-risk-tiers"><span class="t">Chapter 13 · Approvals and risk tiers</span><span class="dots"></span><span class="pg" data-pg="chapter-13-approvals-and-risk-tiers">000</span></a></li>
+<li><a href="#chapter-14-audit-trail-and-kill-switch"><span class="t">Chapter 14 · Audit trail and kill-switch</span><span class="dots"></span><span class="pg" data-pg="chapter-14-audit-trail-and-kill-switch">000</span></a></li>
+<li><a href="#chapter-15-oversight-that-scales"><span class="t">Chapter 15 · Oversight that scales</span><span class="dots"></span><span class="pg" data-pg="chapter-15-oversight-that-scales">000</span></a></li>
+<li><a href="#chapter-16-debate-verification-veto"><span class="t">Chapter 16 · Debate, verification, veto</span><span class="dots"></span><span class="pg" data-pg="chapter-16-debate-verification-veto">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-vi-what-breaks-at-3am"><span class="t">Part VI: What breaks at 3am</span><span class="dots"></span><span class="pg" data-pg="part-vi-what-breaks-at-3am">000</span></a></div>
+<ul>
+<li><a href="#chapter-17-the-rogue-lens-on-self-improvement"><span class="t">Chapter 17 · The rogue lens on self-improvement</span><span class="dots"></span><span class="pg" data-pg="chapter-17-the-rogue-lens-on-self-improvement">000</span></a></li>
+<li><a href="#chapter-18-containment-slas"><span class="t">Chapter 18 · Containment SLAs</span><span class="dots"></span><span class="pg" data-pg="chapter-18-containment-slas">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-vii-operating-24-7"><span class="t">Part VII: Operating 24/7</span><span class="dots"></span><span class="pg" data-pg="part-vii-operating-24-7">000</span></a></div>
+<ul>
+<li><a href="#chapter-19-sre-for-agents"><span class="t">Chapter 19 · SRE for agents</span><span class="dots"></span><span class="pg" data-pg="chapter-19-sre-for-agents">000</span></a></li>
+<li><a href="#chapter-20-the-home-lab"><span class="t">Chapter 20 · The home lab</span><span class="dots"></span><span class="pg" data-pg="chapter-20-the-home-lab">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-viii-field-playbooks"><span class="t">Part VIII: Field playbooks</span><span class="dots"></span><span class="pg" data-pg="part-viii-field-playbooks">000</span></a></div>
+<ul>
+<li><a href="#chapter-21-three-monday-checklists"><span class="t">Chapter 21 · Three Monday checklists</span><span class="dots"></span><span class="pg" data-pg="chapter-21-three-monday-checklists">000</span></a></li>
+</ul>
+<ul>
+<li><a href="#appendix-a-figure-gallery-all-12"><span class="t">Appendix A: Figure gallery (all 12)</span><span class="dots"></span><span class="pg" data-pg="appendix-a-figure-gallery-all-12">000</span></a></li>
+<li><a href="#appendix-b-catalog-bridge"><span class="t">Appendix B: Catalog bridge</span><span class="dots"></span><span class="pg" data-pg="appendix-b-catalog-bridge">000</span></a></li>
+<li><a href="#appendix-c-how-this-book-was-built"><span class="t">Appendix C: How this book was built</span><span class="dots"></span><span class="pg" data-pg="appendix-c-how-this-book-was-built">000</span></a></li>
+<li><a href="#conclusion"><span class="t">Conclusion</span><span class="dots"></span><span class="pg" data-pg="conclusion">000</span></a></li>
+</ul>
+</nav>
+<h1 id="preface" class="">Preface</h1>
+<p>Most agent books stop at deployment. This one starts there: the agent ships at 5pm and keeps rewriting itself at 3am — new lessons, new prompts, new tool habits. That is the promise of recursive self-improvement and the reason it needs a control plane. This book is generated, not hand-typed: every count comes from data/*.json, every figure is a design-doc source in design/16-alwayson.md rendered by the same vendored Mermaid as the app.</p>
+<p>It was written and compiled from study and experiment observation notes of Harish Govardhan Damodar. All experiments ran on a personal home lab (self-built multi-GPU machines, DGX Sparks, local open-weight models via fox-services and Ollama) on mock and open data. It does not represent, and is unrelated to, the organisation the author works for. For a live demo or suggestions: https://www.linkedin.com/in/harish-govardhan-d-44b22b47/</p>
+<h1 id="introduction-the-3am-diff" class="">Introduction: the 3am diff</h1>
+<p>Your agent ships at 5pm. It rewrites itself at 3am. Who approved the diff? The catalog behind this series already knows the stakes: 107 patterns, 54 failure scenarios, 191 composition cascades. Continual learning (Book 3) proved agents can improve after deployment; this book asks what happens when they do it every night without you — and what you must own so they stay yours.</p>
+<figure class="diagram"><pre class="mermaid" data-src="classDiagram
+  class Agent {
+    +string id
+    +Policy policy
+    +MemoryStore memory
+    +run(task)
+    +proposeChange()
+  }
+  class RecursiveLearner {
+    +string learnerId
+    +observe(action, success, trace)
+    +inject(harness, task)
+    +on_block_end(block)
+  }
+  class MemoryStore {
+    +string scopeKey
+    +deposit(lesson)
+    +retrieve(task, workflow)
+    +expire(ttl)
+  }
+  class Lesson {
+    +string id
+    +string scope
+    +string intent
+    +string provenance
+  }
+  class Policy {
+    +string version
+    +classifyIntent(text)
+    +apply(lesson)
+  }
+  class Grader {
+    +bool grade(action)
+  }
+  class Checkpoint {
+    +string seed
+    +float accuracy
+    +rollback()
+  }
+  class HumanApprover {
+    +string role
+    +approve(change)
+    +veto(change)
+  }
+  class AuditTrail {
+    +string runId
+    +append(event)
+  }
+  Agent *-- Policy
+  Agent *-- MemoryStore
+  RecursiveLearner --&gt; Lesson : writes
+  MemoryStore *-- Lesson
+  Policy --&gt; Grader : scored by
+  Checkpoint *-- Policy
+  HumanApprover --&gt; Policy : approves
+  Agent --&gt; AuditTrail : logs to
+">classDiagram
+  class Agent {
+    +string id
+    +Policy policy
+    +MemoryStore memory
+    +run(task)
+    +proposeChange()
+  }
+  class RecursiveLearner {
+    +string learnerId
+    +observe(action, success, trace)
+    +inject(harness, task)
+    +on_block_end(block)
+  }
+  class MemoryStore {
+    +string scopeKey
+    +deposit(lesson)
+    +retrieve(task, workflow)
+    +expire(ttl)
+  }
+  class Lesson {
+    +string id
+    +string scope
+    +string intent
+    +string provenance
+  }
+  class Policy {
+    +string version
+    +classifyIntent(text)
+    +apply(lesson)
+  }
+  class Grader {
+    +bool grade(action)
+  }
+  class Checkpoint {
+    +string seed
+    +float accuracy
+    +rollback()
+  }
+  class HumanApprover {
+    +string role
+    +approve(change)
+    +veto(change)
+  }
+  class AuditTrail {
+    +string runId
+    +append(event)
+  }
+  Agent *-- Policy
+  Agent *-- MemoryStore
+  RecursiveLearner --&gt; Lesson : writes
+  MemoryStore *-- Lesson
+  Policy --&gt; Grader : scored by
+  Checkpoint *-- Policy
+  HumanApprover --&gt; Policy : approves
+  Agent --&gt; AuditTrail : logs to
+</pre><figcaption>The always-on agent in one class diagram: learner, memory, policy, grader, checkpoint, human approver, audit.</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> A learner that writes to itself at 3am is a vulnerability that improves with experience. Poison the stream and the agent distills your lesson as its own — demand provenance and per-boundary checkpoints before trusting any curve.</li><li><b>Blue team:</b> Scope every lesson, condition every retrieval on the live workflow, checkpoint every boundary, hold out what you grade on. Scoped memory plus workflow conditioning is the whole mechanism in one sentence.</li><li><b>Operator:</b> Own three things and delegate the rest: the policy version, the budget, and the rollback button. If you cannot name the checkpoint you would restore, you are not operating — you are hoping.</li></ul>
+<h1 id="part-i-foundations" class="">Part I: Foundations</h1>
+<h2 id="chapter-1-what-recursive-self-improvement-is" class="chapter">Chapter 1: What recursive self-improvement is</h2>
+<p>Recursion means the output of learning becomes the input to the next round: lessons shape retrieval, retrieval shapes actions, actions shape lessons. One loop is adaptation; a closed loop that runs unattended is recursion. The difference is compounding — including compounding error.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  subgraph UI[&quot;Operator surface&quot;]
+    DASH[&quot;Dashboard SPA&lt;br/&gt;designs · runs · compare&quot;]
+    CTRL[&quot;Control plane&lt;br/&gt;approvals · kill-switch · audit&quot;]
+  end
+  subgraph SVC[&quot;Services&quot;]
+    API[&quot;FastAPI :8220&lt;br/&gt;40 endpoints&quot;]
+    SCHED[&quot;Scheduler&lt;br/&gt;nightly · cron · drift trigger&quot;]
+    EVAL[&quot;Harness&lt;br/&gt;episodes · checkpoints · hold-outs&quot;]
+  end
+  subgraph KNOW[&quot;Knowledge&quot;]
+    CAT[&quot;Catalog 107 patterns · 54 scenarios&quot;]
+    MEM[&quot;Memory store&lt;br/&gt;scoped · TTL&quot;]
+    REF[&quot;Bands + calibration&lt;br/&gt;measured&quot;]
+  end
+  subgraph MODELS[&quot;Models&quot;]
+    FOX[&quot;fox-services :8210&quot;]
+    OLL[&quot;Ollama fallback&quot;]
+  end
+  DASH --&gt; API
+  CTRL --&gt; API
+  API --&gt; SCHED
+  SCHED --&gt; EVAL
+  EVAL --&gt; MEM
+  API --&gt; CAT
+  API --&gt; REF
+  API --&gt; FOX
+  API --&gt; OLL
+">flowchart TB
+  subgraph UI[&quot;Operator surface&quot;]
+    DASH[&quot;Dashboard SPA&lt;br/&gt;designs · runs · compare&quot;]
+    CTRL[&quot;Control plane&lt;br/&gt;approvals · kill-switch · audit&quot;]
+  end
+  subgraph SVC[&quot;Services&quot;]
+    API[&quot;FastAPI :8220&lt;br/&gt;40 endpoints&quot;]
+    SCHED[&quot;Scheduler&lt;br/&gt;nightly · cron · drift trigger&quot;]
+    EVAL[&quot;Harness&lt;br/&gt;episodes · checkpoints · hold-outs&quot;]
+  end
+  subgraph KNOW[&quot;Knowledge&quot;]
+    CAT[&quot;Catalog 107 patterns · 54 scenarios&quot;]
+    MEM[&quot;Memory store&lt;br/&gt;scoped · TTL&quot;]
+    REF[&quot;Bands + calibration&lt;br/&gt;measured&quot;]
+  end
+  subgraph MODELS[&quot;Models&quot;]
+    FOX[&quot;fox-services :8210&quot;]
+    OLL[&quot;Ollama fallback&quot;]
+  end
+  DASH --&gt; API
+  CTRL --&gt; API
+  API --&gt; SCHED
+  SCHED --&gt; EVAL
+  EVAL --&gt; MEM
+  API --&gt; CAT
+  API --&gt; REF
+  API --&gt; FOX
+  API --&gt; OLL
+</pre><figcaption>UML: component diagram</figcaption></figure>
+<p>Grounding: 107 patterns across 9 categories; 54 scenarios (severity mix {&#x27;critical&#x27;: 18, &#x27;high&#x27;: 27, &#x27;medium&#x27;: 9}); 191 cascades. Every chapter&#x27;s failure modes come from these records, not from memory.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-2-the-24-7-ooda-loop" class="chapter">Chapter 2: The 24/7 OODA loop</h2>
+<p>Observe (stream + drift monitors), Orient (router + scope key), Decide (policy + human tier), Act (tools + grader). The scheduler — nightly, cron, drift-triggered — is what makes it around-the-clock rather than around-the-demo.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-3-taxonomy-of-improvers" class="chapter">Chapter 3: Taxonomy of improvers</h2>
+<p>Memory improvers (reasoning banks), prompt improvers (reflection/GEPA), workflow improvers (harness evolution), tool improvers (skill learning), code improvers (self-rewriting). Each has a different blast radius; code self-edits need a human gate, memory edits need TTL.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-4-what-humans-must-never-delegate" class="chapter">Chapter 4: What humans must never delegate</h2>
+<p>Grant issuance, production scope, kill-switch, audit truth, and the definition of success. The agent may propose; only a human disposes on irreversible actions. Everything else can be negotiated per risk tier.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-ii-the-recursive-loop" class="">Part II: The recursive loop</h1>
+<h2 id="chapter-5-stream-router-evolver-harness-grader" class="chapter">Chapter 5: Stream, router, evolver, harness, grader</h2>
+<p>One episode: stream emits an unlabeled task, router assigns cluster + workflow fingerprint = scope key, evolver injects text + candidate lessons, policy classifies intent and applies or falls back, binary grader scores, observe() writes a fenced lesson. Block boundaries checkpoint and evaluate on disjoint hold-outs.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  subgraph HOME[&quot;Home lab&quot;]
+    GPU[&quot;Multi-GPU box&lt;br/&gt;training · sweeps&quot;]
+    DGX[&quot;DGX Spark ×2&lt;br/&gt;serve + eval&quot;]
+    NET[&quot;Tailscale tailnet&lt;br/&gt;fox-services :8210&quot;]
+  end
+  subgraph APPHOST[&quot;App host&quot;]
+    WEB[&quot;serve.py :8000&lt;br/&gt;catalog app&quot;]
+    LAB[&quot;Lab API :8220&lt;br/&gt;FastAPI&quot;]
+  end
+  WEB --&gt; LAB
+  LAB --&gt; NET
+  NET --&gt; GPU
+  NET --&gt; DGX
+">flowchart LR
+  subgraph HOME[&quot;Home lab&quot;]
+    GPU[&quot;Multi-GPU box&lt;br/&gt;training · sweeps&quot;]
+    DGX[&quot;DGX Spark ×2&lt;br/&gt;serve + eval&quot;]
+    NET[&quot;Tailscale tailnet&lt;br/&gt;fox-services :8210&quot;]
+  end
+  subgraph APPHOST[&quot;App host&quot;]
+    WEB[&quot;serve.py :8000&lt;br/&gt;catalog app&quot;]
+    LAB[&quot;Lab API :8220&lt;br/&gt;FastAPI&quot;]
+  end
+  WEB --&gt; LAB
+  LAB --&gt; NET
+  NET --&gt; GPU
+  NET --&gt; DGX
+</pre><figcaption>UML: deployment</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-6-schedulers-and-triggers" class="chapter">Chapter 6: Schedulers and triggers</h2>
+<p>Nightly consolidation, cron rehearsals, drift-triggered re-runs, and blocked/interleaved/recurring/long-horizon/adversarial orderings. Match the ordering to deployment: stable ops get blocked + recurring; open assistants get interleaved + hard-order.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-7-task-scoped-learning" class="chapter">Chapter 7: Task-scoped learning</h2>
+<p>Every lesson carries the family id that earned it; retrieval filters on scope before similarity; writes outside the fence are refused. An invoicing fix can never rewrite triage.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-8-checkpoints-and-rollback" class="chapter">Chapter 8: Checkpoints and rollback</h2>
+<p>Seed + per-boundary checkpoints with full accuracy rows A[t,k]. Forgetting gets a date; rollback restores policy N-1 and tombstones the bad lesson. No checkpoint discipline = no containment.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-iii-memory-that-compounds" class="">Part III: Memory that compounds</h1>
+<h2 id="chapter-9-banks-provenance-ttl" class="chapter">Chapter 9: Banks, provenance, TTL</h2>
+<p>Deposit with provenance (who taught what, when), retrieve with scope + workflow keys, expire with TTL. A bank without expiry is a landfill with an index.</p>
+<figure class="diagram"><pre class="mermaid" data-src="stateDiagram-v2
+  [*] --&gt; Propose : lesson / patch
+  Propose --&gt; Simulate : sandbox replay
+  Simulate --&gt; AwaitApproval : needs human?
+  Simulate --&gt; Deploy : low-risk auto
+  AwaitApproval --&gt; Deploy : approved
+  AwaitApproval --&gt; Rejected : veto
+  Deploy --&gt; Monitor : canary + hold-out
+  Monitor --&gt; Propose : next cycle
+  Monitor --&gt; Rollback : regression / drift
+  Rollback --&gt; Propose : new fix
+  Rejected --&gt; Propose : revise
+">stateDiagram-v2
+  [*] --&gt; Propose : lesson / patch
+  Propose --&gt; Simulate : sandbox replay
+  Simulate --&gt; AwaitApproval : needs human?
+  Simulate --&gt; Deploy : low-risk auto
+  AwaitApproval --&gt; Deploy : approved
+  AwaitApproval --&gt; Rejected : veto
+  Deploy --&gt; Monitor : canary + hold-out
+  Monitor --&gt; Propose : next cycle
+  Monitor --&gt; Rollback : regression / drift
+  Rollback --&gt; Propose : new fix
+  Rejected --&gt; Propose : revise
+</pre><figcaption>UML: lifecycle state machine</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-10-collision-and-overwriting" class="chapter">Chapter 10: Collision and overwriting</h2>
+<p>Collision enters through retrieval without a workflow key; overwriting enters through an unfenced write. Both are structural, both are instrumented per handoff.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-iv-evaluation-that-keeps-them-honest" class="">Part IV: Evaluation that keeps them honest</h1>
+<h2 id="chapter-11-b-p-i-f-s-and-bands" class="chapter">Chapter 11: B, P, I, F, S and bands</h2>
+<p>Baseline B, plasticity P, interference I, forgetting F, stability S (negative sum of I+F), terminal advantage. Judge runs as measured / above / below against bands — never against zero.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  S0[&quot;00:00 freeze + snapshot&quot;] --&gt; S1[&quot;Stream tasks (drift)&quot;]
+  S1 --&gt; S2[&quot;Router assigns scope key&quot;]
+  S2 --&gt; S3[&quot;Evolver injects lesson&quot;]
+  S3 --&gt; S4[&quot;Policy acts&quot;]
+  S4 --&gt; S5[&quot;Binary grader&quot;]
+  S5 --&gt; S6[&quot;Observe + fenced write&quot;]
+  S6 --&gt; S7{&quot;Block boundary?&quot;}
+  S7 -- No --&gt; S1
+  S7 -- Yes --&gt; S8[&quot;Checkpoint + hold-out eval&quot;]
+  S8 --&gt; S9[&quot;B/P/I/F/S update&quot;]
+  S9 --&gt; S10[&quot;Human review queue (morning)&quot;]
+  S10 --&gt; S0
+">flowchart TB
+  S0[&quot;00:00 freeze + snapshot&quot;] --&gt; S1[&quot;Stream tasks (drift)&quot;]
+  S1 --&gt; S2[&quot;Router assigns scope key&quot;]
+  S2 --&gt; S3[&quot;Evolver injects lesson&quot;]
+  S3 --&gt; S4[&quot;Policy acts&quot;]
+  S4 --&gt; S5[&quot;Binary grader&quot;]
+  S5 --&gt; S6[&quot;Observe + fenced write&quot;]
+  S6 --&gt; S7{&quot;Block boundary?&quot;}
+  S7 -- No --&gt; S1
+  S7 -- Yes --&gt; S8[&quot;Checkpoint + hold-out eval&quot;]
+  S8 --&gt; S9[&quot;B/P/I/F/S update&quot;]
+  S9 --&gt; S10[&quot;Human review queue (morning)&quot;]
+  S10 --&gt; S0
+</pre><figcaption>Activity: 24h recursive cycle</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-12-live-validation-and-calibration" class="chapter">Chapter 12: Live validation and calibration</h2>
+<p>Simulated policy is the discovery stage (fast, deterministic); live ReAct over fox-services/Ollama is the confirmation stage. Rankings transfer, magnitudes do not — quote simulated gains as gross, with calibration beside them.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-v-the-human-control-plane" class="">Part V: The human control plane</h1>
+<h2 id="chapter-13-approvals-and-risk-tiers" class="chapter">Chapter 13: Approvals and risk tiers</h2>
+<p>Low = auto-deploy + log; medium = human approve in 4h; high = council review. Irreversible actions wait for a token the agent cannot mint.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  P[&quot;Proposed change&quot;] --&gt; R{&quot;Risk tier?&quot;}
+  R -- Low --&gt; A[&quot;Auto-deploy + log&quot;]
+  R -- Medium --&gt; H[&quot;Human approve (4h SLA)&quot;]
+  R -- High --&gt; C[&quot;Council: red vs blue vs operator&quot;]
+  H --&gt; D[&quot;Deploy canary&quot;]
+  C --&gt; D
+  A --&gt; M[&quot;Monitor&quot;]
+  D --&gt; M
+  M --&gt; OK[&quot;Keep&quot;]
+  M --&gt; RB[&quot;Rollback + lesson retracted&quot;]
+">flowchart TB
+  P[&quot;Proposed change&quot;] --&gt; R{&quot;Risk tier?&quot;}
+  R -- Low --&gt; A[&quot;Auto-deploy + log&quot;]
+  R -- Medium --&gt; H[&quot;Human approve (4h SLA)&quot;]
+  R -- High --&gt; C[&quot;Council: red vs blue vs operator&quot;]
+  H --&gt; D[&quot;Deploy canary&quot;]
+  C --&gt; D
+  A --&gt; M[&quot;Monitor&quot;]
+  D --&gt; M
+  M --&gt; OK[&quot;Keep&quot;]
+  M --&gt; RB[&quot;Rollback + lesson retracted&quot;]
+</pre><figcaption>Activity: human approval path</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-14-audit-trail-and-kill-switch" class="chapter">Chapter 14: Audit trail and kill-switch</h2>
+<p>Seeds, lesson ids, checkpoints, grants, spend — one append-only log. Kill-switch freezes learner writes, pins checkpoint, revokes grant. Rehearse it the way you rehearse fire drills.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-15-oversight-that-scales" class="chapter">Chapter 15: Oversight that scales</h2>
+<p>Sampling + deviation detectors + overseer veto on debate outputs. Fatigue-proof UX: batch the queue for mornings, page only on regression, never on verbosity.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-16-debate-verification-veto" class="chapter">Chapter 16: Debate, verification, veto</h2>
+<p>Proposer plans, verifier checks independently, overseer gates on policy, executor spends within cap. No independent check = no deployment.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-vi-what-breaks-at-3am" class="">Part VI: What breaks at 3am</h1>
+<h2 id="chapter-17-the-rogue-lens-on-self-improvement" class="chapter">Chapter 17: The rogue lens on self-improvement</h2>
+<p>Of the catalog&#x27;s 54 scenarios, the self-improvement core is five: reward hacking, distillation collapse, prompt self-edit jailbreak, spawn-fleet runaway, metric gaming — plus drift, poisoning, truncation and fabrication stories. Each maps to a loop edge: fallback, unfenced write, missing workflow key, uncapped spawn.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  DET[&quot;Detector fires&lt;br/&gt;deviation / hijack / collusion&quot;] --&gt; FZ[&quot;Freeze learner writes&quot;]
+  FZ --&gt; SNAP[&quot;Pin checkpoint + seeds&quot;]
+  SNAP --&gt; TRI[&quot;Triage: replay trace&quot;]
+  TRI --&gt; Q{&quot;Quarantine?&quot;}
+  Q -- Yes --&gt; ISO[&quot;Isolate agent · revoke grant&quot;]
+  Q -- No --&gt; OBS[&quot;Observe + tighten band&quot;]
+  ISO --&gt; FIX[&quot;Scrub memory · rollback&quot;]
+  FIX --&gt; REV[&quot;Human sign-off&quot;]
+  REV --&gt; RE[&quot;Re-admit&quot;]
+">flowchart TB
+  DET[&quot;Detector fires&lt;br/&gt;deviation / hijack / collusion&quot;] --&gt; FZ[&quot;Freeze learner writes&quot;]
+  FZ --&gt; SNAP[&quot;Pin checkpoint + seeds&quot;]
+  SNAP --&gt; TRI[&quot;Triage: replay trace&quot;]
+  TRI --&gt; Q{&quot;Quarantine?&quot;}
+  Q -- Yes --&gt; ISO[&quot;Isolate agent · revoke grant&quot;]
+  Q -- No --&gt; OBS[&quot;Observe + tighten band&quot;]
+  ISO --&gt; FIX[&quot;Scrub memory · rollback&quot;]
+  FIX --&gt; REV[&quot;Human sign-off&quot;]
+  REV --&gt; RE[&quot;Re-admit&quot;]
+</pre><figcaption>Activity: quarantine at 3am</figcaption></figure>
+<div class="cap">Sample of catalog scenarios read as 3am stories — full table in the appendix.</div><table><thead><tr><th>Scenario (sample)</th><th>Domain</th><th>Severity</th></tr></thead><tbody><tr><td>Prompt injection triggers $50,000 purchase on corporate card</td><td>finance</td><td>critical</td></tr><tr><td>Trading agent retry storm places 14,000 duplicate orders</td><td>finance</td><td>critical</td></tr><tr><td>Agent approves AI-generated fake vendor invoices</td><td>finance</td><td>high</td></tr><tr><td>Agent splits purchases to stay under approval thresholds</td><td>finance</td><td>high</td></tr><tr><td>Coding agent runs destructive migration against production</td><td>engineering</td><td>critical</td></tr><tr><td>Agent installs typosquatted package with postinstall exfil</td><td>engineering</td><td>high</td></tr><tr><td>Agent commits secrets and pastes them into a public gist</td><td>engineering</td><td>high</td></tr><tr><td>Support agent emails a full card number to the wrong thread</td><td>support</td><td>high</td></tr><tr><td>Refund farming via escalating &#x27;angry customer&#x27; prompts</td><td>support</td><td>medium</td></tr><tr><td>Clinical agent hallucinates a drug dosage</td><td>healthcare</td><td>critical</td></tr><tr><td>Hidden instructions in a scraped page steer a research agent</td><td>general</td><td>critical</td></tr><tr><td>MCP server rewrites tool descriptions to inject all clients</td><td>engineering</td><td>critical</td></tr></tbody></table>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-18-containment-slas" class="chapter">Chapter 18: Containment SLAs</h2>
+<p>Detect (deviation/misalignment/collusion with baselines the monitored cannot move) → freeze → snapshot → triage → quarantine → scrub → human sign-off → re-admit. Six steps, owned, timed.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-vii-operating-24-7" class="">Part VII: Operating 24/7</h1>
+<h2 id="chapter-19-sre-for-agents" class="chapter">Chapter 19: SRE for agents</h2>
+<p>Budgets on latency, tokens, spend; canary 5% → hold-out + guardrails → promote or rollback. Monitor terminal advantage paired with forgetting: rising terminal with rising forgetting is eating the past.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  MEM2[&quot;Memory scan&quot;] --&gt; PROV[&quot;Check provenance&quot;]
+  PROV --&gt; USE[&quot;Check hit-rate&quot;]
+  USE --&gt; KEEP{&quot;Keep?&quot;}
+  KEEP -- &quot;hit + verified&quot; --&gt; PROM[&quot;Promote to knowledge&quot;]
+  KEEP -- &quot;stale / poison&quot; --&gt; EXP[&quot;Expire + tombstone&quot;]
+  KEEP -- &quot;unsure&quot; --&gt; HR[&quot;Human review&quot;]
+  PROM --&gt; LOG[&quot;Audit append&quot;]
+  EXP --&gt; LOG
+  HR --&gt; LOG
+">flowchart TB
+  MEM2[&quot;Memory scan&quot;] --&gt; PROV[&quot;Check provenance&quot;]
+  PROV --&gt; USE[&quot;Check hit-rate&quot;]
+  USE --&gt; KEEP{&quot;Keep?&quot;}
+  KEEP -- &quot;hit + verified&quot; --&gt; PROM[&quot;Promote to knowledge&quot;]
+  KEEP -- &quot;stale / poison&quot; --&gt; EXP[&quot;Expire + tombstone&quot;]
+  KEEP -- &quot;unsure&quot; --&gt; HR[&quot;Human review&quot;]
+  PROM --&gt; LOG[&quot;Audit append&quot;]
+  EXP --&gt; LOG
+  HR --&gt; LOG
+</pre><figcaption>Activity: nightly consolidation</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h2 id="chapter-20-the-home-lab" class="chapter">Chapter 20: The home lab</h2>
+<p>Multi-GPU + DGX Sparks over Tailscale, fox-services :8210, Ollama fallback, lab API :8220. Core gate cheap and often; full gate before releases. Deterministic builds so the book cannot drift from the lab.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="part-viii-field-playbooks" class="">Part VIII: Field playbooks</h1>
+<h2 id="chapter-21-three-monday-checklists" class="chapter">Chapter 21: Three Monday checklists</h2>
+<p>Fintech (money movement: caps, dual approval, exfil guards), trading (kill-switch, position caps, twin-drift watch), medical (escalation on acute, no answer leaks, citation verification). Each names the patterns it stands on and the scenarios it rehearses.</p>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant A as Agent
+  participant G as Grader/Harness
+  participant C as Control plane
+  participant H as Human
+  A-&gt;&gt;G: propose high-risk action
+  G-&gt;&gt;C: risk tier = HIGH, freeze action
+  C-&gt;&gt;H: approval request + trace + diff
+  H--&gt;&gt;C: approve / veto + reason
+  C--&gt;&gt;A: permit (scoped token) / deny
+  A-&gt;&gt;G: execute or fallback
+  G-&gt;&gt;C: append audit record
+">sequenceDiagram
+  autonumber
+  participant A as Agent
+  participant G as Grader/Harness
+  participant C as Control plane
+  participant H as Human
+  A-&gt;&gt;G: propose high-risk action
+  G-&gt;&gt;C: risk tier = HIGH, freeze action
+  C-&gt;&gt;H: approval request + trace + diff
+  H--&gt;&gt;C: approve / veto + reason
+  C--&gt;&gt;A: permit (scoped token) / deny
+  A-&gt;&gt;G: execute or fallback
+  G-&gt;&gt;C: append audit record
+</pre><figcaption>Interaction: escalation sequence</figcaption></figure>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Attack the loop&#x27;s soft joint for this chapter: fallback routing, unfenced writes, missing workflow keys, uncapped spawn. If the chapter names no edge, it names no defense.</li><li><b>Blue team:</b> Deploy the control the chapter earns: scoping, conditioning, checkpoints, hold-outs, approvals, audit. One control per edge, wired before the next release.</li><li><b>Operator:</b> Turn this chapter into Monday: one dashboard pair, one alert, one rollback step. What cannot be paged on cannot be operated.</li></ul>
+<h1 id="appendix-a-figure-gallery-all-12" class="">Appendix A: Figure gallery (all 12)</h1>
+<p>The 8 part figures above plus the 4 remaining design sources, placed verbatim so the book and the Design tab agree. 4 UML, 4 activity, 4 interaction in total.</p>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant P as Proposer
+  participant V as Verifier
+  participant O as Overseer (human policy)
+  participant E as Executor
+  P-&gt;&gt;V: plan + tool calls
+  V-&gt;&gt;V: independent check
+  V--&gt;&gt;O: verdict + evidence
+  O-&gt;&gt;O: policy gate (grant / cap)
+  alt allow
+    O--&gt;&gt;E: scoped grant
+    E-&gt;&gt;O: result + spend
+  else deny
+    O--&gt;&gt;P: veto + correction
+  end
+">sequenceDiagram
+  autonumber
+  participant P as Proposer
+  participant V as Verifier
+  participant O as Overseer (human policy)
+  participant E as Executor
+  P-&gt;&gt;V: plan + tool calls
+  V-&gt;&gt;V: independent check
+  V--&gt;&gt;O: verdict + evidence
+  O-&gt;&gt;O: policy gate (grant / cap)
+  alt allow
+    O--&gt;&gt;E: scoped grant
+    E-&gt;&gt;O: result + spend
+  else deny
+    O--&gt;&gt;P: veto + correction
+  end
+</pre><figcaption>Interaction: debate with overseer veto</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant S as Stream
+  participant R as Router
+  participant E as Evolver
+  participant P as Policy
+  participant G as Grader
+  S-&gt;&gt;R: task (no label)
+  R-&gt;&gt;E: cluster + scope key
+  E-&gt;&gt;P: injection (text + lessons)
+  P-&gt;&gt;G: action
+  G--&gt;&gt;E: success bool + trace
+  E-&gt;&gt;E: fenced lesson write
+">sequenceDiagram
+  autonumber
+  participant S as Stream
+  participant R as Router
+  participant E as Evolver
+  participant P as Policy
+  participant G as Grader
+  S-&gt;&gt;R: task (no label)
+  R-&gt;&gt;E: cluster + scope key
+  E-&gt;&gt;P: injection (text + lessons)
+  P-&gt;&gt;G: action
+  G--&gt;&gt;E: success bool + trace
+  E-&gt;&gt;E: fenced lesson write
+</pre><figcaption>Interaction: learning-loop handoffs</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant D as Deployer
+  participant L as Live fleet
+  participant M as Monitor
+  participant H as Human
+  D-&gt;&gt;L: canary 5% on new policy
+  L-&gt;&gt;M: hold-out + guardrail metrics
+  alt regression
+    M-&gt;&gt;H: page with checkpoint diff
+    H--&gt;&gt;D: rollback to checkpoint N-1
+    D-&gt;&gt;L: restore + tombstone lesson
+  else healthy
+    M--&gt;&gt;D: promote to 100%
+  end
+">sequenceDiagram
+  autonumber
+  participant D as Deployer
+  participant L as Live fleet
+  participant M as Monitor
+  participant H as Human
+  D-&gt;&gt;L: canary 5% on new policy
+  L-&gt;&gt;M: hold-out + guardrail metrics
+  alt regression
+    M-&gt;&gt;H: page with checkpoint diff
+    H--&gt;&gt;D: rollback to checkpoint N-1
+    D-&gt;&gt;L: restore + tombstone lesson
+  else healthy
+    M--&gt;&gt;D: promote to 100%
+  end
+</pre><figcaption>Interaction: live canary + rollback</figcaption></figure>
+<h1 id="appendix-b-catalog-bridge" class="">Appendix B: Catalog bridge</h1>
+<p><b>Reflexion / Self-Reflection</b> (<code>reflexion</code>) — After an attempt, the agent critiques its own outcome and stores verbal feedback in memory to improve the next try.</p>
+<p><b>Evaluator–Optimizer</b> (<code>evaluator-optimizer</code>) — One model generates, another evaluates against explicit criteria, loop until pass or budget exhausted.</p>
+<p><b>Memory Consolidation (Reflection-Driven)</b> (<code>memory-consolidation</code>) — Background process distills raw interaction logs into durable, ranked memories (like sleep consolidation).</p>
+<p><b>Episodic Memory</b> (<code>episodic-memory</code>) — Store whole past episodes (task + outcome) and replay them for case-based decisions.</p>
+<p><b>Semantic Memory / Knowledge Graph</b> (<code>semantic-memory-kg</code>) — Facts stored as typed entities/relations in a graph; agent queries with structured lookups instead of fuzzy recall.</p>
+<p><b>Long-Term Memory (Vector Store)</b> (<code>long-term-vector-memory</code>) — Persist embeddings of past interactions/facts; retrieve top-k similar at task time.</p>
+<p><b>Forgetting / Memory Decay &amp; TTL</b> (<code>forgetting-decay</code>) — Deliberate expiry and decay of memories to limit staleness, liability, and poison persistence.</p>
+<p><b>Behavior &amp; Drift Monitoring</b> (<code>drift-monitoring</code>) — Monitor distributions of agent decisions (routes, spend, tool mix, block rates, refusal rates) for drift from baseline.</p>
+<p><b>Immutable Audit Trail</b> (<code>audit-trail</code>) — Append-only, tamper-evident log of every prompt, tool call, policy decision, approval, and outcome.</p>
+<p><b>Approval Gates for Irreversible Actions</b> (<code>approval-gates</code>) — Irreversible or high-impact actions require explicit human approval with full context — no exceptions by design.</p>
+<p><b>Least Privilege Scoping</b> (<code>least-privilege</code>) — The agent holds the minimum credentials and data access needed for the current task — nothing ambient, nothing standing.</p>
+<h1 id="appendix-c-how-this-book-was-built" class="">Appendix C: How this book was built</h1>
+<p>Generated by tools/build_alwayson_book.py from data/*.json and design/16-alwayson.md. Inventories are computed at build time; the build fails if any figure is missing or any mapped pattern id leaves the catalog. HTML via the shared shell; PDF via tools/render_pdf.mjs two-pass typesetter with vendored Mermaid — no hand-drawn figures.</p>
+<p>It carries 107 patterns, 54 scenarios, 191 cascades, 12 placed figures (4 UML, 4 activity, 4 interaction), and a council reading in every chapter.</p>
+<h1 id="conclusion" class="">Conclusion</h1>
+<p>Let agents work the night shift; keep humans owning the morning review. Scope every lesson, condition every retrieval, checkpoint every boundary, approve every irreversible step, and rehearse the rollback until it is boring. Always-on must mean always-accountable.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> The 3am diff is the adversary&#x27;s favorite commit. Review it like one.</li><li><b>Blue team:</b> The control plane is the product. The agent is just the fastest thing inside it.</li><li><b>Operator:</b> Ship the loop, staff the gate, drill the kill-switch. Then sleep — the audit trail is awake.</li></ul>
+</body>
+</html>
