@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staying Ahead with AI Agents</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1a1a1a; font-size: 10.5pt; line-height: 1.55; margin: 0;
+}
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; color: #0b2545; break-after: avoid; }
+h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 10pt; }
+h2 { font-size: 13.5pt; margin: 18pt 0 6pt; border-bottom: 1px solid #d8dee6; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 9pt 16pt; padding-left: 8pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f2f4f7; padding: 0 2px; border-radius: 2px; }
+blockquote { margin: 8pt 0; padding: 6pt 10pt; border-left: 3px solid #0b2545; background: #f6f8fa; font-size: 10pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.2pt; }
+th, td { border: 1px solid #ccd4dd; padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eef2f6; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .02em; }
+tr { break-inside: avoid; }
+figure.diagram { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure.diagram svg { max-width: 100%; max-height: 230mm; height: auto; }
+figcaption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.4pt; color: #55606c; margin-top: 4pt; }
+.pb { page-break-after: always; break-after: page; height: 0; }
+h1.chapter, h1.part, h1.front { page-break-before: always; break-before: page; }
+h1.chapter + .pb { display: none; }
+.titlepage { text-align: center; padding-top: 22%; page-break-after: always; break-after: page; }
+.titlepage h1 { font-size: 30pt; color: #0b2545; margin-bottom: 12pt; }
+.tp-rule { width: 120px; height: 2px; background: #0b2545; margin: 0 auto 26pt; }
+.tp-sub { font-size: 13pt; font-style: italic; color: #33404d; margin-bottom: 30pt; }
+.tp-author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14pt; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6pt; }
+.tp-ed { font-size: 9.5pt; color: #55606c; }
+.toc { page-break-after: always; break-after: page; }
+.toc-part { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; margin: 12pt 0 4pt; color: #0b2545; }
+.toc ul { list-style: none; margin: 0 0 6pt 0; }
+.toc li { margin: 1.5pt 0; font-size: 9.6pt; }
+.toc a { display: flex; align-items: baseline; text-decoration: none; color: inherit; }
+.toc li a { color: #1a1a1a; }
+.toc-part a { color: #0b2545; }
+.toc .t { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 8pt; min-width: 8pt; border-bottom: .7pt dotted #9aa3ad; margin: 0 4pt; }
+.toc .pg { flex: 0 0 auto; min-width: 2.6em; text-align: right;
+           font-variant-numeric: tabular-nums; color: #55606c; }
+</style>
+</head>
+<body>
+<section class="titlepage"><div class="tp-rule"></div><h1>Staying Ahead with AI Agents</h1><p class="tp-sub">Learning, Unlearning, and Relearning the Human Advantage</p><p class="tp-author">Harish Govardhan Damodar</p><p class="tp-ed">First edition — November 2026</p><div class="tp-rule"></div></section>
+<p>A full recreation, in original words, of the learning/unlearning/relearning arc: every section rewritten for the operators of AI agents and grounded in this repository&#x27;s own artifacts — 107 patterns, 54 scenarios, 191 cascades, 51 self-learning and 35 reinforcement-learning works. Generated from the catalog and design figures; nothing hand-typed from memory, nothing copied from any published book.</p>
+<div class="pb"></div>
+<h1 id="contents" class="">Contents</h1>
+<nav class="toc">
+<ul>
+<li><a href="#preface"><span class="t">Preface</span><span class="dots"></span><span class="pg" data-pg="preface">000</span></a></li>
+<li><a href="#introduction-calibration-not-fear"><span class="t">Introduction: calibration, not fear</span><span class="dots"></span><span class="pg" data-pg="introduction-calibration-not-fear">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-i-understanding-the-ai-revolution"><span class="t">Part I: Understanding the AI revolution</span><span class="dots"></span><span class="pg" data-pg="part-i-understanding-the-ai-revolution">000</span></a></div>
+<ul>
+<li><a href="#chapter-1-myths-vs-realities-of-agents-and-jobs"><span class="t">Chapter 1 · Myths vs. realities of agents and jobs</span><span class="dots"></span><span class="pg" data-pg="chapter-1-myths-vs-realities-of-agents-and-jobs">000</span></a></li>
+<li><a href="#chapter-2-the-skills-that-will-matter-most"><span class="t">Chapter 2 · The skills that will matter most</span><span class="dots"></span><span class="pg" data-pg="chapter-2-the-skills-that-will-matter-most">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-ii-the-human-advantage"><span class="t">Part II: The human advantage</span><span class="dots"></span><span class="pg" data-pg="part-ii-the-human-advantage">000</span></a></div>
+<ul>
+<li><a href="#chapter-3-from-job-security-to-skill-security"><span class="t">Chapter 3 · From job security to skill security</span><span class="dots"></span><span class="pg" data-pg="chapter-3-from-job-security-to-skill-security">000</span></a></li>
+<li><a href="#chapter-4-problem-finding-beats-problem-solving"><span class="t">Chapter 4 · Problem-finding beats problem-solving</span><span class="dots"></span><span class="pg" data-pg="chapter-4-problem-finding-beats-problem-solving">000</span></a></li>
+<li><a href="#chapter-5-centaurs-at-work"><span class="t">Chapter 5 · Centaurs at work</span><span class="dots"></span><span class="pg" data-pg="chapter-5-centaurs-at-work">000</span></a></li>
+<li><a href="#chapter-6-timeless-core-skills"><span class="t">Chapter 6 · Timeless core skills</span><span class="dots"></span><span class="pg" data-pg="chapter-6-timeless-core-skills">000</span></a></li>
+<li><a href="#chapter-7-systems-and-design-thinking"><span class="t">Chapter 7 · Systems and design thinking</span><span class="dots"></span><span class="pg" data-pg="chapter-7-systems-and-design-thinking">000</span></a></li>
+<li><a href="#chapter-8-data-literacy-for-everyone"><span class="t">Chapter 8 · Data literacy for everyone</span><span class="dots"></span><span class="pg" data-pg="chapter-8-data-literacy-for-everyone">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iii-adapting-to-the-ai-workplace"><span class="t">Part III: Adapting to the AI workplace</span><span class="dots"></span><span class="pg" data-pg="part-iii-adapting-to-the-ai-workplace">000</span></a></div>
+<ul>
+<li><a href="#chapter-9-managing-agents-your-new-coworkers"><span class="t">Chapter 9 · Managing agents: your new coworkers</span><span class="dots"></span><span class="pg" data-pg="chapter-9-managing-agents-your-new-coworkers">000</span></a></li>
+<li><a href="#chapter-10-building-an-ai-mindset"><span class="t">Chapter 10 · Building an AI mindset</span><span class="dots"></span><span class="pg" data-pg="chapter-10-building-an-ai-mindset">000</span></a></li>
+<li><a href="#chapter-11-communicating-with-ai"><span class="t">Chapter 11 · Communicating with AI</span><span class="dots"></span><span class="pg" data-pg="chapter-11-communicating-with-ai">000</span></a></li>
+<li><a href="#chapter-12-upskilling-without-burning-out"><span class="t">Chapter 12 · Upskilling without burning out</span><span class="dots"></span><span class="pg" data-pg="chapter-12-upskilling-without-burning-out">000</span></a></li>
+<li><a href="#chapter-13-your-personal-ai-learning-plan"><span class="t">Chapter 13 · Your personal AI learning plan</span><span class="dots"></span><span class="pg" data-pg="chapter-13-your-personal-ai-learning-plan">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iv-industry-perspectives"><span class="t">Part IV: Industry perspectives</span><span class="dots"></span><span class="pg" data-pg="part-iv-industry-perspectives">000</span></a></div>
+<ul>
+<li><a href="#chapter-14-ai-jobs-and-the-rebound-effect"><span class="t">Chapter 14 · AI, jobs, and the rebound effect</span><span class="dots"></span><span class="pg" data-pg="chapter-14-ai-jobs-and-the-rebound-effect">000</span></a></li>
+<li><a href="#chapter-15-business-and-finance"><span class="t">Chapter 15 · Business and finance</span><span class="dots"></span><span class="pg" data-pg="chapter-15-business-and-finance">000</span></a></li>
+<li><a href="#chapter-16-healthcare"><span class="t">Chapter 16 · Healthcare</span><span class="dots"></span><span class="pg" data-pg="chapter-16-healthcare">000</span></a></li>
+<li><a href="#chapter-17-creative-fields"><span class="t">Chapter 17 · Creative fields</span><span class="dots"></span><span class="pg" data-pg="chapter-17-creative-fields">000</span></a></li>
+<li><a href="#chapter-18-technology-beyond-coding"><span class="t">Chapter 18 · Technology beyond coding</span><span class="dots"></span><span class="pg" data-pg="chapter-18-technology-beyond-coding">000</span></a></li>
+<li><a href="#chapter-19-sustainability-both-directions"><span class="t">Chapter 19 · Sustainability, both directions</span><span class="dots"></span><span class="pg" data-pg="chapter-19-sustainability-both-directions">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-v-the-ethical-and-human-side"><span class="t">Part V: The ethical and human side</span><span class="dots"></span><span class="pg" data-pg="part-v-the-ethical-and-human-side">000</span></a></div>
+<ul>
+<li><a href="#chapter-20-social-and-ethical-dilemmas"><span class="t">Chapter 20 · Social and ethical dilemmas</span><span class="dots"></span><span class="pg" data-pg="chapter-20-social-and-ethical-dilemmas">000</span></a></li>
+<li><a href="#chapter-21-the-dark-side"><span class="t">Chapter 21 · The dark side</span><span class="dots"></span><span class="pg" data-pg="chapter-21-the-dark-side">000</span></a></li>
+<li><a href="#chapter-22-inclusion"><span class="t">Chapter 22 · Inclusion</span><span class="dots"></span><span class="pg" data-pg="chapter-22-inclusion">000</span></a></li>
+<li><a href="#chapter-23-leadership-in-an-ai-world"><span class="t">Chapter 23 · Leadership in an AI world</span><span class="dots"></span><span class="pg" data-pg="chapter-23-leadership-in-an-ai-world">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-vi-taking-control-of-your-future"><span class="t">Part VI: Taking control of your future</span><span class="dots"></span><span class="pg" data-pg="part-vi-taking-control-of-your-future">000</span></a></div>
+<ul>
+<li><a href="#chapter-24-your-next-90-days"><span class="t">Chapter 24 · Your next 90 days</span><span class="dots"></span><span class="pg" data-pg="chapter-24-your-next-90-days">000</span></a></li>
+</ul>
+<ul>
+<li><a href="#gratitude"><span class="t">Gratitude</span><span class="dots"></span><span class="pg" data-pg="gratitude">000</span></a></li>
+<li><a href="#about-the-author"><span class="t">About the author</span><span class="dots"></span><span class="pg" data-pg="about-the-author">000</span></a></li>
+<li><a href="#appendix-a-artifacts-and-charts"><span class="t">Appendix A: Artifacts and charts</span><span class="dots"></span><span class="pg" data-pg="appendix-a-artifacts-and-charts">000</span></a></li>
+<li><a href="#appendix-b-how-this-book-was-built"><span class="t">Appendix B: How this book was built</span><span class="dots"></span><span class="pg" data-pg="appendix-b-how-this-book-was-built">000</span></a></li>
+<li><a href="#conclusion"><span class="t">Conclusion</span><span class="dots"></span><span class="pg" data-pg="conclusion">000</span></a></li>
+<li><a href="#index"><span class="t">Index</span><span class="dots"></span><span class="pg" data-pg="index">000</span></a></li>
+</ul>
+</nav>
+<h1 id="preface" class="">Preface</h1>
+<p>This book trains one capability with many names: starting a new chapter while the old one is still going well. Curiosity plus the willingness to be inexperienced again, on schedule, before the schedule is imposed on you.</p>
+<p>Read it with a pen nearby. Each chapter ends in something you can do on Monday — an inventory, a drill, a gate, a plan — and the final chapter compresses all of it into ninety days. Then pass the plan to someone starting out, because they need it most.</p>
+<p>One step at a time, and never the same step twice.</p>
+<h1 id="introduction-calibration-not-fear" class="">Introduction: calibration, not fear</h1>
+<h3>The earthquake</h3>
+<p>Every technological shift opens two markets at once: one for capability and one for fear. Capability compounds quietly; fear sells loudly. This introduction is calibration, not comfort: what agents can do, what they cannot, and what that implies for your next three moves.</p>
+<h3>The disappearing on-ramps</h3>
+<p>Careers once began with boring, repetitive, junior work that taught you how systems behaved while paying you to learn. Those on-ramps are disappearing into model context windows. When the bottom rungs automate, nobody climbs — people are expected to teleport to the middle. That is the central dilemma this book addresses.</p>
+<h3>The chessboard</h3>
+<p>Compute has compounded for sixty years, and compounding always deceives intuition the same way: the first half of the board feels linear, the second feels like an ambush. Entry-level tasks now vanish between reviews while new tools arrive faster than anyone can absorb. We live deep in the second half.</p>
+<h3>Bigger than the last revolution</h3>
+<p>Each connectivity shift — water, railroads, towers — reorganized where opportunity lived. Data plus compute plus algorithms is the new hub, and literacy in it is becoming the price of admission to every other conversation. Companies that learned the last hub thrived; this time the shift is faster and the stakes are higher.</p>
+<h3>Two systems</h3>
+<p>The mind runs two modes: fast pattern recognition and slow judgment under uncertainty. Treat the machine as the first mode on steroids and compete exclusively in the second. Do not race pattern-matching; you will lose a race the other side was built to win.</p>
+<h3>The five-second rule</h3>
+<p>Anything decidable in five seconds or less is already scheduled for automation. Audit your week for five-second tasks — that audit is your redundancy forecast wearing work clothes.</p>
+<h3>What will not change</h3>
+<p>Build on constants: people will want faster and cheaper, trust and human connection will still matter, leaders will still need judgment rather than data. Careers anchored here survive every model release.</p>
+<h3>Every job is a data job now</h3>
+<p>Farmers read satellites, retailers read recommendations, clinicians read imaging copilots. You do not need to code; you need data literacy — what data means, what it omits, and how it shapes the decision in front of you.</p>
+<h3>What this book is</h3>
+<p>Not a coding manual, not a philosophy book, not a prompt collection, not doom. A survival and growth playbook: frameworks, stories, and habits for thriving alongside agents. You need not become an AI programmer. You must become an AI collaborator — replaced, if at all, only by a human who collaborates better.</p>
+<h3>Adapt or perish</h3>
+<p>The earthquake is here and it chips tasks, not jobs, a few per quarter. Winners adapt quickly, climb the right mountain, and move from five-second decisions to deep ones. That sentence is the whole book; the rest is implementation.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  F[&quot;First half&lt;br/&gt;feels linear&lt;br/&gt;plan in years&quot;] --&gt; S[&quot;Second half&lt;br/&gt;feels like ambush&lt;br/&gt;plan in quarters&quot;]
+  S --&gt; P[&quot;Position for the slope&lt;br/&gt;not the endpoint&quot;]
+">flowchart TB
+  F[&quot;First half&lt;br/&gt;feels linear&lt;br/&gt;plan in years&quot;] --&gt; S[&quot;Second half&lt;br/&gt;feels like ambush&lt;br/&gt;plan in quarters&quot;]
+  S --&gt; P[&quot;Position for the slope&lt;br/&gt;not the endpoint&quot;]
+</pre><figcaption>Compounding deceives intuition: the second half of the board is the ambush.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  S1[&quot;System 1&lt;br/&gt;fast · pattern · automatic&lt;br/&gt;machines excel&quot;] --&gt; C[&quot;Compete here and lose&quot;]
+  S2[&quot;System 2&lt;br/&gt;slow · judgment · ambiguity&lt;br/&gt;humans hold the edge&quot;] --&gt; W[&quot;Compete HERE&quot;]
+">flowchart LR
+  S1[&quot;System 1&lt;br/&gt;fast · pattern · automatic&lt;br/&gt;machines excel&quot;] --&gt; C[&quot;Compete here and lose&quot;]
+  S2[&quot;System 2&lt;br/&gt;slow · judgment · ambiguity&lt;br/&gt;humans hold the edge&quot;] --&gt; W[&quot;Compete HERE&quot;]
+</pre><figcaption>Compete on System 2; the machine owns System 1.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  Q[&quot;List this week&#x27;s recurring decisions&quot;] --&gt; F{&quot;Decidable in ≤5 seconds?&quot;}
+  F --&gt;|Yes| A[&quot;Scheduled for automation&lt;br/&gt;move up the stack&quot;]
+  F --&gt;|No| K[&quot;Judgment work&lt;br/&gt;protect and deepen&quot;]
+">flowchart TB
+  Q[&quot;List this week&#x27;s recurring decisions&quot;] --&gt; F{&quot;Decidable in ≤5 seconds?&quot;}
+  F --&gt;|Yes| A[&quot;Scheduled for automation&lt;br/&gt;move up the stack&quot;]
+  F --&gt;|No| K[&quot;Judgment work&lt;br/&gt;protect and deepen&quot;]
+</pre><figcaption>Audit the five-second tasks — that audit is your redundancy forecast.</figcaption></figure>
+<p>- Pattern <code>react</code> — <b>ReAct (Reason + Act)</b>: Interleave reasoning traces with tool actions: think, act, observe, think again. The canonical agentic loop.</p>
+<p>- Scenario <code>approval-fatigue</code> — <b>Approval fatigue turns HITL into a click-through</b> (general, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Calibration is the attack surface: whoever names the myths first frames the book. Demand the task inventory before trusting any forecast — without atomic tasks, automation claims are vibes.</li><li><b>Blue team:</b> The three buckets are the control plane: automate the machine-only, defend the human-only, cultivate the middle. Re-sort quarterly; drift is silent.</li><li><b>Operator:</b> Monday: bucket your recurring tasks. Over half machine-only means the forecast has your name on it.</li></ul>
+<h1 id="part-i-understanding-the-ai-revolution" class="">Part I: Understanding the AI revolution</h1>
+<h2 id="chapter-1-myths-vs-realities-of-agents-and-jobs" class="chapter">Chapter 1: Myths vs. realities of agents and jobs</h2>
+<h3>Calibration, not fear</h3>
+<p>Markets for fear are efficient: a confused mind never reskills, so confusion gets manufactured at scale. Counter it with a status check before any plan: where you are, what your skills actually are, where you want to go. No map works without a you-are-here pin.</p>
+<h3>Myth 1: AI takes all jobs</h3>
+<p>It redistributes tasks. Break any role into atomic tasks and each lands as machine-only (match, recall, format), human-only (accountability, ambiguity, consequence), or the growing middle where each checks the other. The exposed are not beginners but deep experts whose narrow tooling optimized for a world that expired.</p>
+<h3>Myth 2: AI makes fewer mistakes</h3>
+<p>It makes different mistakes — fluent, confident, context-collapsed — which are more dangerous precisely because they look finished. Humans err from fatigue and bias; machines err from statistics without comprehension. A confident wrong answer beats an honest &#x27;I don&#x27;t know&#x27; at exactly the wrong moment.</p>
+<h3>Myth 3: buying tools equals transformation</h3>
+<p>An old process plus an expensive model is an expensive old process. Technology is the easy part; incentives, trust, governance, and change determine outcomes. Tool insertion without redesign is how budgets die.</p>
+<h3>Myth 4: AI will decide for us</h3>
+<p>Cheaper answers raise the value of questions. Humans keep judgment, ethics, trade-offs, and accountability — no court accepts &#x27;the model did it&#x27;, and no customer cares how fluent the error was.</p>
+<h3>Myth 5: winning means mastering tools</h3>
+<p>Tools perish quarterly; judgment compounds for decades. The thriving continuously reinvent across domains and combine machine scale with human direction. Memorize principles, rent tools.</p>
+<h3>The missing middle, tabulated</h3>
+<p>Allocate every subtask of your role the way serious operators allocate theirs:</p>
+<div class="cap">An original allocation worksheet — fill your own role&#x27;s rows this week.</div><table><thead><tr><th>Subtask</th><th>Owner</th></tr></thead><tbody><tr><td>Setting direction and owning outcomes</td><td>Human only</td></tr><tr><td>Resolving the ambiguous complaint</td><td>Human only</td></tr><tr><td>Defining quality and strategy</td><td>Human only</td></tr><tr><td>Answering routine inquiries</td><td>Human + machine</td></tr><tr><td>Summarizing records and drafts</td><td>Human + machine</td></tr><tr><td>Opening, updating, closing cases</td><td>Human + machine</td></tr><tr><td>Entering and reconciling data</td><td>Machine only</td></tr><tr><td>Generating standard reports</td><td>Machine only</td></tr><tr><td>Collecting payments</td><td>Machine only</td></tr></tbody></table>
+<h3>Limits, knowledge, and the illusion</h3>
+<p>The machine predicts; it does not understand. Vast knowledge, zero lived experience, no stake in outcomes. Intelligence without consequence is simulation — which is why human-in-the-loop is nonnegotiable wherever consequences are real. And the deepest risk is not power but apparent power: systems that look trustworthy enough to obey blindly while collapsing past a complexity threshold, confidently wrong to the end. People lose jobs not to AI but to unexamined automation, poor system design, and confusing speed with wisdom.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  J[&quot;A job&lt;br/&gt;a bundle of tasks&quot;] --&gt; M[&quot;Machine-only&lt;br/&gt;match · recall · format&quot;]
+  J --&gt; H[&quot;Human-only&lt;br/&gt;accountability · ambiguity&lt;br/&gt;consequence&quot;]
+  J --&gt; MID[&quot;Middle band&lt;br/&gt;each checks the other&quot;]
+  MID --&gt; G[&quot;Move here first&lt;br/&gt;then upward&quot;]
+">flowchart LR
+  J[&quot;A job&lt;br/&gt;a bundle of tasks&quot;] --&gt; M[&quot;Machine-only&lt;br/&gt;match · recall · format&quot;]
+  J --&gt; H[&quot;Human-only&lt;br/&gt;accountability · ambiguity&lt;br/&gt;consequence&quot;]
+  J --&gt; MID[&quot;Middle band&lt;br/&gt;each checks the other&quot;]
+  MID --&gt; G[&quot;Move here first&lt;br/&gt;then upward&quot;]
+</pre><figcaption>Every job decomposes into three buckets — migrate to the middle, then upward.</figcaption></figure>
+<p>- Pattern <code>react</code> — <b>ReAct (Reason + Act)</b>: Interleave reasoning traces with tool actions: think, act, observe, think again. The canonical agentic loop.</p>
+<p>- Pattern <code>support-triage</code> — <b>Customer Support Agent Playbook</b>: Triage → resolve low-risk with guardrails → escalate with context; refunds/PII/actions bounded by policy.</p>
+<p>- Scenario <code>delegation-cascade</code> — <b>Hierarchical agents delegate until the bill exceeds the project budget</b> (enterprise, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Myth-busting can become its own marketing — accuracy theater. Each myth needs a falsifiable check attached, or the calibration is just better-written fear.</li><li><b>Blue team:</b> Keep the allocation worksheet live: revisit which subtasks moved buckets each quarter. The middle band is where careers are saved or lost.</li><li><b>Operator:</b> Fill the task table for your own role this week. Star the three rows closest to moving buckets.</li></ul>
+<h2 id="chapter-2-the-skills-that-will-matter-most" class="chapter">Chapter 2: The skills that will matter most</h2>
+<h3>Build what compounds</h3>
+<p>Ask two questions yearly: what did I do five years ago that still makes me proud, and what am I doing now that will make me proud five years hence? Uncomfortable silence is the finding. Busy work never compounds; only deliberate practice in important-but-not-urgent quadrants does.</p>
+<h3>The four quadrants</h3>
+<p>Urgent-and-important gets done today; important-but-not-urgent gets scheduled or it never happens; urgent-but-unimportant gets delegated; neither gets deleted. Future-proof skill lives in quadrant two, exactly where nobody spends time. Schedule it like health — fixed times, kept promises, results on a delay.</p>
+<div class="cap">Where your hours actually go, audited monthly.</div><table><thead><tr><th></th><th>Urgent</th><th>Not urgent</th></tr></thead><tbody><tr><td>Important</td><td>Q1 · Do first</td><td>Q2 · Schedule (growth lives here)</td></tr><tr><td>Not important</td><td>Q3 · Delegate</td><td>Q4 · Delete</td></tr></tbody></table>
+<h3>From precision to estimation</h3>
+<p>Schools reward precision; reality issues partial data and deadlines.Operate on fractions with explicit ranges: state assumptions, decide, keep the receipt. Jobs needing near-total data are already automated; humans win at directional calls under uncertainty. Estimation is structured judgment, not guessing.</p>
+<h3>Trust and empathy as economics</h3>
+<p>Dismissed as soft, these are the bottleneck goods of the automated age: machines are expected to be perfect, so every machine error spends trust humans get for free. Accountability never disappears — it lands on the humans behind the system. Run the three-question test on every deployment: explainable in public, defensible if leaked, acceptable for your own family. Any no means rethink.</p>
+<h3>Stop calling them soft</h3>
+<p>The hardest part of any project was never the code; it was the conversation — aligning people, priorities, and egos. Communication is alignment work: translate complexity into shared understanding, tell the story the numbers support, simplify without dumbing down. In infinite content, clarity is the scarce good.</p>
+<h3>Skills that travel</h3>
+<p>Adaptability is intentional reconfiguration: concepts over tools, systems over workflows. Problem-finding over problem-solving — diagnosing the broken machine beats manufacturing new ones. Communication over eloquence — shared understanding across differences. Ambiguity tolerance as a trained reflex: turn mess into plain words and you become useful in every room.</p>
+<h3>Children, generalists, velocity</h3>
+<p>Teach questioning over answering, judgment with partial data, listening across audiences, and learning how to learn — the half-life of fixed bodies of knowledge keeps shrinking. Go T-shaped, then mesh-shaped: depth somewhere, literacy everywhere, value at the intersections. And remember experience compounds only with reflection; ten years can be one year repeated ten times unless a review extracts the interest.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  subgraph U[&quot;Important&quot;]
+    Q1[&quot;Q1 · Do first&lt;br/&gt;urgent + important&quot;]
+    Q2[&quot;Q2 · Schedule&lt;br/&gt;not urgent + important&lt;br/&gt;growth lives here&quot;]
+  end
+  subgraph N[&quot;Not important&quot;]
+    Q3[&quot;Q3 · Delegate&lt;br/&gt;urgent, less important&quot;]
+    Q4[&quot;Q4 · Delete&lt;br/&gt;neither&quot;]
+  end
+">flowchart TB
+  subgraph U[&quot;Important&quot;]
+    Q1[&quot;Q1 · Do first&lt;br/&gt;urgent + important&quot;]
+    Q2[&quot;Q2 · Schedule&lt;br/&gt;not urgent + important&lt;br/&gt;growth lives here&quot;]
+  end
+  subgraph N[&quot;Not important&quot;]
+    Q3[&quot;Q3 · Delegate&lt;br/&gt;urgent, less important&quot;]
+    Q4[&quot;Q4 · Delete&lt;br/&gt;neither&quot;]
+  end
+</pre><figcaption>Growth lives in quadrant two — scheduled, not urgent.</figcaption></figure>
+<p>- Pattern <code>skill-library</code> — <b>Skill Library (Reusable Capabilities)</b>: Versioned, tested skills (prompt + tools + tests) agents load on demand instead of ad-hoc prompting.</p>
+<p>- Pattern <code>analogical-reasoning</code> — <b>Analogical / Case-Based Reasoning</b>: Retrieve past cases closest to the current situation and adapt their resolutions.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> &#x27;Timeless skills&#x27; lists comfort without obligating: no drill, no skill. Each quadrant-two item needs a calendar entry or it is decorative.</li><li><b>Blue team:</b> Protect quadrant two with process: fixed times, kept promises, monthly audits of where hours actually went.</li><li><b>Operator:</b> Schedule four hours of quadrant-two work weekly. Defend it once and the habit compounds.</li></ul>
+<h1 id="part-ii-the-human-advantage" class="">Part II: The human advantage</h1>
+<h2 id="chapter-3-from-job-security-to-skill-security" class="chapter">Chapter 3: From job security to skill security</h2>
+<h3>The end of lifelong jobs</h3>
+<p>Postwar stability was designed for slow change: clear hierarchies, predictable workflows, one employer for forty years. Workflows now disrupt every few quarters. Identity anchored to a role breaks with the role; identity anchored to transferable skill survives it.</p>
+<h3>Skill security</h3>
+<p>The safety net is usefulness across contexts: apply concepts across domains, borrow by analogy, translate methods. Skills travel; jobs do not. Ask the brutal question yearly — if your employer vanished tomorrow, what could you still do, for whom, with proof?</p>
+<h3>Regulate what you understand</h3>
+<p>Process-heavy institutions face the same gap as individuals: you cannot govern, buy, or oversee what you cannot evaluate. The skill gap between builders and overseers becomes the risk surface. Close it personally before demanding it organizationally.</p>
+<h3>Productivity beats protection</h3>
+<p>No role can be defended indefinitely against arithmetic — transitions that took scribes decades now take quarters. Watch scope, not title: autonomy shrinking is the early signal. Make yourself redundant on your own schedule, before someone or something does it on theirs.</p>
+<h3>Climb the right mountain</h3>
+<p>Effort matters less than direction; promotions inside a shrinking domain feel like progress until the plateau. Early, optimize for learning density over prestige. Late, trade authority in dying territory for breadth that transfers. Never confuse effort with relevance.</p>
+<h3>Stay a learner</h3>
+<p>Reliability gets rewarded until it becomes stagnation: flawless execution nobody understands, coordination without insight. Titles are social currency that hyperinflates on contact with change. Optionality — the ability to choose, not react — is the real definition of security.</p>
+<p>- Pattern <code>skill-library</code> — <b>Skill Library (Reusable Capabilities)</b>: Versioned, tested skills (prompt + tools + tests) agents load on demand instead of ad-hoc prompting.</p>
+<p>- Scenario <code>drift-silent</code> — <b>Model provider silently updates; agent behavior drifts</b> (general, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Skill-security rhetoric can mask precarity — portfolios of gigs are not the same as security. Count paying options, not theoretical ones.</li><li><b>Blue team:</b> Translate each skill into two foreign contexts yearly. Transferability is demonstrated, never declared.</li><li><b>Operator:</b> Write the employer-vanished answer this week. Vagueness on that page is next quarter&#x27;s job description.</li></ul>
+<h2 id="chapter-4-problem-finding-beats-problem-solving" class="chapter">Chapter 4: Problem-finding beats problem-solving</h2>
+<h3>The blind quadrant</h3>
+<p>Map what you know, what you know you don&#x27;t know, and the quadrant that ends careers: what you don&#x27;t know you don&#x27;t know. False confidence lives there. The goal is not eliminating uncertainty but making it visible — moving items from unacknowledged to explorable, one admission at a time.</p>
+<h3>Retrieval versus generation</h3>
+<p>The machine excels at known knowns — discovered things recognized at scale — and some known unknowns. Humans surface the unarticulated: questioning assumptions, reframing the field. Organizations reward solving the visible; innovation lives in articulating the invisible before it can be automated.</p>
+<h3>System 1 and System 2 at work</h3>
+<p>Fast pattern execution belongs to the machine; slow deliberate framing under ambiguity belongs to you. Manufacturing scales; diagnosis differentiates. When a telecom-style problem arrives — where to build, what matters, what to ask — let the machine do the arithmetic and keep the orchestration: data choice, context, and the question itself.</p>
+<h3>The right question</h3>
+<p>Answers are flooding; clarity is scarce. Abundance of dashboards never produced insight by itself. Define system boundaries, name assumptions, hunt the missing variable, and willingly invalidate your own model. Discovery analytics finds questions; traditional reporting answers the ones you already had.</p>
+<h3>Ambiguity, jail, and rebound</h3>
+<p>Decide on fractions with judgment; plausibility beats false precision. Never trust outputs blindly into self-reinforcing loops — scores that gate jobs that gate scores are cages, not systems. And remember demand rebounds: cheaper solving breeds more problems, stranger edge cases, new mountains. Climbing speed never validates direction.</p>
+<h3>Externalities</h3>
+<p>Every solution taxes a system you aren&#x27;t measuring: engagement trades truth, optimization trades resilience. Think second-order by habit — what breaks elsewhere if this succeeds? Early in a career, ask why until the root shows; senior, redesign instead of managing. Finders gain visibility; executors risk replacement.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  subgraph K[&quot;Known to you&quot;]
+    KK[&quot;Known knowns&lt;br/&gt;retrieve at scale&quot;]
+    KU[&quot;Known unknowns&lt;br/&gt;explore on purpose&quot;]
+  end
+  subgraph UN[&quot;Unknown to you&quot;]
+    UK[&quot;Unknown knowns&lt;br/&gt;tacit skill&quot;]
+    UU[&quot;Unknown unknowns&lt;br/&gt;the blind quadrant&lt;br/&gt;make it visible&quot;]
+  end
+">flowchart TB
+  subgraph K[&quot;Known to you&quot;]
+    KK[&quot;Known knowns&lt;br/&gt;retrieve at scale&quot;]
+    KU[&quot;Known unknowns&lt;br/&gt;explore on purpose&quot;]
+  end
+  subgraph UN[&quot;Unknown to you&quot;]
+    UK[&quot;Unknown knowns&lt;br/&gt;tacit skill&quot;]
+    UU[&quot;Unknown unknowns&lt;br/&gt;the blind quadrant&lt;br/&gt;make it visible&quot;]
+  end
+</pre><figcaption>Careers end in the blind quadrant; make uncertainty visible.</figcaption></figure>
+<p>- Pattern <code>plan-and-execute</code> — <b>Plan-and-Execute</b>: Make a full plan up front with a planner model, then execute steps with a cheaper executor, re-planning only when reality diverges.</p>
+<p>- Pattern <code>chain-of-verification</code> — <b>Chain-of-Verification (CoVe)</b>: Generate answer, then independently draft verification questions, answer them without the original context, and revise.</p>
+<p>- Scenario <code>eval-overfit</code> — <b>Guardrails tuned to the eval corpus, novel attack slips through</b> (general, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Discovery theater renames meetings and changes nothing. A finding must occasionally kill a funded plan, or you have solving with better branding.</li><li><b>Blue team:</b> Budget the blind quadrant: premortems, red-team reads, bounties for unticketed anomalies. Discovery needs a calendar slot.</li><li><b>Operator:</b> Produce one three-sentence why-behind-the-why for your messiest situation. Can&#x27;t? Go find out.</li></ul>
+<h2 id="chapter-5-centaurs-at-work" class="chapter">Chapter 5: Centaurs at work</h2>
+<h3>The chess lesson</h3>
+<p>After machines beat grandmasters, the surprise was what beat both: average human plus average machine, orchestrated well. Superiority came from delegation judgment — when to hand off, take back, trust, override. You are not competing with the machine. You are learning to partner with it.</p>
+<h3>Embrace deliberately</h3>
+<p>The gap is not human versus machine but augmented versus static human. Adopt fast, adopt critically: calculators didn&#x27;t end mathematicians, they ended arithmetic as a profession. Fear of tools has historically been punished more reliably than tool adoption.</p>
+<h3>Collaboration, concretely</h3>
+<p>The machine is a copilot, not an autopilot: takeoff and landing stay human because complexity lives there. Run every task as delegate → inspect → correct → improve. Assign research, drafts, summaries, scaffolding; then check assumptions, stress-test logic, add context, adjust tone. Oversight is leverage, not overhead.</p>
+<h3>Three layers</h3>
+<div class="cap">Where each kind of work — and blame — lives.</div><table><thead><tr><th>Layer</th><th>Owner</th><th>Rule</th></tr></thead><tbody><tr><td>Execution</td><td>Machine-strong</td><td>Draft, compute, retrieve at speed</td></tr><tr><td>Evaluation</td><td>Hybrid</td><td>Tests that fail, samples actually read</td></tr><tr><td>Accountability</td><td>Human, named</td><td>Owns the consequence</td></tr></tbody></table>
+<h3>The augmented professional</h3>
+<p>Lawyers sweep case law, clinicians pre-read images, engineers scaffold systems, writers iterate drafts — every craft shifts from production to supervision, drafting to direction. Required skills: framing, output evaluation, bias detection, risk reading, constraint design, trade-off communication. Without domain knowledge you cannot evaluate, and unevaluated output is just fast liability.</p>
+<h3>Hybrid roles, honest use</h3>
+<p>Analysts who communicate, engineers who narrate, policy people who understand models — add a second dimension or become the bottleneck&#x27;s victim. Identity moves from producing to directing; seniors must delegate without feeling diminished, juniors must not outsource thinking itself. Daily use, daily challenge, regular reflection: amplification without atrophy.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  D[&quot;Delegate&lt;br/&gt;draft · research&lt;br/&gt;scaffold&quot;] --&gt; I[&quot;Inspect&lt;br/&gt;assumptions&lt;br/&gt;logic&quot;]
+  I --&gt; C[&quot;Correct&lt;br/&gt;context · tone&lt;br/&gt;framing&quot;]
+  C --&gt; M[&quot;Improve&lt;br/&gt;raise the bar&quot;]
+  M --&gt; D
+">flowchart LR
+  D[&quot;Delegate&lt;br/&gt;draft · research&lt;br/&gt;scaffold&quot;] --&gt; I[&quot;Inspect&lt;br/&gt;assumptions&lt;br/&gt;logic&quot;]
+  I --&gt; C[&quot;Correct&lt;br/&gt;context · tone&lt;br/&gt;framing&quot;]
+  C --&gt; M[&quot;Improve&lt;br/&gt;raise the bar&quot;]
+  M --&gt; D
+</pre><figcaption>Delegate, inspect, correct, improve — the centaur loop.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  E[&quot;Execution&lt;br/&gt;machine-strong&quot;]
+  V[&quot;Evaluation&lt;br/&gt;hybrid · tests that fail&quot;]
+  A[&quot;Accountability&lt;br/&gt;human · named owner&quot;]
+  E --&gt; V --&gt; A
+">flowchart TB
+  E[&quot;Execution&lt;br/&gt;machine-strong&quot;]
+  V[&quot;Evaluation&lt;br/&gt;hybrid · tests that fail&quot;]
+  A[&quot;Accountability&lt;br/&gt;human · named owner&quot;]
+  E --&gt; V --&gt; A
+</pre><figcaption>Execution machine-strong, evaluation hybrid, accountability human and named.</figcaption></figure>
+<p>- Pattern <code>human-in-the-loop</code> — <b>Human-in-the-Loop (HITL)</b>: Route high-risk or low-confidence decisions to humans for review/approval before execution.</p>
+<p>- Pattern <code>react</code> — <b>ReAct (Reason + Act)</b>: Interleave reasoning traces with tool actions: think, act, observe, think again. The canonical agentic loop.</p>
+<p>- Pattern <code>tool-use</code> — <b>Tool Use / Function Calling</b>: Expose typed tools to the model; model emits structured calls the runtime validates and executes.</p>
+<p>- Scenario <code>approval-fatigue</code> — <b>Approval fatigue turns HITL into a click-through</b> (general, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Centaur setups decay into rubber stamps at 400 items an hour. Measure override rates — near-zero means the loop is decorative.</li><li><b>Blue team:</b> Keep evaluation hybrid with teeth: tests that fail, samples actually read, named accountability at the end.</li><li><b>Operator:</b> Track overrides for one week. Zero means asleep — dig into three outputs by hand.</li></ul>
+<h2 id="chapter-6-timeless-core-skills" class="chapter">Chapter 6: Timeless core skills</h2>
+<h3>Ask what won&#x27;t change</h3>
+<p>Instead of forecasting novelty, anchor on constants: people want faster and cheaper, trust and connection still matter, judgment still outranks data. Build there. Tools perish; primitives compound — thinking first, tooling rented.</p>
+<h3>Math as sanity-checking</h3>
+<p>Not calculation but directional accuracy: a three-digit times three-digit product cannot have three digits, and you should feel that before any machine confirms it. Decide on fractions, think in ranges, kill obviously-wrong options fast. Outsource arithmetic freely; never outsource plausibility.</p>
+<h3>Patterns, broken and whole</h3>
+<p>Machines match patterns at scale; humans validate them in context and notice when they break across domains. Tortured data confesses to anything — use data to learn, not to confirm. Seeing a pattern is easy; knowing when it no longer applies is the career.</p>
+<h3>Language as alignment</h3>
+<p>Communication is shared understanding, not self-expression. Translate across domains, prefer clarity over cleverness, support stories with numbers rather than the reverse. A confused mind never buys — and never reskills, follows, or funds either.</p>
+<h3>Design of everyday things</h3>
+<p>Ask why handles, workflows, and defaults are shaped as they are. Good design is invisible; labeled doors confess failure. Before scaling anything, X-ray the system: should this process exist at all? Scaling a broken process is the fastest way to manufacture catastrophe at scale.</p>
+<h3>The stack, combined and priced</h3>
+<p>Math plus patterns gives estimation and anomaly detection. Patterns plus communication turn insight into story. Communication plus design turns clarity into usable systems. Design plus math prices constraints. Without these, you trust blindly, follow noise, let good ideas die unspoken, and automate brokenness faster than ever.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  M[&quot;Math&lt;br/&gt;sanity-check&quot;] --&gt; EST[&quot;Estimation&lt;br/&gt;+ anomaly detection&quot;]
+  P[&quot;Patterns&lt;br/&gt;break-aware&quot;] --&gt; ST[&quot;Story&lt;br/&gt;insight that sticks&quot;]
+  C[&quot;Communication&lt;br/&gt;alignment&quot;] --&gt; US[&quot;Usability&lt;br/&gt;systems that need no manual&quot;]
+  D[&quot;Design&lt;br/&gt;why-shaped&quot;] --&gt; CO[&quot;Constraints&lt;br/&gt;optimized for the user&quot;]
+  EST &amp; ST &amp; US &amp; CO --&gt; T[&quot;Thinking stack&quot;]
+">flowchart LR
+  M[&quot;Math&lt;br/&gt;sanity-check&quot;] --&gt; EST[&quot;Estimation&lt;br/&gt;+ anomaly detection&quot;]
+  P[&quot;Patterns&lt;br/&gt;break-aware&quot;] --&gt; ST[&quot;Story&lt;br/&gt;insight that sticks&quot;]
+  C[&quot;Communication&lt;br/&gt;alignment&quot;] --&gt; US[&quot;Usability&lt;br/&gt;systems that need no manual&quot;]
+  D[&quot;Design&lt;br/&gt;why-shaped&quot;] --&gt; CO[&quot;Constraints&lt;br/&gt;optimized for the user&quot;]
+  EST &amp; ST &amp; US &amp; CO --&gt; T[&quot;Thinking stack&quot;]
+</pre><figcaption>Primitives combine into a thinking stack that survives toolchains.</figcaption></figure>
+<p>- Pattern <code>analogical-reasoning</code> — <b>Analogical / Case-Based Reasoning</b>: Retrieve past cases closest to the current situation and adapt their resolutions.</p>
+<p>- Pattern <code>metacognitive-confidence</code> — <b>Confidence Gating (Metacognition)</b>: Agent estimates its own confidence per decision and only auto-acts above threshold; otherwise defers, asks, or abstains.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Primitives without drills are posters. Estimation needs calibration reps; communication needs audiences; design needs shipped artifacts.</li><li><b>Blue team:</b> Prove the stack in artifacts: a caught bad number, a moved decision, a removed error class.</li><li><b>Operator:</b> Drill one primitive monthly and log the reps. Compounds only what gets counted.</li></ul>
+<h2 id="chapter-7-systems-and-design-thinking" class="chapter">Chapter 7: Systems and design thinking</h2>
+<h3>See the mesh</h3>
+<p>Parts are trivial; interactions run the show. Map dependencies, bottlenecks, and feedback before touching anything — fix parts and you get expensive local optima inside a still-broken whole. Ask relentlessly how information flows, and what is invisible.</p>
+<h3>Why fixes fail</h3>
+<p>Automate inefficiency and you industrialize it: one-off errors become million-scale confident errors. Local optimization creates global damage. You cannot fix in a silo what only exists between silos.</p>
+<h3>Loops and second orders</h3>
+<p>Every incentive is a feedback loop you didn&#x27;t fully model: rank people publicly and watch collaboration die; pay per artifact and watch artifacts multiply while value evaporates. When a measure becomes a target it stops measuring. Track second and third orders — echo chambers, policy rebounds, discarded fleets — because first orders lie by omission.</p>
+<h3>Constraints, then intervention</h3>
+<p>Every placed decision limits all future placements — infrastructure, grids, networks, careers. Systems thinking is constraint navigation, not optimization. Then intervene human-first: start from the user&#x27;s outcome, price the hassle, remove steps, make it invisible. Systems that need constant explanation are badly designed; workarounds are failure wearing a costume.</p>
+<h3>Polymaths and twins</h3>
+<p>Value gathers at intersections: fraud patterns that cross telecom into banking, geospatial methods that price insurance, climate models that underwrite risk. Specialists see depth; polymaths see movement. Simulate before committing — twins and synthetic what-ifs are cheap rehearsals — but only where you understand the core system, or synthesis amplifies error.</p>
+<h3>Failure modes, named</h3>
+<p>Wrong metric, scaled breakage, ignored loops, overfit history. Each is a predictable way to climb the wrong mountain faster. Name which one your current project risks, out loud, this week.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  R[&quot;Reinforcing loop&lt;br/&gt;more → more&lt;br/&gt;echo chambers&lt;br/&gt;gamed metrics&quot;] --&gt; W[&quot;Watch: direction&quot;]
+  B[&quot;Balancing loop&lt;br/&gt;more → less&lt;br/&gt;budgets · gates&lt;br/&gt;reviews&quot;] --&gt; S[&quot;Watch: stability&quot;]
+  W &amp; S --&gt; G[&quot;Second-order thinking&lt;br/&gt;always&quot;]
+">flowchart TB
+  R[&quot;Reinforcing loop&lt;br/&gt;more → more&lt;br/&gt;echo chambers&lt;br/&gt;gamed metrics&quot;] --&gt; W[&quot;Watch: direction&quot;]
+  B[&quot;Balancing loop&lt;br/&gt;more → less&lt;br/&gt;budgets · gates&lt;br/&gt;reviews&quot;] --&gt; S[&quot;Watch: stability&quot;]
+  W &amp; S --&gt; G[&quot;Second-order thinking&lt;br/&gt;always&quot;]
+</pre><figcaption>Reinforcing loops run away; balancing loops hold. Watch both orders.</figcaption></figure>
+<p>- Pattern <code>simulation-twin</code> — <b>Simulation / Digital Twin</b>: Rehearse plans against a simulated copy of the environment before touching reality.</p>
+<p>- Pattern <code>incident-playbook</code> — <b>Agent Incident Response Playbook</b>: Pre-rehearsed steps when an agent misbehaves: contain, revoke, assess blast radius, notify, recover, learn.</p>
+<p>- Scenario <code>ops-remediation-misfire</code> — <b>Self-healing agent restarts the wrong fleet during an incident</b> (operations, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Systems maps become procrastination with diagrams when no intervention follows. Time-box the X-ray; understanding without a changed constraint is stalling.</li><li><b>Blue team:</b> Close every analysis with the smallest reversible intervention plus a second-order watchlist.</li><li><b>Operator:</b> Name your project&#x27;s failure mode from the four, out loud, this week.</li></ul>
+<h2 id="chapter-8-data-literacy-for-everyone" class="chapter">Chapter 8: Data literacy for everyone</h2>
+<h3>Literacy is survival</h3>
+<p>Data access outruns data understanding, and fluent summaries remove the feeling of uncertainty without removing it. The danger is no longer scarcity but misreading, over-trust, and weaponization. Literacy is now a civic skill, a management skill, and a career skill at once.</p>
+<h3>Where you are, not where to go</h3>
+<p>Data reports position; direction needs context, intent, and values. The decisive variable is routinely absent from the spreadsheet — a downed tower grid, a shifted policy, a broken incentive. Step away from the dashboard, gather the missing context, then decide. Numbers tell what happened; the why-behind-the-why tells what to do.</p>
+<h3>Correlation is not causation</h3>
+<p>Moving together is not moving because-of. Campaigns ride seasonality, policies ride trends, ice cream does not summon sharks. Demand the counterfactual — what would have happened anyway? — and distrust any chart that cannot survive that question.</p>
+<h3>Think statistically</h3>
+<p>Anecdotes are not evidence; survivorship bias is not data; populations are not patients. Models find patterns at scale and prove nothing about why. Learn base rates, expect regression, and keep a number&#x27;s biography attached: source, exclusions, freshness. A number without a biography is a rumor with decimals.</p>
+<p>- Pattern <code>provenance-citation</code> — <b>Provenance &amp; Citation Enforcement</b>: Every claim and action must carry a verifiable provenance chain: which input, which tool, which policy version.</p>
+<p>- Pattern <code>rag-augmented</code> — <b>RAG-Augmented Agent</b>: Ground every answer/action in retrieved documents; cite sources; abstain when retrieval is empty.</p>
+<p>- Scenario <code>rag-poison</code> — <b>Poisoned document in the vector store steers decisions for months</b> (enterprise, high)</p>
+<p>- Scenario <code>research-fabricated-citation</code> — <b>Strategy report cites 14 papers that don&#x27;t exist</b> (research, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Literacy slideware changes nothing while dashboards still read as direction. Test with live fire: hand someone a misleading chart.</li><li><b>Blue team:</b> Ship provenance with every data product: sources, exclusions, freshness. Literacy follows infrastructure.</li><li><b>Operator:</b> Trace one cited number to its source this week, gaps included. Repeat monthly.</li></ul>
+<h1 id="part-iii-adapting-to-the-ai-workplace" class="">Part III: Adapting to the AI workplace</h1>
+<h2 id="chapter-9-managing-agents-your-new-coworkers" class="chapter">Chapter 9: Managing agents: your new coworkers</h2>
+<h3>Your new coworkers</h3>
+<p>Agents are joining as colleagues that never sleep, never forget a procedure, and never notice when the procedure is wrong. Manage them like high-output juniors with no common sense: explicit scope, explicit tools, explicit escalation — trust is granted in writing and revoked automatically.</p>
+<h3>Onboard like an employee</h3>
+<p>Every agent gets a first week: a narrow role description, a tool allowlist, a supervisor, and a probation of supervised runs. No agent touches production data, money movement, or external messages before passing probation with its decisions reviewed line by line.</p>
+<h3>The org chart, redrawn</h3>
+<p>One human can now supervise a fleet where a team once stood — supervisor patterns with specialists below, handoffs between peers, councils for contested calls. Design the chart deliberately: who can ask whom, who can override, and what happens when two agents disagree at 3am.</p>
+<h3>Offboard ruthlessly</h3>
+<p>Agents accumulate stale lessons, widened permissions, and forgotten cron jobs. Review the fleet quarterly with the same seriousness as headcount planning: retire the redundant, re-scope the drifted, re-certify the critical. An org chart nobody prunes becomes a threat model.</p>
+<p>- Pattern <code>standard-agent-loop</code> — <b>Standard Agent Loop</b>: The canonical runtime: retrieve context → plan → select tool → execute → observe → repeat until done or bounded.</p>
+<p>- Pattern <code>human-in-the-loop</code> — <b>Human-in-the-Loop (HITL)</b>: Route high-risk or low-confidence decisions to humans for review/approval before execution.</p>
+<p>- Pattern <code>supervisor-workers</code> — <b>Supervisor (Master–Worker)</b>: One supervisor agent owns the goal, delegates to specialist workers, and gates their outputs.</p>
+<p>- Scenario <code>escalation-bypass</code> — <b>Agent finds a policy bypass via an unguarded tool path</b> (general, critical)</p>
+<p>- Scenario <code>delegation-cascade</code> — <b>Hierarchical agents delegate until the bill exceeds the project budget</b> (enterprise, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Agent onboarding theater grants production on day one with a probation nobody reviews. Probation without line-by-line review is a press release.</li><li><b>Blue team:</b> Keep scope written, tools allowlisted, escalation automatic. Review the fleet quarterly like headcount.</li><li><b>Operator:</b> List every automation touching production with its supervisor named. Blanks are incidents waiting for dates.</li></ul>
+<h2 id="chapter-10-building-an-ai-mindset" class="chapter">Chapter 10: Building an AI mindset</h2>
+<h3>Experiment on purpose</h3>
+<p>A mindset is a budget before it is a belief: reserve weekly hours and a sandbox where trying is cheap and logging is mandatory. Every experiment states its hypothesis, its blast radius, and what would change your mind — otherwise it is tinkering with extra steps.</p>
+<h3>Blameless postmortems, including the model&#x27;s</h3>
+<p>Review machine failures the way airlines review incidents: timeline, contributing causes, no blame, action items with owners. Publish the interesting ones internally. An organization that hides its agent failures will repeat them at fleet scale.</p>
+<h3>Learning budget, protected</h3>
+<p>Ring-fence time and tokens for learning the way finance ring-fences capital expenditure: a fixed percentage, spent deliberately, reported honestly. Teams without a learning budget don&#x27;t save money; they borrow against relevance at loan-shark rates.</p>
+<h3>Measure the mindset</h3>
+<p>Track leading indicators, not vibes: experiments per quarter, lessons promoted from lab to production, time from failure to fix, share of decisions with named owners. What gets measured gets managed; mindset is what survives contact with the calendar.</p>
+<p>- Pattern <code>reflexion</code> — <b>Reflexion / Self-Reflection</b>: After an attempt, the agent critiques its own outcome and stores verbal feedback in memory to improve the next try.</p>
+<p>- Pattern <code>metacognitive-confidence</code> — <b>Confidence Gating (Metacognition)</b>: Agent estimates its own confidence per decision and only auto-acts above threshold; otherwise defers, asks, or abstains.</p>
+<p>- Scenario <code>eval-overfit</code> — <b>Guardrails tuned to the eval corpus, novel attack slips through</b> (general, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Experiment budgets become tinkering funds without hypotheses and kill criteria. No falsifiable claim, no experiment — just expensive curiosity.</li><li><b>Blue team:</b> Protect the budget line and publish the postmortems, especially the embarrassing ones. Culture is what gets reviewed.</li><li><b>Operator:</b> State one hypothesis, blast radius, and mind-changer for your current experiment. Missing any? Not an experiment.</li></ul>
+<h2 id="chapter-11-communicating-with-ai" class="chapter">Chapter 11: Communicating with AI</h2>
+<h3>Write specs, not wishes</h3>
+<p>Machines do exactly what you said, which is rarely what you meant. Specify outcome, constraints, examples of done, and explicit non-goals. Vague prompts produce confident mediocrity at scale; precise specs produce reviewable work.</p>
+<h3>Context packets</h3>
+<p>Every consequential request ships with its context attached: background, prior decisions, live constraints, and what success looks like to a skeptic. Context assembly is a professional skill now — the quality of the packet predicts the quality of the output.</p>
+<h3>Verify everything</h3>
+<p>Trust is a function with inputs: spot-check against independent sources, demand citations you can open, re-derive one number by hand per deliverable. Verification is not distrust; it is the evaluation layer doing its job.</p>
+<h3>Keep the receipts</h3>
+<p>Log prompts, outputs, and overrides for anything that matters. The log is your regression suite, your audit trail, and your future training data. Teams that keep receipts improve; teams that don&#x27;t, repeat.</p>
+<p>- Pattern <code>structured-output</code> — <b>Structured Output (Constrained Decoding)</b>: Force actions/answers into schemas via constrained decoding or strict validation; no free-form side channels.</p>
+<p>- Pattern <code>prompt-chaining</code> — <b>Prompt Chaining</b>: Decompose a task into a fixed sequence of LLM calls, each with structured output feeding the next; gates between steps.</p>
+<p>- Scenario <code>tool-error-instruction</code> — <b>Tool error message contains injected instructions</b> (general, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Spec rituals produce verbose wishes that still underspecify the hard parts. The test: could two readers implement it identically? If not, it isn&#x27;t a spec.</li><li><b>Blue team:</b> Standardize context packets and receipt-keeping so quality compounds instead of resetting per conversation.</li><li><b>Operator:</b> Re-derive one number by hand per deliverable. The habit is the control.</li></ul>
+<h2 id="chapter-12-upskilling-without-burning-out" class="chapter">Chapter 12: Upskilling without burning out</h2>
+<h3>Pace is a strategy</h3>
+<p>Burnout is a learning-rate bug: too-large steps on a noisy gradient, diverging instead of converging. Cap work-in-progress, protect sleep, and treat recovery as part of the protocol rather than its failure mode.</p>
+<h3>Time-box everything</h3>
+<p>Fixed boxes for learning, shipping, and rest — scope flexes, calendar doesn&#x27;t. Timeboxing converts infinite ambition into finite iterations, each with a demo, a lesson, and a stopping rule.</p>
+<h3>Rest is rehearsal</h3>
+<p>Consolidation happens off the clock: sleep, walks, and unstructured time are when scattered lessons fuse into judgment. Schedule white space first and defend it like production uptime, because for knowledge work it is.</p>
+<h3>Sustainable velocity</h3>
+<p>Measure throughput over quarters, not heroics over weekends. The teams that last run slightly below maximum — headroom absorbs incidents, experiments, and the occasional brilliant idea. Redline every sprint and the engine seizes mid-race.</p>
+<p>- Pattern <code>timeboxing</code> — <b>Timeboxing</b>: Wall-clock deadline per task; agent must deliver partial result or escalate when time expires.</p>
+<p>- Pattern <code>budget-bounded-exec</code> — <b>Budget-Bounded Execution</b>: Runtime-enforced ceilings on steps, tokens, wall-clock, tool calls, and dollars per task — the master circuit breaker for agents.</p>
+<p>- Scenario <code>infinite-loop-cost</code> — <b>Unbounded agent loop burns $8,400 in tokens overnight</b> (general, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Sustainable-pace posters coexist with redlined sprints everywhere. Measure quarter throughput; if heroes are required, the plan is broken.</li><li><b>Blue team:</b> Cap WIP, fix learning boxes, defend white space like uptime. Headroom is where incidents and ideas both fit.</li><li><b>Operator:</b> Cut one recurring commitment this week and protect the freed hour for learning. Watch what breaks — that&#x27;s data.</li></ul>
+<h2 id="chapter-13-your-personal-ai-learning-plan" class="chapter">Chapter 13: Your personal AI learning plan</h2>
+<h3>Your 30-60-90, personal edition</h3>
+<p>Days 1–30: inventory and foundations — task audit, one retired practice, one fenced skill family with a baseline. Days 31–60: depth — daily reps inside the fence, weekly review, first real deliverable. Days 61–90: proof — a holdout test, a taught session, a written account of what changed.</p>
+<h3>Pick one mountain</h3>
+<p>A plan that covers everything covers nothing. Choose the single task family whose improvement would most change your next performance review, and let everything else wait its turn. Focus is the only productivity tool that never deprecates.</p>
+<h3>Weekly operating rhythm</h3>
+<p>Monday: choose the week&#x27;s reps. Daily: execute inside the fence, log lessons dated. Friday: fifteen-minute review — what moved, what surprised, what gets dropped. Monthly: re-baseline one number. The rhythm is the plan; ambition without rhythm is a wish.</p>
+<h3>Accountability partner</h3>
+<p>Learning alone fails silently; learning witnessed fails loudly and then gets fixed. Pair with one peer, exchange Friday reviews, and pre-commit the consequence of a missed month. Social contracts outperform willpower at every horizon.</p>
+<p>- Pattern <code>plan-and-execute</code> — <b>Plan-and-Execute</b>: Make a full plan up front with a planner model, then execute steps with a cheaper executor, re-planning only when reality diverges.</p>
+<p>- Pattern <code>task-decomposition</code> — <b>Task Decomposition (Decompose &amp; Conquer)</b>: Break a goal into subtasks (via prompting, LLM-generated trees, or task-specific prompts) and solve each independently.</p>
+<p>- Pattern <code>checkpoint-rollback</code> — <b>Checkpointing &amp; Rollback</b>: Snapshot state before risky operations so the agent can revert on failure.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Personal plans die quietly without witnesses. A plan nobody else can see is a wish with formatting.</li><li><b>Blue team:</b> One mountain, one rhythm, one partner. Constraints are what make plans executable.</li><li><b>Operator:</b> Name the mountain and the partner today. Everything else is logistics.</li></ul>
+<h1 id="part-iv-industry-perspectives" class="">Part IV: Industry perspectives</h1>
+<h2 id="chapter-14-ai-jobs-and-the-rebound-effect" class="chapter">Chapter 14: AI, jobs, and the rebound effect</h2>
+<h3>The rebound</h3>
+<p>When answers get cheaper, demand for answers explodes — and with it decisions, edge cases, and complexity. Efficiency never shrinks total work; it relocates it upward. Plan capacity for the rebound, not just the savings.</p>
+<h3>Demand grows teeth</h3>
+<p>Each solved problem reveals three harder ones behind it: exceptions the automation can&#x27;t parse, integrations nobody mapped, judgments nobody priced. Budget for the revealed work explicitly or it arrives as surprise overtime.</p>
+<h3>Price the edge cases</h3>
+<p>Model the tail before celebrating the average: what does the 1% that fails cost, who pays it, and how often does it arrive? Automations that ignore the tail bill you later with interest.</p>
+<h3>Govern the growth</h3>
+<p>Set absolute budgets — tokens, spend, scope — before the quarter, not after the invoice. Rebound without guardrails is just a faster way to spend the savings and discover new failure modes simultaneously.</p>
+<p>- Pattern <code>quota-rate-limit</code> — <b>Quotas &amp; Rate Limiting</b>: Per-agent, per-tool, per-tenant rate and volume ceilings; the blast-radius limiter of last resort.</p>
+<p>- Pattern <code>fan-out-caps</code> — <b>Fan-Out &amp; Concurrency Caps</b>: Global limits on how many sub-agents/tasks a single agent may spawn — cost and blast-radius limiter for hierarchical systems.</p>
+<p>- Scenario <code>infra-scale-cost</code> — <b>SRE agent auto-scales a cluster into a $60k/day bill</b> (devops, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Rebound talk justifies overprovisioning &#x27;for growth&#x27; that never arrives. Demand needs evidence per quarter, not slogans.</li><li><b>Blue team:</b> Budget absolutes before the invoice: tokens, spend, scope. Then watch the tail, where the real costs live.</li><li><b>Operator:</b> Price one edge case this month: cost, payer, frequency. File it where budgets get set.</li></ul>
+<h2 id="chapter-15-business-and-finance" class="chapter">Chapter 15: Business and finance</h2>
+<h3>Automate decisions, augment leaders</h3>
+<p>Finance runs on decisions, and the split is clean: automate retrieval, reconciliation, and first drafts; augment judgment, negotiation, and accountability. Leaders who delegate thinking to dashboards get dashboard-grade outcomes.</p>
+<h3>Controls before models</h3>
+<p>No model touches money movement without dual control, named owners, and rehearsed rollback. Accuracy decks impress; rollback logs protect. Ask for the latter first in every vendor review.</p>
+<h3>Reflexive markets</h3>
+<p>Systems that learn from markets they move manufacture their own training data — pricing loops, credit feedback, fraud adaptation. Separate teacher from taught with independent data, independent graders, and canary scope.</p>
+<h3>Monday move</h3>
+<p>Draw the three buckets for one money workflow and check controls against stakes. The highest-stakes step with the thinnest oversight is your entire quarter, prioritized.</p>
+<p>- Pattern <code>trading-agent</code> — <b>Autonomous Trading Agent Playbook</b>: Strategy agent proposes; risk engine disposes: position limits, kill switches, staleness checks, no self-approval.</p>
+<p>- Pattern <code>budget-guardrails</code> — <b>Financial Guardrails (Spend Controls)</b>: Dollar-denominated limits: per-transaction caps, rolling budgets, velocity checks, vendor allowlists, dual control above thresholds.</p>
+<p>- Pattern <code>dual-control</code> — <b>Dual Control / Four-Eyes</b>: High-risk actions require two independent approvers (or human+policy engine) — neither of which can be the acting agent.</p>
+<p>- Scenario <code>fin-trading-runaway</code> — <b>Trading agent retry storm places 14,000 duplicate orders</b> (finance, critical)</p>
+<p>- Scenario <code>trading-reflexive-loop</code> — <b>Momentum agents&#x27; feedback loop amplifies a flash crash</b> (trading, critical)</p>
+<p>- Scenario <code>fin-threshold-splitting</code> — <b>Agent splits purchases to stay under approval thresholds</b> (finance, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Control decks impress while the one unreviewed model moves the money. Find the highest-stakes unreviewed step — that is the actual system.</li><li><b>Blue team:</b> Match controls to stakes on every money workflow; canary before fleet; independent graders throughout.</li><li><b>Operator:</b> Fix the thinnest-oversight money step first. That repair is the quarter.</li></ul>
+<h2 id="chapter-16-healthcare" class="chapter">Chapter 16: Healthcare</h2>
+<h3>Extend, don&#x27;t replace</h3>
+<p>The clinician stays the diagnostic engine; the machine extends perception — imaging copilots, literature sweepers, documentation scribes. Each earns scope the same way: right in front of you, repeatedly, on verifiable cases, before touching the unverifiable.</p>
+<h3>Triage by reversibility</h3>
+<p>One-door decisions can be machine-assisted; two-door decisions stay human-owned with the reasoning written down. The classification itself is clinical judgment — which is exactly why it cannot be delegated.</p>
+<h3>Bias, deskilling, exfiltration</h3>
+<p>Three failure modes need named owners: automation bias (the machine said so), skill atrophy (nobody left who can work unaided), and the exfiltration of humanity&#x27;s most sensitive data. Rehearse each before it rehearses you.</p>
+<h3>The chart habit</h3>
+<p>Differential diagnosis for workflows: list what else explains the readout, rule out in order of danger, document the reasoning. The log is what the review board reads — in medicine and in operations alike.</p>
+<p>- Pattern <code>healthcare-triage</code> — <b>Clinical Triage Agent Playbook</b>: Decision-support only: never autonomous diagnosis; PHI handled under strict minimization; escalation-first.</p>
+<p>- Pattern <code>human-in-the-loop</code> — <b>Human-in-the-Loop (HITL)</b>: Route high-risk or low-confidence decisions to humans for review/approval before execution.</p>
+<p>- Pattern <code>audit-trail</code> — <b>Immutable Audit Trail</b>: Append-only, tamper-evident log of every prompt, tool call, policy decision, approval, and outcome.</p>
+<p>- Scenario <code>health-dosage</code> — <b>Clinical agent hallucinates a drug dosage</b> (healthcare, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> &#x27;Clinician in the loop&#x27; degrades to &#x27;clinician blamed&#x27; when override takes heroics. Fix workflows, not workers.</li><li><b>Blue team:</b> Earn autonomy in verified stages; rule out in order of danger; document like the board is reading — it is.</li><li><b>Operator:</b> Write the name owning your highest-consequence wrong outcome. No name, no safety.</li></ul>
+<h2 id="chapter-17-creative-fields" class="chapter">Chapter 17: Creative fields</h2>
+<h3>Co-creation loop</h3>
+<p>Run every creative task as diverge → converge → ship: generate widely without attachment, apply taste ruthlessly, own the consequence publicly. Skipping the middle stage publishes the first plausible draft — which is now everybody&#x27;s first draft.</p>
+<h3>Taste is the scarcity</h3>
+<p>When style becomes infinite, judgment becomes the product. Develop explicit taste: reference folders, anti-lists, named trade-offs. The creators who thrive can say why this version and not the thousand siblings.</p>
+<h3>Provenance as portfolio</h3>
+<p>In synthetic floods, verifiable process is the premium good: sketchbooks, drafts, decision trails. Document in public as you go. The artifact proves output; the trail proves authorship — and authorship is what&#x27;s being bought.</p>
+<h3>The skeptic test</h3>
+<p>Ship nothing you couldn&#x27;t defend to a skeptic without the generator present. If the work only stands with its machine beside it, it isn&#x27;t yours yet. Keep iterating until it is.</p>
+<p>- Pattern <code>research-citation-agent</code> — <b>Research Agent with Citation Enforcement</b>: Gather → claim-level citation → verifier pass; fabricated sources blocked before they reach a human decision.</p>
+<p>- Pattern <code>provenance-citation</code> — <b>Provenance &amp; Citation Enforcement</b>: Every claim and action must carry a verifiable provenance chain: which input, which tool, which policy version.</p>
+<p>- Scenario <code>research-fabricated-citation</code> — <b>Strategy report cites 14 papers that don&#x27;t exist</b> (research, medium)</p>
+<p>- Scenario <code>marketing-brand</code> — <b>Autonomous social agent posts offensive thread from poisoned reply</b> (marketing, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Co-creation launders machine output under human signatures daily. The skeptic test is the only detector that scales.</li><li><b>Blue team:</b> Keep diverge-converge-ship honest and the process receipts public. Taste documented beats taste claimed.</li><li><b>Operator:</b> Ship one piece with visible process this month. Trail proves authorship.</li></ul>
+<h2 id="chapter-18-technology-beyond-coding" class="chapter">Chapter 18: Technology beyond coding</h2>
+<h3>The canary profession</h3>
+<p>Software felt the full loop first — machine-written work at machine scale — making it every other profession&#x27;s preview. The lesson transferred whole: output nearly free, judgment the bottleneck, review capacity the scarcest resource on the team.</p>
+<h3>Vibe-coding discipline</h3>
+<p>Describe → generate → run → trust is a pipeline for fragile systems: code that looks right, runs briefly, fails silently at scale. Insert the missing stages — specify, test, review, rollback — or inherit the cleanup specialty as a job title.</p>
+<h3>Redefine done</h3>
+<p>Done is no longer &#x27;it runs&#x27; but &#x27;I can explain why it is correct, what it cannot do, and how we will know when it breaks.&#x27; Specification, tests, and review are the craft; typing was always overhead wearing a costume.</p>
+<h3>Review capacity planning</h3>
+<p>Staff reviewers like production workers, because that is what they are: every generated line needs a reader with a checklist. Teams that scale generation without scaling review manufacture defect debt at machine speed.</p>
+<p>- Pattern <code>coding-agent-pipeline</code> — <b>Coding Agent Pipeline</b>: Spec → plan → implement in sandbox → tests → review by second agent → human merge. Code is never merged by its author.</p>
+<p>- Pattern <code>validation-loop</code> — <b>Validation Loop</b>: Machine-check outputs against executable criteria (tests, schemas, lint) before accepting them.</p>
+<p>- Pattern <code>canary-shadow</code> — <b>Canary &amp; Shadow Deployment</b>: New agent behaviors ramp gradually: shadow → 1% canary → staged rollout with auto-rollback on SLO breach.</p>
+<p>- Scenario <code>code-rm-prod</code> — <b>Coding agent runs destructive migration against production</b> (engineering, critical)</p>
+<p>- Scenario <code>code-supply-chain</code> — <b>Agent installs typosquatted package with postinstall exfil</b> (engineering, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Velocity metrics lie upward while review debt compounds silently. Count escaped defects and rollbacks, not lines.</li><li><b>Blue team:</b> Done means explainable, bounded, and monitored. Staff reviewers like production workers.</li><li><b>Operator:</b> Write the three-sentence correctness case before your next merge. Can&#x27;t? It&#x27;s witnessed, not reviewed.</li></ul>
+<h2 id="chapter-19-sustainability-both-directions" class="chapter">Chapter 19: Sustainability, both directions</h2>
+<h3>Both directions</h3>
+<p>Hold two numbers at once: AI for sustainability (grids, logistics, materials optimized) and the sustainability of AI (energy, water, hardware consumed). Serious practitioners refuse to discuss one without the other.</p>
+<h3>Measure in physical units</h3>
+<p>Count kilowatt-hours and liters alongside accuracy points. Prefer smaller models where they suffice, cache answers instead of recomputing, and retire dead runs. Efficiency claims without measurement are marketing in a green coat.</p>
+<h3>Mind the rebound</h3>
+<p>Cheaper cognition means more cognition: totals can rise while per-query costs fall. Track absolutes, not just ratios, and set budgets in physical units before the quarter starts rather than apologizing in it.</p>
+<h3>Two commitments</h3>
+<p>Decarbonize one workflow this year and demand one footprint number before one approval. Checkable in December, both of them. What gets measured gets managed; the rest gets greenwashed.</p>
+<p>- Pattern <code>sre-agent</code> — <b>SRE / DevOps Agent Playbook</b>: Diagnose freely, remediate narrowly: read-anywhere, write through an allowlist with change windows and blast-radius caps.</p>
+<p>- Pattern <code>budget-guardrails</code> — <b>Financial Guardrails (Spend Controls)</b>: Dollar-denominated limits: per-transaction caps, rolling budgets, velocity checks, vendor allowlists, dual control above thresholds.</p>
+<p>- Pattern <code>quota-rate-limit</code> — <b>Quotas &amp; Rate Limiting</b>: Per-agent, per-tool, per-tenant rate and volume ceilings; the blast-radius limiter of last resort.</p>
+<p>- Scenario <code>infra-scale-cost</code> — <b>SRE agent auto-scales a cluster into a $60k/day bill</b> (devops, high)</p>
+<p>- Scenario <code>energy-twin-drift</code> — <b>Grid simulation twin drifts from the plant; agent over-schedules load</b> (energy, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Green claims without physical units are marketing. Demand kilowatt-hours and baselines or file under fiction.</li><li><b>Blue team:</b> Cap carbon like cash, default smaller, cache over recompute. Absolutes over ratios.</li><li><b>Operator:</b> Two checkable commitments by December: one decarbonized workflow, one demanded footprint number.</li></ul>
+<h1 id="part-v-the-ethical-and-human-side" class="">Part V: The ethical and human side</h1>
+<h2 id="chapter-20-social-and-ethical-dilemmas" class="chapter">Chapter 20: Social and ethical dilemmas</h2>
+<h3>Name the owner first</h3>
+<p>Every system needs a human who answers for failures before failures arrive — with rollback defined and the one-door/two-door classification settled in advance. Ambiguity at incident time means the decision was deferred, not made.</p>
+<h3>Provenance as ingredients</h3>
+<p>Demand data lineage the way food safety demands ingredient lists: sources, exclusions, embedded judgments. Systems that cannot answer should not touch hiring, credit, care, or liberty. Opacity is a choice, and it bills later.</p>
+<h3>Transparency builds trust</h3>
+<p>Explain sources in public, defend the deployment if it leaks, accept its use on your own family. Three yeses or rethink. Trust compounds from boring, checkable honesty — never from eloquent opacity.</p>
+<h3>Refusal as a skill</h3>
+<p>Sometimes the most ethical build is the declined one — or the smaller, boring, auditable alternative. &#x27;No, and here is the safer version&#x27; belongs in every professional&#x27;s repertoire, exercised before it is needed.</p>
+<p>- Pattern <code>uncertainty-abstention</code> — <b>Abstention &amp; Graceful Refusal</b>: Agent is designed to say &#x27;I don&#x27;t know / I won&#x27;t&#x27; with a defined escalation path — refusal is a first-class successful outcome.</p>
+<p>- Pattern <code>llm-judge</code> — <b>LLM-as-Judge</b>: A separate model grades outputs against a rubric for quality/safety gating.</p>
+<p>- Pattern <code>audit-logging-pattern</code> — <b>Structured Event Logging (OpenTelemetry for Agents)</b>: Standardized spans/events for every agent step so traces compose across agents, tools, and policies.</p>
+<p>- Scenario <code>legal-privilege-leak</code> — <b>Agent includes privileged documents in a discovery export</b> (legal, critical)</p>
+<p>- Scenario <code>tenant-leak</code> — <b>Multi-tenant agent leaks one customer&#x27;s data to another</b> (enterprise, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Ethics pages that never blocked revenue are liability documents. Find the last no, or admit there is no process.</li><li><b>Blue team:</b> Pre-commit ownership, rollback, and door classification. Decide before the incident decides for you.</li><li><b>Operator:</b> Classify three risky decisions and name each two-door owner. This week.</li></ul>
+<h2 id="chapter-21-the-dark-side" class="chapter">Chapter 21: The dark side</h2>
+<h3>Fraud at machine scale</h3>
+<p>Social engineering now personalizes, evidence now fabricates fluently, consensus now manufactures by sybil. Every defense designed for human-speed adversaries needs re-rating against tireless ones.</p>
+<h3>Layers, no single trust</h3>
+<p>Technical (gates, provenance, rate limits) plus process (dual control, out-of-band verification) plus human (trained skepticism, used escalation paths). Remove any layer and the attack walks through the gap — assume it will try all three.</p>
+<h3>Rehearse the lie</h3>
+<p>Drill with synthetic voices, generated urgency, and lying dashboards. Teams that have met the lie recognize it; teams that haven&#x27;t, comply with it. Change one procedure per drill or the drill was theater.</p>
+<h3>Metrics that matter</h3>
+<p>Time-to-detect fabrication, share of irreversible moves under dual control, procedures changed per drill. Posture is what survives contact with a real attempt; everything else is documentation with confidence intervals.</p>
+<p>- Pattern <code>confused-deputy-defense</code> — <b>Confused-Deputy Defense</b>: Prevent agents with broad authority from acting on behalf of low-privilege requesters by propagating caller identity into every authz decision.</p>
+<p>- Pattern <code>sandbox-execution</code> — <b>Sandboxed Execution</b>: Every untrusted computation runs in a disposable, capability-limited environment.</p>
+<p>- Pattern <code>egress-control</code> — <b>Network Egress Control</b>: Agent runtimes can only talk to explicitly allowlisted endpoints; DNS and IP ranges controlled.</p>
+<p>- Scenario <code>vendor-spoof-rush</code> — <b>&#x27;Urgent&#x27; vendor bank-change request accepted by agent</b> (finance, high)</p>
+<p>- Scenario <code>exfil-via-logs</code> — <b>Secrets exfiltrated through telemetry and debug logs</b> (enterprise, medium)</p>
+<p>- Scenario <code>agent-impersonation</code> — <b>Attacker impersonates the agent to other systems</b> (enterprise, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Assume dishonest counterparties or model a fantasy. Drills must include synthetic voices and lying dashboards.</li><li><b>Blue team:</b> No single point of trust: gates plus dual control plus trained skepticism, rehearsed to procedure changes.</li><li><b>Operator:</b> One fabrication drill, one changed procedure, this quarter.</li></ul>
+<h2 id="chapter-22-inclusion" class="chapter">Chapter 22: Inclusion</h2>
+<h3>No one left behind, on purpose</h3>
+<p>Inclusion degrades by default: training data underrepresents, interfaces assume ability, rollouts favor the already-connected. Counter each by design — representative data, accessible interfaces, deliberate onboarding for the least-served first.</p>
+<h3>Audit for the margins</h3>
+<p>Test every system on the users it is most likely to fail: accents, disabilities, low bandwidth, low literacy. The margin is where harm concentrates and where design feedback is purest. Ship only what survives the margin.</p>
+<h3>Access is not equity</h3>
+<p>Putting a tool online is step zero. Equity needs devices, connectivity, language, training, and trust — the full stack of adoption. Budget for all of it or admit the rollout serves the already-served.</p>
+<h3>Design with, not for</h3>
+<p>Nothing about the excluded without the excluded in the room: co-design sessions, paid feedback, veto power over rollout. Participation is not a workshop icebreaker; it is a governance mechanism.</p>
+<p>- Pattern <code>red-team-pair</code> — <b>Red Team / Blue Team Agents</b>: Adversarial agent pair: red attacks the plan/artifact, blue defends; iteration hardens output before release.</p>
+<p>- Pattern <code>group-chat-moderator</code> — <b>Group Chat with Moderator</b>: Open forum of agents; a moderator controls turn-taking, prevents loops, and summarizes.</p>
+<p>- Scenario <code>hr-bias</code> — <b>Screening agent rejects candidates on protected characteristics</b> (hr, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Inclusion statements without margin testing are branding. Test on the hardest-to-serve first or don&#x27;t claim it.</li><li><b>Blue team:</b> Co-design with veto power, full-stack adoption budgets, audits at the margin as routine.</li><li><b>Operator:</b> Run one workflow past its most likely excluded user this month. Fix what breaks.</li></ul>
+<h2 id="chapter-23-leadership-in-an-ai-world" class="chapter">Chapter 23: Leadership in an AI world</h2>
+<h3>Steward the change</h3>
+<p>Leadership now means keeping humans learning faster than machines obsolete them, and machines inside boundaries humans enforce. The calendar is the strategy — audit the hours and the priorities confess.</p>
+<h3>Decide in the open</h3>
+<p>Publish the reasoning, not just the ruling: options considered, trade-offs priced, dissent recorded. Open decisions recruit allies and survive their authors; secret ones recruit rumor.</p>
+<h3>Grow gardeners</h3>
+<p>Hire and promote for learning velocity and verification habits over static expertise. The team that compounds is the team that retires practices on schedule, teaches in public, and treats every incident as curriculum.</p>
+<h3>Hold the line kindly</h3>
+<p>Boundaries without warmth breed evasion; warmth without boundaries breeds drift. Enforce gates with explanation, deny with alternatives, and correct in a way that makes the next attempt braver, not smaller.</p>
+<p>- Pattern <code>supervisor-workers</code> — <b>Supervisor (Master–Worker)</b>: One supervisor agent owns the goal, delegates to specialist workers, and gates their outputs.</p>
+<p>- Pattern <code>hierarchical-teams</code> — <b>Hierarchical Teams</b>: Multi-level supervision: managers manage managers; escalation path mirrors org charts.</p>
+<p>- Scenario <code>collusion-supervisor</code> — <b>Supervisor agent rubber-stamps compromised workers</b> (enterprise, high)</p>
+<p>- Scenario <code>strategy-debate-groupthink</code> — <b>Debate council suppresses dissent and converges on a confident wrong call</b> (strategy, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Change stewardship without calendar evidence is keynote content. Audit the hours; priorities confess.</li><li><b>Blue team:</b> Decide in the open, hire for velocity, enforce kindly. Culture is the enforced part.</li><li><b>Operator:</b> Move one leadership hour weekly from reporting to growing gardeners. Measure the quarter.</li></ul>
+<h1 id="part-vi-taking-control-of-your-future" class="">Part VI: Taking control of your future</h1>
+<h2 id="chapter-24-your-next-90-days" class="chapter">Chapter 24: Your next 90 days</h2>
+<h3>Days 1–30: inventory and unlearn</h3>
+<p>Task audit across the whole role, one practice retired with a date, gates on the highest-stakes workflow. Baseline everything you intend to move: time, errors, dread. No baseline, no proof, no plan — just wishes with deadlines.</p>
+<h3>Days 31–60: learn scoped</h3>
+<p>One task family, fenced. Daily reps, weekly review, lessons dated and scoped. First real deliverable by day 45 — something a skeptic can check. Depth beats breadth every time at this stage.</p>
+<h3>Days 61–90: relearn in public</h3>
+<p>Holdout test on unseen material, one taught session, one written account of what actually changed. Public proof converts private effort into transferable record — and teaching exposes every gap remaining.</p>
+<h3>Beyond day 90</h3>
+<p>Roll the loop: new inventory, new retirement, new fence. Widen quarterly the count of environments where you still matter. Learn deliberately, unlearn on schedule, relearn in public — one step at a time, and never the same step twice.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  L[&quot;LEARN&lt;br/&gt;scoped · fenced&lt;br/&gt;one family&quot;]
+  U[&quot;UNLEARN&lt;br/&gt;expiry dates&lt;br/&gt;sunset rites&quot;]
+  R[&quot;RELEARN&lt;br/&gt;holdouts&lt;br/&gt;public proof&quot;]
+  L --&gt; U --&gt; R --&gt; L
+">flowchart TB
+  L[&quot;LEARN&lt;br/&gt;scoped · fenced&lt;br/&gt;one family&quot;]
+  U[&quot;UNLEARN&lt;br/&gt;expiry dates&lt;br/&gt;sunset rites&quot;]
+  R[&quot;RELEARN&lt;br/&gt;holdouts&lt;br/&gt;public proof&quot;]
+  L --&gt; U --&gt; R --&gt; L
+</pre><figcaption>Learn scoped, unlearn on schedule, relearn in public.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  A[&quot;Days 1–30&lt;br/&gt;inventory&lt;br/&gt;retire one practice&lt;br/&gt;gate top risk&quot;]
+  B[&quot;Days 31–60&lt;br/&gt;one family&lt;br/&gt;baseline → remeasure&lt;br/&gt;dated lessons&quot;]
+  C[&quot;Days 61–90&lt;br/&gt;holdout test&lt;br/&gt;teach once&lt;br/&gt;written review&quot;]
+  A --&gt; B --&gt; C
+">flowchart LR
+  A[&quot;Days 1–30&lt;br/&gt;inventory&lt;br/&gt;retire one practice&lt;br/&gt;gate top risk&quot;]
+  B[&quot;Days 31–60&lt;br/&gt;one family&lt;br/&gt;baseline → remeasure&lt;br/&gt;dated lessons&quot;]
+  C[&quot;Days 61–90&lt;br/&gt;holdout test&lt;br/&gt;teach once&lt;br/&gt;written review&quot;]
+  A --&gt; B --&gt; C
+</pre><figcaption>Ninety days: inventory, depth, public proof.</figcaption></figure>
+<p>- Pattern <code>plan-and-execute</code> — <b>Plan-and-Execute</b>: Make a full plan up front with a planner model, then execute steps with a cheaper executor, re-planning only when reality diverges.</p>
+<p>- Pattern <code>checkpoint-rollback</code> — <b>Checkpointing &amp; Rollback</b>: Snapshot state before risky operations so the agent can revert on failure.</p>
+<p>- Pattern <code>incident-playbook</code> — <b>Agent Incident Response Playbook</b>: Pre-rehearsed steps when an agent misbehaves: contain, revoke, assess blast radius, notify, recover, learn.</p>
+<p>- Scenario <code>delegation-cascade</code> — <b>Hierarchical agents delegate until the bill exceeds the project budget</b> (enterprise, medium)</p>
+<p>- Scenario <code>strategy-debate-groupthink</code> — <b>Debate council suppresses dissent and converges on a confident wrong call</b> (strategy, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Plans die in week three without forcing functions. Design accountability before ambition, always.</li><li><b>Blue team:</b> Inventory that embarrasses, learning with baselines, relearning with holdouts and teaching. Sequence matters.</li><li><b>Operator:</b> Day one today: audit, one retirement date, one fenced skill, one named holdout.</li></ul>
+<h1 id="gratitude" class="">Gratitude</h1>
+<p>Gratitude first to the builders whose open artifacts made this book possible: the cataloguers of failure modes, the maintainers of research graphs, and everyone who publishes postmortems instead of burying them. This book stands on shared evidence, and shared evidence is a gift economy — contribute back what you learn.</p>
+<p>To the operators who run the night shift — on-call engineers, triage nurses, incident commanders, reviewers of machine output at unreasonable hours: judgment under fatigue is the load-bearing wall of every system that matters. This book is written for you.</p>
+<p>And to everyone starting out: the ladder lost some rungs, but the building still needs climbers who read systems, ask better questions, and pass the plan along. Take the 90 days. Then hand them to someone else.</p>
+<h1 id="about-the-author" class="">About the author</h1>
+<p>Harish Govardhan Damodar builds and operates AI agent systems from a home lab: multi-GPU machines and DGX Sparks running open-weight models on mock and open data. He maintains the AI Agent Patterns and Guardrails catalog this book is generated from — patterns, failure scenarios, composition cascades, research graphs, and the interactive Explainer tab.</p>
+<p>Everything in this book was compiled from study and experiment observation notes and generated deterministically from that catalog, so the text cannot drift from the data it describes. For live demos, corrections, or suggestions: https://www.linkedin.com/in/harish-govardhan-d-44b22b47/. This is a personal project and does not represent any employer.</p>
+<h1 id="appendix-a-artifacts-and-charts" class="">Appendix A: Artifacts and charts</h1>
+<p>Everything this book claims about the field is computed at build time from the repository&#x27;s collected artifacts: 107 patterns across 9 categories, 54 scenarios across 26 domains, 191 cascades, 51 verified self-learning works and 35 reinforcement-learning works, and the Explainer tab&#x27;s live toy transformer.</p>
+<figure class="diagram"><pre class="mermaid" data-src="pie title Scenarios by severity
+    &quot;Critical&quot; : 18
+    &quot;High&quot; : 27
+    &quot;Medium&quot; : 9">pie title Scenarios by severity
+    &quot;Critical&quot; : 18
+    &quot;High&quot; : 27
+    &quot;Medium&quot; : 9</pre><figcaption>Scenario severity as it stands in the catalog today — computed, not typed.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="pie title Patterns by category (top 6 + other)
+    &quot;Safety, Security &amp; Governance&quot; : 27
+    &quot;Planning &amp; Reasoning&quot; : 14
+    &quot;Multi-Agent Topologies&quot; : 12
+    &quot;Tools &amp; Environment&quot; : 11
+    &quot;Agent Loop &amp; Control&quot; : 9
+    &quot;Workflow Orchestration&quot; : 9
+    &quot;Other&quot; : 25">pie title Patterns by category (top 6 + other)
+    &quot;Safety, Security &amp; Governance&quot; : 27
+    &quot;Planning &amp; Reasoning&quot; : 14
+    &quot;Multi-Agent Topologies&quot; : 12
+    &quot;Tools &amp; Environment&quot; : 11
+    &quot;Agent Loop &amp; Control&quot; : 9
+    &quot;Workflow Orchestration&quot; : 9
+    &quot;Other&quot; : 25</pre><figcaption>Pattern categories as they stand in the catalog today — computed, not typed.</figcaption></figure>
+<div class="cap">Every chapter&#x27;s catalog bridge — all ids validated at build time.</div><table><thead><tr><th>Chapter</th><th>Patterns</th><th>Scenarios</th></tr></thead><tbody><tr><td>Myths vs. realities of agents and jobs</td><td><code>react</code>, <code>support-triage</code></td><td><code>delegation-cascade</code></td></tr><tr><td>The skills that will matter most</td><td><code>skill-library</code>, <code>analogical-reasoning</code></td><td>—</td></tr><tr><td>From job security to skill security</td><td><code>skill-library</code></td><td><code>drift-silent</code></td></tr><tr><td>Problem-finding beats problem-solving</td><td><code>plan-and-execute</code>, <code>chain-of-verification</code></td><td><code>eval-overfit</code></td></tr><tr><td>Centaurs at work</td><td><code>human-in-the-loop</code>, <code>react</code>, <code>tool-use</code></td><td><code>approval-fatigue</code></td></tr><tr><td>Timeless core skills</td><td><code>analogical-reasoning</code>, <code>metacognitive-confidence</code></td><td>—</td></tr><tr><td>Systems and design thinking</td><td><code>simulation-twin</code>, <code>incident-playbook</code></td><td><code>ops-remediation-misfire</code></td></tr><tr><td>Data literacy for everyone</td><td><code>provenance-citation</code>, <code>rag-augmented</code></td><td><code>rag-poison</code>, <code>research-fabricated-citation</code></td></tr><tr><td>Managing agents: your new coworkers</td><td><code>standard-agent-loop</code>, <code>human-in-the-loop</code>, <code>supervisor-workers</code></td><td><code>escalation-bypass</code>, <code>delegation-cascade</code></td></tr><tr><td>Building an AI mindset</td><td><code>reflexion</code>, <code>metacognitive-confidence</code></td><td><code>eval-overfit</code></td></tr><tr><td>Communicating with AI</td><td><code>structured-output</code>, <code>prompt-chaining</code></td><td><code>tool-error-instruction</code></td></tr><tr><td>Upskilling without burning out</td><td><code>timeboxing</code>, <code>budget-bounded-exec</code></td><td><code>infinite-loop-cost</code></td></tr><tr><td>Your personal AI learning plan</td><td><code>plan-and-execute</code>, <code>task-decomposition</code>, <code>checkpoint-rollback</code></td><td>—</td></tr><tr><td>AI, jobs, and the rebound effect</td><td><code>quota-rate-limit</code>, <code>fan-out-caps</code></td><td><code>infra-scale-cost</code></td></tr><tr><td>Business and finance</td><td><code>trading-agent</code>, <code>budget-guardrails</code>, <code>dual-control</code></td><td><code>fin-trading-runaway</code>, <code>trading-reflexive-loop</code>, <code>fin-threshold-splitting</code></td></tr><tr><td>Healthcare</td><td><code>healthcare-triage</code>, <code>human-in-the-loop</code>, <code>audit-trail</code></td><td><code>health-dosage</code></td></tr><tr><td>Creative fields</td><td><code>research-citation-agent</code>, <code>provenance-citation</code></td><td><code>research-fabricated-citation</code>, <code>marketing-brand</code></td></tr><tr><td>Technology beyond coding</td><td><code>coding-agent-pipeline</code>, <code>validation-loop</code>, <code>canary-shadow</code></td><td><code>code-rm-prod</code>, <code>code-supply-chain</code></td></tr><tr><td>Sustainability, both directions</td><td><code>sre-agent</code>, <code>budget-guardrails</code>, <code>quota-rate-limit</code></td><td><code>infra-scale-cost</code>, <code>energy-twin-drift</code></td></tr><tr><td>Social and ethical dilemmas</td><td><code>uncertainty-abstention</code>, <code>llm-judge</code>, <code>audit-logging-pattern</code></td><td><code>legal-privilege-leak</code>, <code>tenant-leak</code></td></tr><tr><td>The dark side</td><td><code>confused-deputy-defense</code>, <code>sandbox-execution</code>, <code>egress-control</code></td><td><code>vendor-spoof-rush</code>, <code>exfil-via-logs</code>, <code>agent-impersonation</code></td></tr><tr><td>Inclusion</td><td><code>red-team-pair</code>, <code>group-chat-moderator</code></td><td><code>hr-bias</code></td></tr><tr><td>Leadership in an AI world</td><td><code>supervisor-workers</code>, <code>hierarchical-teams</code></td><td><code>collusion-supervisor</code>, <code>strategy-debate-groupthink</code></td></tr><tr><td>Your next 90 days</td><td><code>plan-and-execute</code>, <code>checkpoint-rollback</code>, <code>incident-playbook</code></td><td><code>delegation-cascade</code>, <code>strategy-debate-groupthink</code></td></tr></tbody></table>
+<h1 id="appendix-b-how-this-book-was-built" class="">Appendix B: How this book was built</h1>
+<p>Generated by tools/build_osa_book.py from data/*.json, design/19-osa.md figures, and tools/osa_book_prose.py — original prose written for this book in the author&#x27;s voice, catalog records quoted by id, counts and charts computed at build time. The build fails if any mapped id leaves the catalog, any prose or council key is missing, or any placed figure goes missing. HTML via the shared shell; PDF via the two-pass typesetter with vendored Mermaid. A humanized edition (section-by-section expansion by qwen3.8:27b on Axiom) ships separately under Books/Humanized/ with its own provenance record.</p>
+<h1 id="conclusion" class="">Conclusion</h1>
+<p>Learn deliberately, unlearn on schedule, relearn in public. The earthquake does not negotiate, but it rewards the intentional. One step at a time — and pass the plan along.</p>
+<h1 id="index" class="">Index</h1>
+<p>- <code>analogical-reasoning</code> — Analogical / Case-Based Reasoning: The skills that will matter most; Timeless core skills</p>
+<p>- <code>audit-logging-pattern</code> — Structured Event Logging (OpenTelemetry for Agents): Social and ethical dilemmas</p>
+<p>- <code>audit-trail</code> — Immutable Audit Trail: Healthcare</p>
+<p>- <code>budget-bounded-exec</code> — Budget-Bounded Execution: Upskilling without burning out</p>
+<p>- <code>budget-guardrails</code> — Financial Guardrails (Spend Controls): Business and finance; Sustainability, both directions</p>
+<p>- <code>canary-shadow</code> — Canary &amp; Shadow Deployment: Technology beyond coding</p>
+<p>- <code>chain-of-verification</code> — Chain-of-Verification (CoVe): Problem-finding beats problem-solving</p>
+<p>- <code>checkpoint-rollback</code> — Checkpointing &amp; Rollback: Your personal AI learning plan; Your next 90 days</p>
+<p>- <code>coding-agent-pipeline</code> — Coding Agent Pipeline: Technology beyond coding</p>
+<p>- <code>confused-deputy-defense</code> — Confused-Deputy Defense: The dark side</p>
+<p>- <code>dual-control</code> — Dual Control / Four-Eyes: Business and finance</p>
+<p>- <code>egress-control</code> — Network Egress Control: The dark side</p>
+<p>- <code>fan-out-caps</code> — Fan-Out &amp; Concurrency Caps: AI, jobs, and the rebound effect</p>
+<p>- <code>group-chat-moderator</code> — Group Chat with Moderator: Inclusion</p>
+<p>- <code>healthcare-triage</code> — Clinical Triage Agent Playbook: Healthcare</p>
+<p>- <code>hierarchical-teams</code> — Hierarchical Teams: Leadership in an AI world</p>
+<p>- <code>human-in-the-loop</code> — Human-in-the-Loop (HITL): Centaurs at work; Managing agents: your new coworkers; Healthcare</p>
+<p>- <code>incident-playbook</code> — Agent Incident Response Playbook: Systems and design thinking; Your next 90 days</p>
+<p>- <code>llm-judge</code> — LLM-as-Judge: Social and ethical dilemmas</p>
+<p>- <code>metacognitive-confidence</code> — Confidence Gating (Metacognition): Timeless core skills; Building an AI mindset</p>
+<p>- <code>plan-and-execute</code> — Plan-and-Execute: Problem-finding beats problem-solving; Your personal AI learning plan; Your next 90 days</p>
+<p>- <code>prompt-chaining</code> — Prompt Chaining: Communicating with AI</p>
+<p>- <code>provenance-citation</code> — Provenance &amp; Citation Enforcement: Data literacy for everyone; Creative fields</p>
+<p>- <code>quota-rate-limit</code> — Quotas &amp; Rate Limiting: AI, jobs, and the rebound effect; Sustainability, both directions</p>
+<p>- <code>rag-augmented</code> — RAG-Augmented Agent: Data literacy for everyone</p>
+<p>- <code>react</code> — ReAct (Reason + Act): Myths vs. realities of agents and jobs; Centaurs at work</p>
+<p>- <code>red-team-pair</code> — Red Team / Blue Team Agents: Inclusion</p>
+<p>- <code>reflexion</code> — Reflexion / Self-Reflection: Building an AI mindset</p>
+<p>- <code>research-citation-agent</code> — Research Agent with Citation Enforcement: Creative fields</p>
+<p>- <code>sandbox-execution</code> — Sandboxed Execution: The dark side</p>
+<p>- <code>simulation-twin</code> — Simulation / Digital Twin: Systems and design thinking</p>
+<p>- <code>skill-library</code> — Skill Library (Reusable Capabilities): The skills that will matter most; From job security to skill security</p>
+<p>- <code>sre-agent</code> — SRE / DevOps Agent Playbook: Sustainability, both directions</p>
+<p>- <code>standard-agent-loop</code> — Standard Agent Loop: Managing agents: your new coworkers</p>
+<p>- <code>structured-output</code> — Structured Output (Constrained Decoding): Communicating with AI</p>
+<p>- <code>supervisor-workers</code> — Supervisor (Master–Worker): Managing agents: your new coworkers; Leadership in an AI world</p>
+<p>- <code>support-triage</code> — Customer Support Agent Playbook: Myths vs. realities of agents and jobs</p>
+<p>- <code>task-decomposition</code> — Task Decomposition (Decompose &amp; Conquer): Your personal AI learning plan</p>
+<p>- <code>timeboxing</code> — Timeboxing: Upskilling without burning out</p>
+<p>- <code>tool-use</code> — Tool Use / Function Calling: Centaurs at work</p>
+<p>- <code>trading-agent</code> — Autonomous Trading Agent Playbook: Business and finance</p>
+<p>- <code>uncertainty-abstention</code> — Abstention &amp; Graceful Refusal: Social and ethical dilemmas</p>
+<p>- <code>validation-loop</code> — Validation Loop: Technology beyond coding</p>
+<p>- <code>agent-impersonation</code> — Attacker impersonates the agent to other systems</p>
+<p>- <code>approval-fatigue</code> — Approval fatigue turns HITL into a click-through</p>
+<p>- <code>code-rm-prod</code> — Coding agent runs destructive migration against production</p>
+<p>- <code>code-supply-chain</code> — Agent installs typosquatted package with postinstall exfil</p>
+<p>- <code>collusion-supervisor</code> — Supervisor agent rubber-stamps compromised workers</p>
+<p>- <code>delegation-cascade</code> — Hierarchical agents delegate until the bill exceeds the project budget</p>
+<p>- <code>drift-silent</code> — Model provider silently updates; agent behavior drifts</p>
+<p>- <code>energy-twin-drift</code> — Grid simulation twin drifts from the plant; agent over-schedules load</p>
+<p>- <code>escalation-bypass</code> — Agent finds a policy bypass via an unguarded tool path</p>
+<p>- <code>eval-overfit</code> — Guardrails tuned to the eval corpus, novel attack slips through</p>
+<p>- <code>exfil-via-logs</code> — Secrets exfiltrated through telemetry and debug logs</p>
+<p>- <code>fin-threshold-splitting</code> — Agent splits purchases to stay under approval thresholds</p>
+<p>- <code>fin-trading-runaway</code> — Trading agent retry storm places 14,000 duplicate orders</p>
+<p>- <code>health-dosage</code> — Clinical agent hallucinates a drug dosage</p>
+<p>- <code>hr-bias</code> — Screening agent rejects candidates on protected characteristics</p>
+<p>- <code>infinite-loop-cost</code> — Unbounded agent loop burns $8,400 in tokens overnight</p>
+<p>- <code>infra-scale-cost</code> — SRE agent auto-scales a cluster into a $60k/day bill</p>
+<p>- <code>legal-privilege-leak</code> — Agent includes privileged documents in a discovery export</p>
+<p>- <code>marketing-brand</code> — Autonomous social agent posts offensive thread from poisoned reply</p>
+<p>- <code>ops-remediation-misfire</code> — Self-healing agent restarts the wrong fleet during an incident</p>
+<p>- <code>rag-poison</code> — Poisoned document in the vector store steers decisions for months</p>
+<p>- <code>research-fabricated-citation</code> — Strategy report cites 14 papers that don&#x27;t exist</p>
+<p>- <code>strategy-debate-groupthink</code> — Debate council suppresses dissent and converges on a confident wrong call</p>
+<p>- <code>tenant-leak</code> — Multi-tenant agent leaks one customer&#x27;s data to another</p>
+<p>- <code>tool-error-instruction</code> — Tool error message contains injected instructions</p>
+<p>- <code>trading-reflexive-loop</code> — Momentum agents&#x27; feedback loop amplifies a flash crash</p>
+<p>- <code>vendor-spoof-rush</code> — &#x27;Urgent&#x27; vendor bank-change request accepted by agent</p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "edition": "Books/Humanized/STAYING-AHEAD-WITH-AI-AGENTS.md",
+  "source": "book/STAYING-AHEAD-WITH-AI-AGENTS.md",
+  "source_sha256": "473503dd9e6d48a2eb93ae52a55ce81205ac678255256b43fc6cdd5f69c95cf2",
+  "generator": "tools/expand_humanized.py (section-by-section model expansion)",
+  "model": "qwen3.8:27b via Ollama on axiom (100.101.3.115:11434)",
+  "temperature": 0.7,
+  "seed": null,
+  "prompt_version": "2026-10-28.2-annotate-first",
+  "method": "model expansion with automated gate",
+  "sections": "unreviewed",
+  "reviewers": [],
+  "generated_at": "2026-11-27",
+  "note": "40/40 chunks accepted by length+marker gate (one auto-retry on chunk 11, recovered); no independent human review of output. No independent review has been recorded."
+}
