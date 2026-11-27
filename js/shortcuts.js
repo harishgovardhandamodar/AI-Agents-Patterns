@@ -4,14 +4,14 @@
    palette's own input). The palette (js/palette.js) owns its own keys. */
 "use strict";
 
-const SK_TABS = ["overview", "copilot", "patterns", "scenarios", "cascades", "coverage", "deploy", "blueprint", "live", "design", "guard", "discovery", "bench", "inspect", "rogue", "selflearn", "research", "books"];
+const SK_TABS = ["overview", "copilot", "patterns", "scenarios", "cascades", "coverage", "deploy", "blueprint", "live", "design", "guard", "discovery", "bench", "inspect", "rogue", "selflearn", "research", "explain", "books"];
 
 const SK_HELP = [
   ["Ctrl / ⌘ + K", "Open the command palette (search everything)"],
   ["/", "Open the command palette (same, one hand)"],
   ["[ / ]", "Previous / next tab"],
   ["Alt + ← / →", "Previous / next tab (same)"],
-  ["Alt + 1…6", "Jump to section 1–6 (Overview, Catalog, Design, Labs, Agents, Architect)"],
+  ["Alt + 1…7", "Jump to section 1–7 (Overview, Catalog, Design, Labs, Agents, Explainer, Architect)"],
   ["?", "This help"],
   ["Esc", "Close palette, drawer, or this help"]
 ];
@@ -58,7 +58,7 @@ function skKey(e) {
     switchTab(SK_TABS[j]);
     return;
   }
-  if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-6]$/.test(e.key)) {
+  if (e.altKey && !e.ctrlKey && !e.metaKey && /^[1-7]$/.test(e.key)) {
     const g = (typeof TAB_GROUPS !== "undefined" && TAB_GROUPS[Number(e.key) - 1]) || null;
     if (g) { e.preventDefault(); switchGroup(g.id); }
   }

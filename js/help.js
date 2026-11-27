@@ -120,6 +120,12 @@ const HELP = {
     b: `<p><b>Two knowledge graphs that read each other.</b> The self-learning graph (vendored from the sibling lab) and the RL graph (curated here, from Bellman to RLVR) share five concepts; RL works link into both graphs, and the trails walk them in reading order.</p>
     <ul><li>Filter by kind or concept, search across titles, summaries and mechanisms, then open any work for its alignment, catalog patterns and outbound links.</li><li><b>⛓ links</b> jump across graphs: an RL work's <b>sl_links</b> land on the self-learning node, and every SL node lists the RL works that cite it.</li><li><b>🕸 Graph</b> draws the same data as a force-layout: solid builds-on edges, dashed cross-graph edges, diamond hubs for the five shared concepts — drag to pan, wheel to zoom, click any node for its record.</li><li><b>Trails &amp; collectors</b> holds the seven curated reading trails plus the three collector scripts — snapshot sync, arXiv watch, integrity gate. Copy any command and run it locally.</li></ul>
     <p class="muted small">Nothing enters a graph silently: <span class="mono">python3 tools/collect_research.py validate</span> gates every reference, and the arXiv watch only stages an inbox for human triage.</p>`
+  },
+  explain: {
+    t: "Explainer",
+    b: `<p><b>Transformer-explainer-style walkthroughs, computed live in your browser.</b> Three views: a <b>tiny real transformer</b> (2 blocks, 2 heads, 18-word vocab — every number is a live forward pass, no canned animation), a <b>ReAct agent loop</b> you step through tool by tool, and <b>three multi-agent topologies</b> (supervisor, handoff swarm, debate council) on the same task.</p>
+    <ul><li>Tune temperature / top-k / top-p and watch the next-token distribution move; append tokens and the model keeps going.</li><li>Trip the approval gate in the agent loop — with auto-approve on, the violation is flagged, not hidden.</li><li>Every view ends in catalog links: the patterns and scenarios each mechanism answers to.</li></ul>
+    <p class="muted small">Honest caveat: the toy model proves the <i>mechanism</i> (tokenize → attend → predict), not scale — 18 words cannot surprise you the way 50,257 can.</p>`
   }
 };
 

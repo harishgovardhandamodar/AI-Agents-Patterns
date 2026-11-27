@@ -22,6 +22,7 @@ const DESIGN_DOCS = [
   { id: "13-generation-pipeline", file: "design/13-generation-pipeline.md", title: "Generation Pipeline — Research to Books", group: "Generation", answers: "Landscape to book in six stages, axiom/local orchestration, dated runs, gates" },
   { id: "14-operator-field-notes", file: "design/14-operator-field-notes.md", title: "Operator Field Notes — Experiments & Observations", group: "Generation", answers: "Harish's bench input: dated findings that calibrate the pipeline, plus a capture template" },
   { id: "15-inspect-harness", file: "design/15-inspect-harness.md", title: "Inspect Harness — External Evals", group: "Safety", answers: "The UK AISI harness on this catalog: generated playbooks, log import, tab triggering, node routing" },
+  { id: "17-explainer", file: "design/17-explainer.md", title: "Explainer — LLM, Agent & Swarm Walkthroughs", group: "Dynamics", answers: "The toy transformer with live math, the ReAct loop demo and the three multi-agent topologies" },
 ];
 
 /* ---------------- theme ---------------- */
@@ -566,7 +567,7 @@ function replayTour() { skHelpClose(); onbShow(true); }
 function dlgSelfClose(e) { if (e && e.target === this) closeDetail(); }
 function blurOnEnter(e, el) { if (e && e.key === "Enter" && el) el.blur(); }
 
-/* ---------------- two-level tabs: 6 sections, 17 tabs ----------------
+/* ---------------- two-level tabs: 7 sections, 18 tabs ----------------
    The top strip holds section buttons; the strip beneath holds that
    section's tabs. Panes, tab ids, hashes and deep links are unchanged — only
    the bar is grouped — so every data-act="switchTab"/goTo call, the palette
@@ -577,6 +578,7 @@ const TAB_GROUPS = [
   { id: "design", label: "🧭 Design", tabs: ["deploy", "blueprint"] },
   { id: "labs", label: "🧪 Labs", tabs: ["guard", "discovery", "bench", "inspect", "research"] },
   { id: "agents", label: "🛡 Agents", tabs: ["rogue", "selflearn"] },
+  { id: "explain", label: "🔬 Explainer", tabs: ["explain"] },
   { id: "books", label: "📚 Books", tabs: ["books"] },
   { id: "architect", label: "🤖 Architect", tabs: ["copilot", "design"] },
 ];
@@ -597,6 +599,7 @@ const SUBTAB_LABELS = {
   inspect: "📥 Inspect Runs",
   rogue: "🛑 Rogue Agents",
   selflearn: "🧬 Self-Learning",
+  explain: "🔬 LLM → Agent → Swarm",
   books: "📚 Books",
   research: "📚 Research Graphs"
 };
@@ -2163,6 +2166,7 @@ async function loadAll() {
       has("initInspect") && ["inspect", "Inspect Runs", () => initInspect()],
       has("initRogue") && ["rogue", "Rogue Agents", () => initRogue()],
       has("initSelflearn") && ["selflearn", "Self-Learning", () => initSelflearn()],
+      has("initExplain") && ["explain", "Explainer", () => initExplain()],
       has("initResearch") && ["research", "Research Graphs", () => initResearch()],
       has("initBooksTab") && ["books", "Books", () => initBooksTab()]
     ].filter(Boolean);

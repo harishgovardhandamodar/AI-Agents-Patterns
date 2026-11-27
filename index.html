@@ -41,6 +41,7 @@
   <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="design" data-act="switchGroup" data-args="[&quot;design&quot;]">🧭 Design</div>
   <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="labs" data-act="switchGroup" data-args="[&quot;labs&quot;]">🧪 Labs</div>
   <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="agents" data-act="switchGroup" data-args="[&quot;agents&quot;]">🛡 Agents</div>
+  <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="explain" data-act="switchGroup" data-args="[&quot;explain&quot;]">🔬 Explainer</div>
   <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="books" data-act="switchGroup" data-args="[&quot;books&quot;]">📚 Books</div>
   <div class="app-tab grp" role="tab" aria-selected="false" tabindex="-1" data-group="architect" data-act="switchGroup" data-args="[&quot;architect&quot;]">🤖 Architect</div>
 </div>
@@ -378,6 +379,12 @@
     <div id="rsMain"></div>
   </div>
 </section>
+<!-- ======================= EXPLAINER ======================= -->
+<section class="pane" id="explainPane" role="tabpanel" aria-label="explain">
+  <div class="ov-wrap">
+    <div id="explainMain"></div>
+  </div>
+</section>
 </main><!-- /#maincontent: every .pane must live inside this grid — outside it the
      pane renders below the 100vh app shell, i.e. off-screen -->
 </div><!-- /#main -->
@@ -443,6 +450,7 @@
 <script src="js/rogue.js"></script>
 <script src="js/selflearn.js"></script>
 <script src="js/research.js"></script>
+<script src="js/explain.js"></script>
 <script src="js/books.js"></script>
 <script src="js/expand.js"></script>
 <script src="js/power.js"></script>

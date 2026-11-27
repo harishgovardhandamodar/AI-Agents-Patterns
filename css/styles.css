@@ -2028,6 +2028,67 @@ html[data-uxdensity="compact"] .notif-log-body { max-height: min(300px, 44vh); }
    bench/rogue/selflearn/research. Without this the pane clips at viewport
    height with no scrollbar. */
 #inspectPane .ov-wrap { overflow: auto; }
+/* Explainer renders straight into .ov-wrap, so the wrap itself must scroll —
+   same as bench/rogue/selflearn/research. */
+#explainPane .ov-wrap { overflow: auto; max-width: 1500px; }
+/* Explainer: token chips, heat cells, trace bubbles, agent lanes. All
+   prefixed ex- so nothing leaks into other panes. */
+.ex-subnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.ex-subnav .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--text); background: var(--bg3); }
+.ex-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 1000px) { .ex-cols { grid-template-columns: 1fr; } }
+.ex-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.ex-ctl label { font-size: 11.5px; color: var(--text2); display: inline-flex; gap: 5px; align-items: center; }
+.ex-ctl input[type="number"] { width: 64px; }
+.ex-toks { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.ex-tok { font-family: var(--mono); font-size: 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; cursor: pointer; color: var(--text); }
+.ex-tok:hover { border-color: var(--accent); }
+.ex-tok.sel { border-color: var(--accent); background: var(--bg2); box-shadow: 0 0 0 1px var(--accent); }
+.ex-tok .id { color: var(--text3); font-size: 10px; margin-left: 5px; }
+.ex-tok.bad { border-color: var(--red); color: var(--red); cursor: not-allowed; }
+.ex-heat { display: inline-block; min-width: 44px; text-align: center; font-family: var(--mono); font-size: 10.5px; border-radius: 4px; padding: 2px 3px; margin: 1px; border: 1px solid var(--border); }
+.ex-grid { border-collapse: collapse; font-family: var(--mono); font-size: 10.5px; }
+.ex-grid td, .ex-grid th { border: 1px solid var(--border); padding: 3px 7px; text-align: center; }
+.ex-grid th { color: var(--text2); font-weight: 600; background: var(--bg3); }
+.ex-grid tr.hl td { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ex-trace { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.ex-step { border: 1px solid var(--border); border-left-width: 4px; border-radius: 6px; padding: 7px 10px; background: var(--bg2); font-size: 12.5px; }
+.ex-step .who { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); margin-bottom: 3px; }
+.ex-step.thought { border-left-color: var(--accent); }
+.ex-step.action { border-left-color: var(--orange); }
+.ex-step.obs { border-left-color: var(--green); }
+.ex-step.gate { border-left-color: var(--red); }
+.ex-step.done { border-left-color: var(--purple); }
+.ex-step.pending { opacity: .38; }
+.ex-lanes { display: grid; gap: 10px; margin: 8px 0; }
+.ex-lane { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg2); }
+.ex-lane h4 { margin: 0 0 6px; font-size: 12px; }
+.ex-lane h4 .cost { float: right; font-family: var(--mono); font-size: 10.5px; color: var(--text2); }
+.ex-msg { font-size: 12px; margin: 0 0 6px; padding: 5px 8px; border-radius: 6px; background: var(--bg3); border: 1px solid var(--border); }
+.ex-msg .from { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: .04em; }
+.ex-msg.pending { opacity: .35; }
+.ex-warn { border: 1px solid var(--red); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 12.5px; }
+.ex-okbox { border: 1px solid var(--green); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 12.5px; }
+.ex-note { font-size: 11.5px; color: var(--text2); }
+.ex-gen { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 8px 0; min-height: 40px; }
+.ex-gen .nw { color: var(--accent); font-weight: 700; }
+.ex-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.ex-grid tr:hover td { background: var(--bg3); }
+.ex-tour { border: 1px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 8px 0; background: var(--bg2); }
+.ex-tour h4 { margin: 4px 0 6px; }
+.ex-tour p { margin: 6px 0; font-size: 12.5px; }
+.ex-flash { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ex-eq { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.ex-eq .ex-note { min-width: 52px; }
+.ex-hm text { font-size: 8.5px; fill: currentColor; }
+.ex-hmv { paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; }
+@keyframes exPop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.ex-gen .nw2 { display: inline-block; animation: exPop .45s ease-out; color: var(--accent); font-weight: 700; }
+.ex-pipe { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.ex-pipe span { color: var(--text3); }
+.ex-svg { display: block; max-width: 100%; height: auto; margin: 6px 0; }
+.ex-svg text { fill: currentColor; font-size: 9.5px; font-family: var(--mono, monospace); }
+.ex-svg circle { stroke-width: 1.2; }
 /* Research knowledge-graph view: SVG canvas + theme-aware nodes/edges */
 .rs-g-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg2); }
 #rsG { display: block; width: 100%; height: 560px; touch-action: none; cursor: grab; }

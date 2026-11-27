@@ -112,7 +112,7 @@ const PAL_TABS = [
   ["deploy", "Deployment Planner"], ["blueprint", "Blueprints"], ["live", "Live View"],
   ["design", "Design & Architecture"], ["guard", "Guardrail Lab"], ["discovery", "Discovery Lab"],
   ["bench", "Battle Bench"], ["inspect", "Inspect Runs"], ["rogue", "Rogue Agents"], ["selflearn", "Self-Learning"],
-  ["research", "Research Graphs"]
+  ["research", "Research Graphs"], ["explain", "Explainer"]
 ];
 
 let palItems = null;
