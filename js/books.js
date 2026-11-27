@@ -277,6 +277,7 @@ function initCollections() {
 function initBooksTab() {
   if (typeof initBooks === "function") initBooks();
   if (typeof initExpand === "function") initExpand();
+  if (typeof initSlides === "function") initSlides();
   if (typeof initPower === "function") initPower();
   if (typeof initCollections === "function") initCollections();
 }

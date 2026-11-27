@@ -53,6 +53,7 @@ const PRECACHE = [
   "js/explain.js",
   "js/books.js",
   "js/expand.js",
+  "js/slides.js",
   "js/power.js",
   "js/bootcheck.js",
   "js/vendor/mermaid.min.js",

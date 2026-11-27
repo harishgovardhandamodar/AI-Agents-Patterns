@@ -1562,6 +1562,248 @@ def expand_job(jid):
     return latest
 
 
+# ------------------------------------------------- slides (decks)
+# Slide decks from books: Books/Humanized/runs/SLIDES-*.{html,pdf,pptx}.
+# Pipeline per deck: dump sections -> speaker notes via Ollama
+# (axiom-first, checkpointed, same fallback honesty as the expander) ->
+# widescreen HTML + PDF (tools/build_slides.py) -> PPTX with diagram
+# screenshots (tools/build_pptx.py). Dated outputs never overwrite.
+SLIDE_SOURCES = {
+    "openclaw": {"label": "OpenClaw Mastery",
+                 "src": "Books/Humanized/OPENCLAW-NEMOCLAW-MASTERY.md",
+                 "course": "OpenClaw Mastery — Academic Lecture Pack",
+                 "chapters": False, "level": 2},
+    "nemoclaw": {"label": "NemoClaw & OpenShell",
+                 "src": "Books/Humanized/OPENSHELL-REFERENCE-ARCHITECTURE.md",
+                 "course": "NemoClaw and OpenShell — Academic Lecture Pack",
+                 "chapters": False, "level": 2},
+    "bigbook": {"label": "Agentic Patterns & Guardrails",
+                "src": "Books/Humanized/AGENTIC-PATTERNS-AND-GUARDRAILS.md",
+                "course": "Agentic Design Patterns and Guardrails — Academic Lecture Pack",
+                "chapters": True, "level": 1},
+}
+_SLIDE_JOBS = {}
+_SLIDE_JOB_SEQ = [0]
+_SLIDE_LOCK = threading.Lock()
+
+SLIDES_DEFAULT_MODEL = os.environ.get("NOTES_MODEL", "quai-gemma-4-12b-it-qat:latest")
+
+
+def _slide_notes_ckpt(src):
+    stem = {"openclaw": "SLIDES-OPENCLAW", "nemoclaw": "SLIDES-NEMOCLAW",
+            "bigbook": "SLIDES-BIGBOOK"}.get(src, "SLIDES-" + src.upper())
+    return os.path.join("Books/Humanized/.checkpoints", stem + "-notes.json")
+
+
+def _slide_runs(stem):
+    """Completed slide decks, newest first: SLIDES-<STEM>-<ts>.html/.pdf/.pptx."""
+    out = []
+    root = os.path.join(ROOT, "Books", "Humanized", "runs")
+    try:
+        names = sorted(os.listdir(root), reverse=True)
+    except OSError:
+        return out
+    for name in names:
+        if not (name.startswith(stem + "-") and name.endswith(".html")):
+            continue
+        base = name[:-5]
+        files = {"html": _finfo(os.path.join("Books", "Humanized", "runs", name))}
+        for ext, key in ((".pdf", "pdf"), (".pptx", "pptx"),
+                         (".provenance.json", "provenance")):
+            cand = os.path.join("Books", "Humanized", "runs", base + ext)
+            info = _finfo(cand)
+            if info["exists"]:
+                files[key] = info
+        if files["html"]["exists"]:
+            out.append({"id": base, "mtime": files["html"]["mtime"], "files": files})
+    return out
+
+
+def slides_status():
+    decks = {}
+    for sid, s in SLIDE_SOURCES.items():
+        stem = {"openclaw": "SLIDES-OPENCLAW-MASTERY", "nemoclaw": "SLIDES-NEMOCLAW-MASTERY",
+                "bigbook": "SLIDES-AGENTIC-PATTERNS"}.get(sid, "SLIDES-" + sid.upper())
+        ckpt = _slide_notes_ckpt(sid)
+        ckpt_full = os.path.join(ROOT, ckpt)
+        notes = {"exists": False, "done": 0, "total": 0, "llm": 0, "path": ckpt}
+        try:
+            data = json.load(open(ckpt_full, encoding="utf-8"))
+            keys = [k for k in data if k != "_meta"]
+            notes = {"exists": True, "done": len(keys),
+                     "total": len(keys),
+                     "llm": sum(1 for k in keys if isinstance(data.get(k), dict)
+                               and data[k].get("how") == "llm"),
+                     "path": ckpt,
+                     "model": (data.get("_meta") or {}).get("model"),
+                     "backend": (data.get("_meta") or {}).get("_backend")}
+        except Exception:
+            pass
+        outs = {}
+        runs = _slide_runs(stem)[:3]
+        if runs:
+            for key in ("html", "pdf", "pptx"):
+                if key in runs[0]["files"]:
+                    outs[key] = runs[0]["files"][key]
+        for ext, key in ((".html", "html"), (".pdf", "pdf"), (".pptx", "pptx")):
+            if key not in outs:
+                cand = os.path.join("Books", "Humanized", "runs", stem + ext)
+                outs[key] = _finfo(cand)
+        stale = (not outs["html"]["exists"]) or (os.path.exists(os.path.join(ROOT, s["src"]))
+                and os.stat(os.path.join(ROOT, s["src"])).st_mtime > outs["html"]["mtime"])
+        decks[sid] = {"label": s["label"], "src": s["src"], "course": s["course"],
+                      "chapters": s["chapters"], "src_exists": os.path.exists(os.path.join(ROOT, s["src"])),
+                      "notes": notes, "outputs": outs, "stale": stale,
+                      "runs": runs}
+    return {"decks": decks, "default_model": SLIDES_DEFAULT_MODEL,
+            "ollama": {"axiom": _ollama_base("axiom"), "local": _ollama_base("local")},
+            "time": time.time()}
+
+
+def _run_slides_job(job):
+    started = time.time()
+    job["state"] = "running"
+    job["started_at"] = started
+    log = job["log"]
+    p = job["params"]
+    src = SLIDE_SOURCES[p["source"]]
+
+    def say(line):
+        log.append(line)
+        del log[:-80]
+        m = re.search(r"\[(\d+)/(\d+)\]", line)
+        if m:
+            job["done"] = int(m.group(1))
+            job["total"] = int(m.group(2))
+
+    try:
+        env = dict(os.environ)
+        env["EXPAND_MODEL"] = p["model"]
+        env["EXPAND_URL"] = _ollama_base(p["backend"]) + "/api/generate"
+        env["NOTES_MODEL"] = p["model"]
+        run_ts = _run_stamp(started)
+        stem = {"openclaw": "SLIDES-OPENCLAW-MASTERY", "nemoclaw": "SLIDES-NEMOCLAW-MASTERY",
+                "bigbook": "SLIDES-AGENTIC-PATTERNS"}.get(p["source"], "SLIDES-" + p["source"].upper())
+        dated = os.path.join("Books", "Humanized", "runs", "%s-%s" % (stem, run_ts[:8]))
+        ckpt = _slide_notes_ckpt(p["source"])
+        sect = os.path.join("Books", "Humanized", "runs", "%s-sections-%s.json" % (stem, run_ts[:8]))
+        sect_notes = os.path.join("Books", "Humanized", "runs", "%s-sections-notes-%s.json" % (stem, run_ts[:8]))
+        lvl = ["--level1"] if src.get("level") == 1 else []
+        chap = ["--chapters"] if src.get("chapters") else []
+        say("slides: " + src["label"] + " -> " + dated + ".* (never overwrites shipped decks)")
+        job["dst"] = dated + ".html"
+        t0 = time.time()
+        steps = [
+            ("sections", ["python3", "tools/build_slides.py", "--dump-sections", src["src"], sect] + lvl),
+            ("sections-notes", ["python3", "tools/build_slides.py", "--dump-sections", src["src"], sect_notes] + lvl + ["--content-only"]),
+            ("notes", ["python3", "tools/gen_slide_notes.py", sect_notes, ckpt]),
+            ("html+pdf", ["python3", "tools/build_slides.py", src["src"], ckpt, dated + ".html",
+                          "--course", src["course"]] + chap + (["--pdf"] if p.get("pdf", True) else [])),
+        ]
+        if p.get("pptx", True):
+            steps.append(("pptx", ["python3", "tools/build_pptx.py", sect, ckpt,
+                                   dated + ".html", dated + ".pptx",
+                                   "--course", src["course"]] + chap))
+        rc = 0
+        for name, cmd in steps:
+            if job.get("cancel"):
+                break
+            say("$ " + " ".join(cmd))
+            s0 = time.time()
+            try:
+                proc = subprocess.Popen(cmd, cwd=ROOT, env=env,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                        text=True, bufsize=1)
+                job["pid"] = proc.pid
+                for line in proc.stdout:
+                    say(line.rstrip())
+                proc.wait(timeout=14400)
+                rc = proc.returncode
+            except Exception as e:
+                say("step failed: %s" % type(e).__name__)
+                rc = 1
+            job["steps"].append({"step": name, "ok": rc == 0,
+                                 "secs": round(time.time() - s0, 1)})
+            if rc != 0:
+                break
+        job["outputs"] = {
+            "sections": _finfo(sect),
+            "sections_notes": _finfo(sect_notes),
+            "notes": _finfo(ckpt),
+            "html": _finfo(dated + ".html"),
+            "pdf": _finfo(dated + ".pdf"),
+            "pptx": _finfo(dated + ".pptx"),
+            "provenance": _finfo(dated + ".provenance.json"),
+        }
+        job["state"] = "done" if rc == 0 and not job.get("cancel") else ("cancelled" if job.get("cancel") else "error")
+    finally:
+        job["finished_at"] = time.time()
+        job["pid"] = 0
+        say("job %s (%s)" % (job["state"], job["id"]))
+
+
+def slides_launch(params):
+    source = (params.get("source") or "").strip()
+    model = (params.get("model") or SLIDES_DEFAULT_MODEL).strip()
+    backend = ((params.get("backend") or "axiom").strip().lower() or "axiom")
+    if source not in SLIDE_SOURCES:
+        return {"error": "unknown source: %s" % source}
+    if not model:
+        return {"error": "model required"}
+    if backend not in ("axiom", "local", "ax"):
+        return {"error": "unknown backend: %s" % backend}
+    backend = "axiom" if backend == "ax" else backend
+    with _SLIDE_LOCK:
+        for j in _SLIDE_JOBS.values():
+            if j["state"] in ("queued", "running"):
+                return {"job": j["id"], "busy": True,
+                        "note": "a slide build is already running; refusing to stack another"}
+        _SLIDE_JOB_SEQ[0] += 1
+        jid = "%d-%d" % (int(time.time()), _SLIDE_JOB_SEQ[0])
+        job = {"id": jid, "state": "queued", "steps": [], "log": [],
+               "done": 0, "total": 0, "pid": 0,
+               "params": {"source": source, "model": model, "backend": backend,
+                          "pdf": bool(params.get("pdf", True)),
+                          "pptx": bool(params.get("pptx", True))},
+               "started_at": 0, "finished_at": 0, "cancel": False, "proc": None,
+               "outputs": {}}
+        _SLIDE_JOBS[jid] = job
+        if len(_SLIDE_JOBS) > 5:
+            for old in sorted(_SLIDE_JOBS)[:-5]:
+                del _SLIDE_JOBS[old]
+    threading.Thread(target=_run_slides_job, args=(job,), daemon=True).start()
+    return {"job": jid, "state": "queued", "params": job["params"]}
+
+
+def slides_cancel(jid):
+    with _SLIDE_LOCK:
+        job = _SLIDE_JOBS.get((jid or "")[:64])
+        if job is None:
+            return {"error": "unknown job"}
+        if job["state"] not in ("queued", "running"):
+            return {"job": job["id"], "state": job["state"], "note": "not running"}
+        job["cancel"] = True
+        pid = job.get("pid") or 0
+    if pid:
+        try:
+            os.kill(pid, 15)
+        except Exception:
+            pass
+    return {"job": job["id"], "state": "cancelling"}
+
+
+def slides_job(jid):
+    if jid:
+        job = _SLIDE_JOBS.get(jid)
+        if job is None:
+            return {"error": "unknown job"}
+        return job
+    if not _SLIDE_JOBS:
+        return {"job": None}
+    latest = _SLIDE_JOBS[sorted(_SLIDE_JOBS)[-1]]
+    return latest
+
+
 def _power_backend():
     """The axiom gateway serves /api/power (continuous GPU+CPU observer)."""
     backends = [b for b in _backend_list() if b.get("url")]
@@ -1908,6 +2150,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             jid = (q.get("id") or [""])[0][:64]
             job = expand_job(jid)
+            if "error" in job:
+                return self._json(job, 404)
+            return self._json(job)
+        if path == "/api/slides/job":
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            jid = (q.get("id") or [""])[0][:64]
+            job = slides_job(jid)
             if "error" in job:
                 return self._json(job, 404)
             return self._json(job)
