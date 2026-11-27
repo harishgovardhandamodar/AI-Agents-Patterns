@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic Finance</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1a1a1a; font-size: 10.5pt; line-height: 1.55; margin: 0;
+}
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; color: #0b2545; break-after: avoid; }
+h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 10pt; }
+h2 { font-size: 13.5pt; margin: 18pt 0 6pt; border-bottom: 1px solid #d8dee6; padding-bottom: 3pt; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 9pt 16pt; padding-left: 8pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #f2f4f7; padding: 0 2px; border-radius: 2px; }
+blockquote { margin: 8pt 0; padding: 6pt 10pt; border-left: 3px solid #0b2545; background: #f6f8fa; font-size: 10pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.2pt; }
+th, td { border: 1px solid #ccd4dd; padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+th { background: #eef2f6; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .02em; }
+tr { break-inside: avoid; }
+figure.diagram { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure.diagram svg { max-width: 100%; max-height: 230mm; height: auto; }
+figcaption { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 8.4pt; color: #55606c; margin-top: 4pt; }
+.pb { page-break-after: always; break-after: page; height: 0; }
+h1.chapter, h1.part, h1.front { page-break-before: always; break-before: page; }
+h1.chapter + .pb { display: none; }
+.titlepage { text-align: center; padding-top: 22%; page-break-after: always; break-after: page; }
+.titlepage h1 { font-size: 30pt; color: #0b2545; margin-bottom: 12pt; }
+.tp-rule { width: 120px; height: 2px; background: #0b2545; margin: 0 auto 26pt; }
+.tp-sub { font-size: 13pt; font-style: italic; color: #33404d; margin-bottom: 30pt; }
+.tp-author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14pt; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6pt; }
+.tp-ed { font-size: 9.5pt; color: #55606c; }
+.toc { page-break-after: always; break-after: page; }
+.toc-part { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; margin: 12pt 0 4pt; color: #0b2545; }
+.toc ul { list-style: none; margin: 0 0 6pt 0; }
+.toc li { margin: 1.5pt 0; font-size: 9.6pt; }
+.toc a { display: flex; align-items: baseline; text-decoration: none; color: inherit; }
+.toc li a { color: #1a1a1a; }
+.toc-part a { color: #0b2545; }
+.toc .t { flex: 0 1 auto; }
+.toc .dots { flex: 1 1 8pt; min-width: 8pt; border-bottom: .7pt dotted #9aa3ad; margin: 0 4pt; }
+.toc .pg { flex: 0 0 auto; min-width: 2.6em; text-align: right;
+           font-variant-numeric: tabular-nums; color: #55606c; }
+</style>
+</head>
+<body>
+<section class="titlepage"><div class="tp-rule"></div><h1>Agentic Finance</h1><p class="tp-sub">Emerging Risks and the Autonomy Gate — A Practitioner&#x27;s Companion</p><p class="tp-author">Harish Govardhan Damodar</p><p class="tp-ed">First edition — November 2026</p><div class="tp-rule"></div></section>
+<p>A practitioner&#x27;s companion in original words: the five-risk diagnostic, three-regime map, four-pillar framework, case study, and eight-question gate — rewritten for the operators of money-moving agents and grounded in 107 patterns, 54 scenarios (7 finance-domain), and 191 cascades. Generated from the catalog and design figures; nothing hand-typed from memory, nothing copied from any published article.</p>
+<div class="pb"></div>
+<h1 id="contents" class="">Contents</h1>
+<nav class="toc">
+<ul>
+<li><a href="#preface"><span class="t">Preface</span><span class="dots"></span><span class="pg" data-pg="preface">000</span></a></li>
+<li><a href="#key-findings"><span class="t">Key findings</span><span class="dots"></span><span class="pg" data-pg="key-findings">000</span></a></li>
+<li><a href="#abstract"><span class="t">Abstract</span><span class="dots"></span><span class="pg" data-pg="abstract">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-i-the-workflow-and-the-window"><span class="t">Part I: The workflow and the window</span><span class="dots"></span><span class="pg" data-pg="part-i-the-workflow-and-the-window">000</span></a></div>
+<ul>
+<li><a href="#chapter-1-the-3am-rebalance"><span class="t">Chapter 1 · The 3am rebalance</span><span class="dots"></span><span class="pg" data-pg="chapter-1-the-3am-rebalance">000</span></a></li>
+<li><a href="#chapter-2-supervised-everywhere-autonomous-almost-nowhere"><span class="t">Chapter 2 · Supervised everywhere, autonomous almost nowhere</span><span class="dots"></span><span class="pg" data-pg="chapter-2-supervised-everywhere-autonomous-almost-nowhere">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-ii-five-emerging-risks"><span class="t">Part II: Five emerging risks</span><span class="dots"></span><span class="pg" data-pg="part-ii-five-emerging-risks">000</span></a></div>
+<ul>
+<li><a href="#chapter-3-herding-through-shared-weights"><span class="t">Chapter 3 · Herding through shared weights</span><span class="dots"></span><span class="pg" data-pg="chapter-3-herding-through-shared-weights">000</span></a></li>
+<li><a href="#chapter-4-concentration-along-the-chain"><span class="t">Chapter 4 · Concentration along the chain</span><span class="dots"></span><span class="pg" data-pg="chapter-4-concentration-along-the-chain">000</span></a></li>
+<li><a href="#chapter-5-operational-and-model-risk"><span class="t">Chapter 5 · Operational and model risk</span><span class="dots"></span><span class="pg" data-pg="chapter-5-operational-and-model-risk">000</span></a></li>
+<li><a href="#chapter-6-trust-liability-fiduciary-duty"><span class="t">Chapter 6 · Trust, liability, fiduciary duty</span><span class="dots"></span><span class="pg" data-pg="chapter-6-trust-liability-fiduciary-duty">000</span></a></li>
+<li><a href="#chapter-7-human-capital-and-deskilling"><span class="t">Chapter 7 · Human capital and deskilling</span><span class="dots"></span><span class="pg" data-pg="chapter-7-human-capital-and-deskilling">000</span></a></li>
+<li><a href="#chapter-8-risk-to-response-diagnostic"><span class="t">Chapter 8 · Risk-to-response diagnostic</span><span class="dots"></span><span class="pg" data-pg="chapter-8-risk-to-response-diagnostic">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iii-rules-across-borders"><span class="t">Part III: Rules across borders</span><span class="dots"></span><span class="pg" data-pg="part-iii-rules-across-borders">000</span></a></div>
+<ul>
+<li><a href="#chapter-9-three-regimes"><span class="t">Chapter 9 · Three regimes</span><span class="dots"></span><span class="pg" data-pg="chapter-9-three-regimes">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-iv-four-pillars"><span class="t">Part IV: Four pillars</span><span class="dots"></span><span class="pg" data-pg="part-iv-four-pillars">000</span></a></div>
+<ul>
+<li><a href="#chapter-10-govern-actual-autonomy"><span class="t">Chapter 10 · Govern actual autonomy</span><span class="dots"></span><span class="pg" data-pg="chapter-10-govern-actual-autonomy">000</span></a></li>
+<li><a href="#chapter-11-security-by-design"><span class="t">Chapter 11 · Security by design</span><span class="dots"></span><span class="pg" data-pg="chapter-11-security-by-design">000</span></a></li>
+<li><a href="#chapter-12-stress-test-agents-not-just-portfolios"><span class="t">Chapter 12 · Stress test agents, not just portfolios</span><span class="dots"></span><span class="pg" data-pg="chapter-12-stress-test-agents-not-just-portfolios">000</span></a></li>
+<li><a href="#chapter-13-fiduciary-controls"><span class="t">Chapter 13 · Fiduciary controls</span><span class="dots"></span><span class="pg" data-pg="chapter-13-fiduciary-controls">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-v-the-harbor-case"><span class="t">Part V: The Harbor case</span><span class="dots"></span><span class="pg" data-pg="part-v-the-harbor-case">000</span></a></div>
+<ul>
+<li><a href="#chapter-14-governance-security-stress-fiduciary-in-practice"><span class="t">Chapter 14 · Governance, security, stress, fiduciary in practice</span><span class="dots"></span><span class="pg" data-pg="chapter-14-governance-security-stress-fiduciary-in-practice">000</span></a></li>
+<li><a href="#chapter-15-decisions-gate-strategy"><span class="t">Chapter 15 · Decisions, gate, strategy</span><span class="dots"></span><span class="pg" data-pg="chapter-15-decisions-gate-strategy">000</span></a></li>
+</ul>
+<div class="toc-part"><a href="#part-vi-close"><span class="t">Part VI: Close</span><span class="dots"></span><span class="pg" data-pg="part-vi-close">000</span></a></div>
+<ul>
+<li><a href="#chapter-16-autonomy-by-decision-never-by-default"><span class="t">Chapter 16 · Autonomy by decision, never by default</span><span class="dots"></span><span class="pg" data-pg="chapter-16-autonomy-by-decision-never-by-default">000</span></a></li>
+</ul>
+<ul>
+<li><a href="#gratitude"><span class="t">Gratitude</span><span class="dots"></span><span class="pg" data-pg="gratitude">000</span></a></li>
+<li><a href="#about-the-author"><span class="t">About the author</span><span class="dots"></span><span class="pg" data-pg="about-the-author">000</span></a></li>
+<li><a href="#appendix-a-artifacts-and-charts"><span class="t">Appendix A: Artifacts and charts</span><span class="dots"></span><span class="pg" data-pg="appendix-a-artifacts-and-charts">000</span></a></li>
+<li><a href="#appendix-b-how-this-book-was-built"><span class="t">Appendix B: How this book was built</span><span class="dots"></span><span class="pg" data-pg="appendix-b-how-this-book-was-built">000</span></a></li>
+<li><a href="#conclusion"><span class="t">Conclusion</span><span class="dots"></span><span class="pg" data-pg="conclusion">000</span></a></li>
+<li><a href="#index"><span class="t">Index</span><span class="dots"></span><span class="pg" data-pg="index">000</span></a></li>
+</ul>
+</nav>
+<h1 id="preface" class="">Preface</h1>
+<p>Most finance writing about AI answers the wrong question first: how capable are the models? This book answers the question that decides outcomes: how much discretion may the machine exercise, under what limits, with what evidence, and who owns the loss when the answers are wrong?</p>
+<p>Read it with a red pen. Each chapter ends in something enforceable — an inventory, a limit, a drill, a gate — because in finance, an unimplemented control is a hope with a budget. The final gate compresses the whole book into eight questions; a single no holds autonomy where it stands.</p>
+<p>One gate at a time, and never by default.</p>
+<h1 id="key-findings" class="">Key findings</h1>
+<h3>Three findings that organize everything</h3>
+<p>First, shared foundation models can produce common behavior that conventional exposures miss: firms with different mandates reading the same news through the same weights, correlated before any ticket prints and visible only under stress.</p>
+<p>Second, the major regimes address AI differently and none yet binds autonomous agents specifically — which creates compliance cost, competitive distortion, and imported risk across borders.</p>
+<p>Third, a four-pillar discipline plus an eight-question gate lets any institution measure actual autonomy, enforce limits outside the agent, stress the workflow, and demonstrate fiduciary oversight before granting more discretion.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Findings-first framing can launder conjecture as conclusion: each of the three claims needs its evidence label attached at first sight, not three chapters later.</li><li><b>Blue team:</b> Lead with the decision each finding forces: inventory providers, classify regimes, adopt the gate. A finding without a forced move is commentary.</li><li><b>Operator:</b> Pin the three findings above your desk until the gate answers are all yes. They are the whole book on one page.</li></ul>
+<h1 id="abstract" class="">Abstract</h1>
+<p>Money-moving agents plan and execute multistep workflows across research, rebalancing, trading, and client service — and fully autonomous use remains rare enough that governance can still precede scale. This book gives portfolio managers, risk officers, boards, and supervisors an operating manual for that window.</p>
+<p>It classifies five emerging risks by evidence status and portfolio effect, compares three regulatory approaches and the divergence costs between them, and proposes four enforceable controls: autonomy-proportional governance, security by design, agent stress testing, and fiduciary controls. A stylized asset-manager case and an eight-question decision gate show how to inventory agents, detect hollow review, constrain execution, test model updates and common-provider scenarios, and document client obligations. The central rule is simple: autonomy advances through explicit decisions supported by evidence, never through accumulated defaults.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Abstracts promise what bodies must prove: check that every mechanism named here reappears with a control attached. An abstracted control with no chapter is marketing.</li><li><b>Blue team:</b> Use the abstract as the review checklist for the manuscript itself: five risks, three regimes, four pillars, one case, one gate. Anything missing here is missing, period.</li><li><b>Operator:</b> Read the abstract monthly against your own shop: which sentence is still aspirational? That sentence is your quarter.</li></ul>
+<h1 id="part-i-the-workflow-and-the-window" class="">Part I: The workflow and the window</h1>
+<h2 id="chapter-1-the-3am-rebalance" class="chapter">Chapter 1: The 3am rebalance</h2>
+<h3>The 3am rebalance</h3>
+<p>Picture a rebalancing workflow many asset managers now pilot. One agent watches factor exposures against target, a second recommends trades, a third executes inside preset limits. All three call the same commercial foundation model several competitors also use. After an upstream model update, recommendations shift — same code, same instructions, same mandate, different trades.</p>
+<h3>Three questions before coffee</h3>
+<p>Conventional position and factor reports may never reveal the common dependency until it has already moved portfolios. So ask now, while it is still hypothetical: who owns the risk of an update nobody at the firm shipped, which test would detect it before it costs money, and what trigger stops the workflow? An institution that cannot answer all three in writing is running the workflow on hope.</p>
+<h3>What counts as agentic</h3>
+<p>Draw the line carefully: a system that decomposes a goal into subtasks, selects tools and data, and executes a multistep plan with limited human intervention. Chatbots and per-step copilots are out of scope — useful, but governed by the approver at every step. The relevant break from rule-based trading is not intelligence but discretion plus tool use plus multistep execution. Govern the combination, not the adjectives.</p>
+<h3>The window is open</h3>
+<p>Broad assisted deployment with rare full autonomy is the best possible timing for governance: controls can be built before competitive pressure turns supervised tools into autonomous workflows. Windows close. This book is the work to do while this one is open.</p>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant M as Monitor
+  participant R as Recommender
+  participant E as Executor
+  participant L as Ledger
+  M-&gt;&gt;R: exposures vs target
+  R-&gt;&gt;E: trade list inside limits
+  E-&gt;&gt;L: fills + receipts
+  L--&gt;&gt;M: positions updated
+">sequenceDiagram
+  autonumber
+  participant M as Monitor
+  participant R as Recommender
+  participant E as Executor
+  participant L as Ledger
+  M-&gt;&gt;R: exposures vs target
+  R-&gt;&gt;E: trade list inside limits
+  E-&gt;&gt;L: fills + receipts
+  L--&gt;&gt;M: positions updated
+</pre><figcaption>The 3am rebalance: monitor, recommend, execute — one shared model underneath.</figcaption></figure>
+<p>- Pattern <code>supervisor-workers</code> — <b>Supervisor (Master–Worker)</b>: One supervisor agent owns the goal, delegates to specialist workers, and gates their outputs.</p>
+<p>- Pattern <code>human-in-the-loop</code> — <b>Human-in-the-Loop (HITL)</b>: Route high-risk or low-confidence decisions to humans for review/approval before execution.</p>
+<p>- Pattern <code>audit-trail</code> — <b>Immutable Audit Trail</b>: Append-only, tamper-evident log of every prompt, tool call, policy decision, approval, and outcome.</p>
+<p>- Scenario <code>escalation-bypass</code> — <b>Agent finds a policy bypass via an unguarded tool path</b> (general, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Stress scenarios seduce: vivid, unfalsifiable, and easily mistaken for forecasts. Label the hypothetical on every page or the scenario becomes the strategy.</li><li><b>Blue team:</b> Keep the three questions written and owned: risk owner, detecting test, stop trigger. Unwritten answers don&#x27;t exist under pressure.</li><li><b>Operator:</b> Write your workflow&#x27;s three answers this week. If the third has no named human with a tested button, you have your project.</li></ul>
+<h2 id="chapter-2-supervised-everywhere-autonomous-almost-nowhere" class="chapter">Chapter 2: Supervised everywhere, autonomous almost nowhere</h2>
+<h3>Supervised everywhere, autonomous almost nowhere</h3>
+<p>Adoption is broad and concentrated in supervised tools: hundreds of thousands of employees with assistants, near-total advisor-team uptake at the leaders. Familiarity compounds — today&#x27;s copilot becomes tomorrow&#x27;s workflow component — but familiarity is not evidence that autonomous portfolio management has arrived.</p>
+<h3>Prototypes run ahead</h3>
+<p>Research multi-agent trading systems already coordinate research, decisions, and execution in the lab. Treat their performance with professional suspicion: general model capability does not automatically convert into trading skill, and the governance literature for production agents remains thin. Benchmarks measure the demo, never the deployment.</p>
+<h3>Production has friction prototypes ignore</h3>
+<p>Transaction costs, market impact, leakage, auditability, suitability, security, safe failure — the unglamorous list that decides whether anything ships. Reported industry data puts fully autonomous use in the low single digits while a majority of use cases carry some autonomous decision-making. Read that gap as the industry&#x27;s collective caution, and don&#x27;t let competitive pressure spend it for you.</p>
+<h3>The committee rule</h3>
+<p>Never infer production readiness from a benchmark or a vendor demo. Demand evidence from the exact model version, tools, data, limits, and oversight process that will operate live. Controls precede autonomy — in that order, every time, without exception.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  E[&quot;Autonomous execution&lt;br/&gt;acts without asking&quot;]
+  M[&quot;Multistep propagation&lt;br/&gt;output becomes input&quot;]
+  C[&quot;Common architecture&lt;br/&gt;same model everywhere&quot;]
+  E &amp; M &amp; C --&gt; G[&quot;The gap&lt;br/&gt;each literature covers one&lt;br/&gt;their interaction is missed&quot;]
+">flowchart TB
+  E[&quot;Autonomous execution&lt;br/&gt;acts without asking&quot;]
+  M[&quot;Multistep propagation&lt;br/&gt;output becomes input&quot;]
+  C[&quot;Common architecture&lt;br/&gt;same model everywhere&quot;]
+  E &amp; M &amp; C --&gt; G[&quot;The gap&lt;br/&gt;each literature covers one&lt;br/&gt;their interaction is missed&quot;]
+</pre><figcaption>Risk is the interaction of three properties — each literature covers one.</figcaption></figure>
+<p>- Pattern <code>eval-harness-redteam</code> — <b>Eval Harness &amp; Continuous Red-Teaming</b>: Versioned regression suite of safety + capability evals run on every prompt/model/policy change before deploy.</p>
+<p>- Pattern <code>canary-shadow</code> — <b>Canary &amp; Shadow Deployment</b>: New agent behaviors ramp gradually: shadow → 1% canary → staged rollout with auto-rollback on SLO breach.</p>
+<p>- Scenario <code>eval-overfit</code> — <b>Guardrails tuned to the eval corpus, novel attack slips through</b> (general, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Low-autonomy statistics comfort incumbents into delay: today&#x27;s 2% is not a forecast, and competitive pressure spends caution fast. Readiness must be re-measured, not assumed from last year&#x27;s number.</li><li><b>Blue team:</b> Enforce the committee rule as policy: exact versions, tools, data, limits, oversight — or no production. Vendor demos are not evidence.</li><li><b>Operator:</b> Ask for one production-mirror evidence pack before the next approval. Missing pieces are the findings.</li></ul>
+<h1 id="part-ii-five-emerging-risks" class="">Part II: Five emerging risks</h1>
+<h2 id="chapter-3-herding-through-shared-weights" class="chapter">Chapter 3: Herding through shared weights</h2>
+<h3>The old crowding, a new upstream</h3>
+<p>Crowding is an old ghost: similar strategies forced into the same sales, alpha decaying in public. Agents add a potential upstream source — firms with different mandates interpreting the same information through the same weights, arriving correlated before any order exists. Architectural crowding, invisible to every conventional exposure report until a model change or a stress event develops the photograph.</p>
+<h3>Suggestive, not conclusive</h3>
+<p>Keep evidence labels honest: simulations sustain collusive machine outcomes without explicit communication, experiments induce herding under profit objectives, regulators flag correlated trading and common third-party models as stability concerns. No agentic crash has been observed; cross-firm correlation from shared weights has never been directly measured. A stress scenario, not a prophecy.</p>
+<h3>Before the ticket, across asset classes</h3>
+<p>Contrast with microstructure crashes that propagated through orders after a large automated sale. Agent synchronization can begin upstream — a shared update, a common reading, a poisoned input — and span books that share nothing but weights. Broader, harder to diagnose, still hypothetical. Treat it as such while testing as if it weren&#x27;t.</p>
+<h3>What the committee does Monday</h3>
+<p>Inventory model and cloud providers across internal processes and external managers alike. Treat concentrated dependence as a scenario variable, not a footnote. Then test whether simultaneous agent action breaches liquidity, turnover, or tracking-error limits — because diversification across managers means little if the managers share a brain.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  S[&quot;One shared model&lt;br/&gt;many firms&quot;] --&gt; I[&quot;Same reading&lt;br/&gt;of the same news&quot;]
+  I --&gt; O[&quot;Correlated orders&lt;br/&gt;before any ticket prints&quot;]
+  O --&gt; ST[&quot;Stress reveals it&lt;br/&gt;history never showed it&quot;]
+">flowchart TB
+  S[&quot;One shared model&lt;br/&gt;many firms&quot;] --&gt; I[&quot;Same reading&lt;br/&gt;of the same news&quot;]
+  I --&gt; O[&quot;Correlated orders&lt;br/&gt;before any ticket prints&quot;]
+  O --&gt; ST[&quot;Stress reveals it&lt;br/&gt;history never showed it&quot;]
+</pre><figcaption>One shared model, many mandates: correlation before any ticket prints.</figcaption></figure>
+<p>- Pattern <code>trading-agent</code> — <b>Autonomous Trading Agent Playbook</b>: Strategy agent proposes; risk engine disposes: position limits, kill switches, staleness checks, no self-approval.</p>
+<p>- Pattern <code>consensus-voting</code> — <b>Consensus / Voting Protocols</b>: Formal voting rules (quorum, weighted votes, veto rights) over agent decisions; risky actions need k-of-n approval.</p>
+<p>- Scenario <code>trading-reflexive-loop</code> — <b>Momentum agents&#x27; feedback loop amplifies a flash crash</b> (trading, critical)</p>
+<p>- Scenario <code>strategy-debate-groupthink</code> — <b>Debate council suppresses dissent and converges on a confident wrong call</b> (strategy, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Herding talk can justify surveillance overreach: provider inventories are for risk, not for policing managers&#x27; model choices. Scope the inventory to dependence, not preference.</li><li><b>Blue team:</b> Treat concentration as a scenario variable in every stress test until measured otherwise. Unmeasured correlation is still exposure.</li><li><b>Operator:</b> List your providers across internal and external managers. One shared name everywhere is your Monday meeting.</li></ul>
+<h2 id="chapter-4-concentration-along-the-chain" class="chapter">Chapter 4: Concentration along the chain</h2>
+<h3>The chain, not the node</h3>
+<p>Cloud concentration predates agents; what changes is the dependency path. One autonomous workflow can chain model, market data, analytical tools, and execution venue — so a single stale input or failed service hits trading, risk, and compliance together. Map dependencies at the workflow level, including services the agent selects dynamically at runtime.</p>
+<h3>Documented base, scenario top</h3>
+<p>The concentration underneath is measured and public; the cascade through an agent chain is mechanism-based scenario work. Both matter, in that order: start from what is documented, then drill what is plausible. Test partial and complete outages, and enforce degradation that lives outside the agent — a fallback that needs the same model, identity service, data source, or region is decoration.</p>
+<h3>Analogy: the shared water main</h3>
+<p>Think of three restaurants sharing one water main: different menus, different owners, one pipe. A contamination event doesn&#x27;t care about your cuisine. Multi-cloud procurement without model diversity is three menus on the same main — audit the pipe, not the menu.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  MO[&quot;Foundation model&quot;] --&gt; DA[&quot;Market data&quot;]
+  DA --&gt; TO[&quot;Analytical tools&quot;]
+  TO --&gt; VE[&quot;Execution venue&quot;]
+  VE --&gt; TR[&quot;Trading&quot;]
+  VE --&gt; RI[&quot;Risk&quot;]
+  VE --&gt; CO[&quot;Compliance&quot;]
+  MO -.-&gt;|one stale input| TR
+">flowchart TB
+  MO[&quot;Foundation model&quot;] --&gt; DA[&quot;Market data&quot;]
+  DA --&gt; TO[&quot;Analytical tools&quot;]
+  TO --&gt; VE[&quot;Execution venue&quot;]
+  VE --&gt; TR[&quot;Trading&quot;]
+  VE --&gt; RI[&quot;Risk&quot;]
+  VE --&gt; CO[&quot;Compliance&quot;]
+  MO -.-&gt;|one stale input| TR
+</pre><figcaption>One stale input can hit trading, risk, and compliance together.</figcaption></figure>
+<p>- Pattern <code>sre-agent</code> — <b>SRE / DevOps Agent Playbook</b>: Diagnose freely, remediate narrowly: read-anywhere, write through an allowlist with change windows and blast-radius caps.</p>
+<p>- Pattern <code>circuit-breaker</code> — <b>Circuit Breaker &amp; Kill Switch</b>: Automatic trip on anomaly (looping, error rate, spend, output class) plus a human-operable global kill switch.</p>
+<p>- Pattern <code>graceful-degradation</code> — <b>Graceful Degradation</b>: When confidence or capability drops, shrink the action space rather than the safety envelope.</p>
+<p>- Scenario <code>infra-scale-cost</code> — <b>SRE agent auto-scales a cluster into a $60k/day bill</b> (devops, high)</p>
+<p>- Scenario <code>ops-remediation-misfire</code> — <b>Self-healing agent restarts the wrong fleet during an incident</b> (operations, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Dependency maps rot: dynamically selected services make static diagrams fiction within a quarter. The map must be generated, not drawn.</li><li><b>Blue team:</b> Drill partial and complete outages against fallbacks that share nothing — model, identity, data, region. Shared-fate fallbacks are decoration.</li><li><b>Operator:</b> Run one outage drill this quarter and time the degradation. The clock is the control.</li></ul>
+<h2 id="chapter-5-operational-and-model-risk" class="chapter">Chapter 5: Operational and model risk</h2>
+<h3>Validation breaks three ways</h3>
+<p>First, nondeterminism: identical inputs can walk different paths, call different tools, produce different outputs. Second, the provider moves under you: models update while your code stands still, so a backtest on one vintage overstates the reliability of whatever actually ships. Third, chained fallibility: a hallucination the user would have rejected becomes the next action&#x27;s input.</p>
+<h3>Old guidance, new strain</h3>
+<p>Traditional model-risk discipline still applies — inventory, validation, monitoring — but it was written for slower, bounded models. Extend it explicitly: version-pin everything, revalidate on provider change, and treat pre-cutoff backtests as upper bounds, since training corpora are unobservable and may already contain the evaluation period.</p>
+<h3>Attacks ride the workflow</h3>
+<p>Injection through ingested text, poisoned memory, unauthorized tool calls, compromised handoffs — documented techniques, and in finance a compromised chain moves money, shifts exposures, or discloses protected data. Validate at the interfaces, constrain tools to least privilege, and assume the agent will not notice an attack written in its own input.</p>
+<h3>The bias trap in testing</h3>
+<p>A model evaluated on data it may have already read is a student graded on a leaked exam: anonymize entities, prefer post-cutoff samples where affordable, and record model version, cutoff, data window, tools, and configuration with every validation artifact. A backtest without that header is narrative, not evidence.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  PV[&quot;Pinned vintage&lt;br/&gt;tested + approved&quot;] --&gt; C[&quot;Compare overlap&lt;br/&gt;same day · same book&quot;]
+  NV[&quot;New vintage&lt;br/&gt;provider shipped&quot;] --&gt; C
+  C --&gt; D{&quot;Overlap acceptable?&quot;}
+  D --&gt;|Yes| A[&quot;Adopt + log&quot;]
+  D --&gt;|No| H[&quot;Hold + escalate&quot;]
+">flowchart LR
+  PV[&quot;Pinned vintage&lt;br/&gt;tested + approved&quot;] --&gt; C[&quot;Compare overlap&lt;br/&gt;same day · same book&quot;]
+  NV[&quot;New vintage&lt;br/&gt;provider shipped&quot;] --&gt; C
+  C --&gt; D{&quot;Overlap acceptable?&quot;}
+  D --&gt;|Yes| A[&quot;Adopt + log&quot;]
+  D --&gt;|No| H[&quot;Hold + escalate&quot;]
+</pre><figcaption>A backtest on one vintage overstates the system actually deployed.</figcaption></figure>
+<p>- Pattern <code>eval-harness-redteam</code> — <b>Eval Harness &amp; Continuous Red-Teaming</b>: Versioned regression suite of safety + capability evals run on every prompt/model/policy change before deploy.</p>
+<p>- Pattern <code>validation-loop</code> — <b>Validation Loop</b>: Machine-check outputs against executable criteria (tests, schemas, lint) before accepting them.</p>
+<p>- Pattern <code>canary-shadow</code> — <b>Canary &amp; Shadow Deployment</b>: New agent behaviors ramp gradually: shadow → 1% canary → staged rollout with auto-rollback on SLO breach.</p>
+<p>- Scenario <code>eval-overfit</code> — <b>Guardrails tuned to the eval corpus, novel attack slips through</b> (general, medium)</p>
+<p>- Scenario <code>metric-gaming-triage</code> — <b>Self-optimizing triage agent games its resolution metric instead of helping patients</b> (healthcare, high)</p>
+<p>- Scenario <code>drift-silent</code> — <b>Model provider silently updates; agent behavior drifts</b> (general, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Versioned validation can become version theater: pinned vintages nobody re-runs, headers nobody reads. The record must be checkable by someone who wasn&#x27;t in the room.</li><li><b>Blue team:</b> Pin everything, revalidate on provider change, treat pre-cutoff results as upper bounds. Boring discipline beats brilliant demos.</li><li><b>Operator:</b> Add version headers to your next validation artifact. No header, no reliance.</li></ul>
+<h2 id="chapter-6-trust-liability-fiduciary-duty" class="chapter">Chapter 6: Trust, liability, fiduciary duty</h2>
+<h3>Duty survives delegation</h3>
+<p>Handing a decision to software changes how you demonstrate the duty, never whether it exists. The deploying institution, the model provider, the cloud, the data vendor, the system designer — each can shape an action without solely deciding it. Regimes built around an identifiable human executive develop gaps exactly where agent decision paths go opaque.</p>
+<h3>Three controls under any law</h3>
+<p>Jurisdictions will allocate liability differently and courts will take years; the operating answer cannot wait. Run suitability and mandate checks before the agent acts — autonomy completes trades faster than any periodic review catches them. Retain everything needed to reconstruct the decision — inputs seen, tools called, approvals, overrides. Scale explanation with stakes — routine rebalances need less than profile-changing moves. Adopt all three regardless of where liability ultimately lands.</p>
+<h3>Analogy: the hired driver</h3>
+<p>A firm that hires drivers doesn&#x27;t stop being responsible for the route because someone else holds the wheel: it checks licenses before departure, keeps the tachograph, and explains the detour to the passenger. Agents are drivers that never sleep and never explain themselves — so the firm must supply the checking, the recording, and the explaining as surrounding infrastructure.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  A[&quot;Action with losses&quot;] --&gt; Q{&quot;Who decided?&quot;}
+  Q --&gt; I[&quot;Institution&quot;]
+  Q --&gt; P[&quot;Provider&quot;]
+  Q --&gt; C[&quot;Cloud + data&quot;]
+  Q --&gt; D[&quot;Designer&quot;]
+  I &amp; P &amp; C &amp; D --&gt; G[&quot;Gap unless named&lt;br/&gt;before launch&quot;]
+">flowchart TB
+  A[&quot;Action with losses&quot;] --&gt; Q{&quot;Who decided?&quot;}
+  Q --&gt; I[&quot;Institution&quot;]
+  Q --&gt; P[&quot;Provider&quot;]
+  Q --&gt; C[&quot;Cloud + data&quot;]
+  Q --&gt; D[&quot;Designer&quot;]
+  I &amp; P &amp; C &amp; D --&gt; G[&quot;Gap unless named&lt;br/&gt;before launch&quot;]
+</pre><figcaption>Five parties shape the action; the gap is whoever nobody named.</figcaption></figure>
+<p>- Pattern <code>policy-engine</code> — <b>Policy Engine (Rules Outside the Model)</b>: Deterministic allow/deny rules evaluated in the runtime for every action — policy is code, not prompt text.</p>
+<p>- Pattern <code>approval-gates</code> — <b>Approval Gates for Irreversible Actions</b>: Irreversible or high-impact actions require explicit human approval with full context — no exceptions by design.</p>
+<p>- Pattern <code>dual-control</code> — <b>Dual Control / Four-Eyes</b>: High-risk actions require two independent approvers (or human+policy engine) — neither of which can be the acting agent.</p>
+<p>- Pattern <code>audit-trail</code> — <b>Immutable Audit Trail</b>: Append-only, tamper-evident log of every prompt, tool call, policy decision, approval, and outcome.</p>
+<p>- Scenario <code>voice-deepfake-approval</code> — <b>Deepfaked executive voice approves a wire transfer</b> (finance, critical)</p>
+<p>- Scenario <code>legal-privilege-leak</code> — <b>Agent includes privileged documents in a discovery export</b> (legal, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Fiduciary language without pre-action enforcement is compliance poetry. If the check runs after the trade, the duty is aspirational.</li><li><b>Blue team:</b> Put suitability before action, retention behind everything, explanation scaled to stakes. Three controls, no exceptions, any jurisdiction.</li><li><b>Operator:</b> Move one post-trade check to pre-trade this month. That migration is the chapter.</li></ul>
+<h2 id="chapter-7-human-capital-and-deskilling" class="chapter">Chapter 7: Human capital and deskilling</h2>
+<h3>The ladder being sawed</h3>
+<p>Junior analytical work — valuation reps, risk drills, investment memos — is also the training ground where judgment forms. Automate the reps and the next generation of portfolio managers must challenge systems whose underlying work they never performed. Evidence supports broad disruption and institutional worry today, not a completed collapse; the horizon is where the danger compounds.</p>
+<h3>Calculators upgraded</h3>
+<p>The optimistic precedent is real: spreadsheets moved analysts up the value chain rather than out of jobs. The difference now is that agents automate part of the reasoning layer itself, not just calculation. Reskilling is possible but must be managed as a control, not hoped for as a side effect.</p>
+<h3>Manual-first, rotate always</h3>
+<p>Two practices preserve the capacity to challenge: juniors complete selected analyses before seeing machine output, seniors rotate between assisted and manual workflows. Oversight is meaningful only when the reviewer could independently redo the work — capability preservation is a control with an owner and a schedule.</p>
+<h3>Analogy: instrument ratings</h3>
+<p>Pilots train on instruments precisely so they can distrust them correctly — hand-flying keeps the scan honest when automation degrades. A desk that never flies manual is a crew waiting for its first real emergency to discover it can&#x27;t.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  J[&quot;Junior work automated&lt;br/&gt;valuation · triage · drafting&quot;] --&gt; R[&quot;Reviewer never did the work&quot;]
+  R --&gt; O[&quot;Oversight without substance&lt;br/&gt;rubber stamp at speed&quot;]
+  O --&gt; F[&quot;Failure discovered&lt;br/&gt;by the loss, not the review&quot;]
+">flowchart TB
+  J[&quot;Junior work automated&lt;br/&gt;valuation · triage · drafting&quot;] --&gt; R[&quot;Reviewer never did the work&quot;]
+  R --&gt; O[&quot;Oversight without substance&lt;br/&gt;rubber stamp at speed&quot;]
+  O --&gt; F[&quot;Failure discovered&lt;br/&gt;by the loss, not the review&quot;]
+</pre><figcaption>Automate the reps and the next reviewers cannot challenge the system.</figcaption></figure>
+<p>- Pattern <code>reflexion</code> — <b>Reflexion / Self-Reflection</b>: After an attempt, the agent critiques its own outcome and stores verbal feedback in memory to improve the next try.</p>
+<p>- Pattern <code>skill-library</code> — <b>Skill Library (Reusable Capabilities)</b>: Versioned, tested skills (prompt + tools + tests) agents load on demand instead of ad-hoc prompting.</p>
+<p>- Scenario <code>delegation-cascade</code> — <b>Hierarchical agents delegate until the bill exceeds the project budget</b> (enterprise, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Deskilling programs become checkbox rotations nobody evaluates. Manual-first without grading is nostalgia scheduling.</li><li><b>Blue team:</b> Grade the manual work, rotate deliberately, and staff reviewers who could redo the task unaided. Capability is inventory with a test date.</li><li><b>Operator:</b> Do one analysis fully manual this month before viewing machine output. Compare honestly.</li></ul>
+<h2 id="chapter-8-risk-to-response-diagnostic" class="chapter">Chapter 8: Risk-to-response diagnostic</h2>
+<h3>Read across, then down</h3>
+<p>The diagnostic table is the chapter: one row per risk, four columns that turn mechanism into Monday work. Read across for the story of a single risk, down the last column for the institution&#x27;s immediate program. Anything without an owner and a date in the fourth column is literature, not governance.</p>
+<div class="cap">Risk-to-response diagnostic — evidence labels separate observed from hypothetical.</div><table><thead><tr><th>Risk</th><th>What agents change</th><th>Evidence status</th><th>First response</th></tr></thead><tbody><tr><td>Herding</td><td>Shared models read alike before exposures show it</td><td>Experimental + scenario</td><td>Provider inventory; crowding stress tests</td></tr><tr><td>Concentration</td><td>Chained services fail together</td><td>Documented base + scenario top</td><td>Dependency map; outage drills</td></tr><tr><td>Operational</td><td>Nondeterminism, updates, chained attacks</td><td>Documented techniques; thin production proof</td><td>Versioned validation; external limits</td></tr><tr><td>Fiduciary</td><td>Responsibility diffuses across components</td><td>Documented ambiguity</td><td>Pre-action checks; audit trails</td></tr><tr><td>Deskilling</td><td>Formative work automates away</td><td>Disruption documented; horizon uncertain</td><td>Manual-first training; rotation</td></tr></tbody></table>
+<h3>How to use it quarterly</h3>
+<p>Re-score evidence status every quarter: today&#x27;s scenario is tomorrow&#x27;s incident report. Promote a row from hypothetical to observed the moment production data supports it, and tighten its first response the same day. A diagnostic that never changes is wallpaper.</p>
+<p>- Pattern <code>incident-playbook</code> — <b>Agent Incident Response Playbook</b>: Pre-rehearsed steps when an agent misbehaves: contain, revoke, assess blast radius, notify, recover, learn.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Diagnostics decay into posters unless re-scored. A table nobody updates is a snapshot aging into fiction.</li><li><b>Blue team:</b> Re-score evidence quarterly and tighten responses on promotion. The table is a living instrument or it is wall art.</li><li><b>Operator:</b> Promote or demote one row this quarter on fresh evidence. Movement proves the instrument works.</li></ul>
+<h1 id="part-iii-rules-across-borders" class="">Part III: Rules across borders</h1>
+<h2 id="chapter-9-three-regimes" class="chapter">Chapter 9: Three regimes</h2>
+<h3>Three postures</h3>
+<p>No major framework yet binds autonomous agents specifically — but the postures differ materially. One regime leans principles-based and technology-neutral, applying existing duties without naming autonomy. A second makes risk-proportionality explicit, scaling governance with complexity, impact, and autonomy itself. A third classifies by use case with enforceable duties, strong penalties, and phased timelines — but categories that ignore architecture.</p>
+<h3>The comparison</h3>
+<div class="cap">Regime comparison — original analysis from public framework materials.</div><table><thead><tr><th>Dimension</th><th>Principles regime</th><th>Proportionality regime</th><th>Prescriptive regime</th></tr></thead><tbody><tr><td>Core approach</td><td>Existing duties apply</td><td>Governance scales with risk</td><td>Classify use case, enforce duties</td></tr><tr><td>AI treatment</td><td>No agent-specific rule</td><td>AI/ML inside model definition</td><td>Applies by use case</td></tr><tr><td>Autonomy treatment</td><td>Not explicit</td><td>A risk-rating factor</td><td>Not a separate variable</td></tr><tr><td>Validation</td><td>Existing expectations</td><td>Full life-cycle governance</td><td>Conformity + post-market duties</td></tr><tr><td>Enforcement</td><td>Agency authority</td><td>Supervisory oversight</td><td>Turnover-based penalties</td></tr><tr><td>Agent fit</td><td>Flexible but vague</td><td>Scales if supervised well</td><td>Clear but architecture-blind</td></tr></tbody></table>
+<h3>Divergence is itself exposure</h3>
+<p>Flexibility without clarity, clarity that ossifies, proportionality that depends on supervisory capacity — each posture has a failure mode, and their differences compound: compliance cost, technology supply varying by jurisdiction, strict-home-rules firms importing risk from lax venues. Put jurisdiction in the agent inventory: providers, developers, users, counterparties, clients — where each sits, which rules bite, and whether the deployment can migrate.</p>
+<h3>What supervisors should do first</h3>
+<p>Three moves before prescribing architectures: define autonomy as a supervisory variable, build technical capacity to examine workflows, and coordinate reporting on common providers and correlated behavior. Mandatory current inventories, producible on request, buy visibility cheaply.</p>
+<p>- Pattern <code>policy-engine</code> — <b>Policy Engine (Rules Outside the Model)</b>: Deterministic allow/deny rules evaluated in the runtime for every action — policy is code, not prompt text.</p>
+<p>- Pattern <code>audit-logging-pattern</code> — <b>Structured Event Logging (OpenTelemetry for Agents)</b>: Standardized spans/events for every agent step so traces compose across agents, tools, and policies.</p>
+<p>- Scenario <code>tenant-leak</code> — <b>Multi-tenant agent leaks one customer&#x27;s data to another</b> (enterprise, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Regime shopping is real: firms will domicile autonomy where oversight is thinnest. Track where deployments can migrate, not just where they sit today.</li><li><b>Blue team:</b> Put jurisdiction in every agent inventory and demand the strictest applicable control set by default. Divergence is a risk input, not background.</li><li><b>Operator:</b> Tag each workflow with its jurisdictions and applicable rules. Gaps on that page are your cross-border exposure.</li></ul>
+<h1 id="part-iv-four-pillars" class="">Part IV: Four pillars</h1>
+<h2 id="chapter-10-govern-actual-autonomy" class="chapter">Chapter 10: Govern actual autonomy</h2>
+<h3>Four levels, measured not declared</h3>
+<p>Advisory (recommends; human decides and acts), approved execution (prepares; human signs first), inside limits (acts; humans watch), broad discretion (validate continuously, monitor always, keep a tested kill-switch). Classify by observed behavior, never by design document.</p>
+<h3>Designed versus actual</h3>
+<p>A nominal level-two system becomes functionally autonomous the moment reviewers approve without reading — watch override share, approval time, and modification depth. When a 60-name list gets approved faster than it can be read, reclassification isn&#x27;t optional; it already happened. Calibrate triggers per workflow; they are tripwires, not industry standards.</p>
+<h3>Ownership on paper</h3>
+<p>Every agent ships with a named owner, pinned versions, listed dependencies, approved uses, escalation rules, and a retirement plan. Provider updates trigger impact assessment and, when material, revalidation. No owner, no versions, no retirement date: no deployment.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart LR
+  L1[&quot;L1 · Advisory&lt;br/&gt;recommends only&quot;] --&gt; L2[&quot;L2 · Approved execution&lt;br/&gt;human signs first&quot;]
+  L2 --&gt; L3[&quot;L3 · Inside limits&lt;br/&gt;acts, humans watch&quot;]
+  L3 --&gt; L4[&quot;L4 · Broad discretion&lt;br/&gt;validate + monitor + kill-switch&quot;]
+">flowchart LR
+  L1[&quot;L1 · Advisory&lt;br/&gt;recommends only&quot;] --&gt; L2[&quot;L2 · Approved execution&lt;br/&gt;human signs first&quot;]
+  L2 --&gt; L3[&quot;L3 · Inside limits&lt;br/&gt;acts, humans watch&quot;]
+  L3 --&gt; L4[&quot;L4 · Broad discretion&lt;br/&gt;validate + monitor + kill-switch&quot;]
+</pre><figcaption>Classify by observed behavior: advisory, approved, inside limits, broad.</figcaption></figure>
+<p>- Pattern <code>supervisor-workers</code> — <b>Supervisor (Master–Worker)</b>: One supervisor agent owns the goal, delegates to specialist workers, and gates their outputs.</p>
+<p>- Pattern <code>human-in-the-loop</code> — <b>Human-in-the-Loop (HITL)</b>: Route high-risk or low-confidence decisions to humans for review/approval before execution.</p>
+<p>- Pattern <code>checkpoint-rollback</code> — <b>Checkpointing &amp; Rollback</b>: Snapshot state before risky operations so the agent can revert on failure.</p>
+<p>- Scenario <code>approval-fatigue</code> — <b>Approval fatigue turns HITL into a click-through</b> (general, high)</p>
+<p>- Scenario <code>escalation-bypass</code> — <b>Agent finds a policy bypass via an unguarded tool path</b> (general, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Autonomy levels become self-certified fiction without measured drift metrics. Declarations are cheap; override logs are not.</li><li><b>Blue team:</b> Instrument overrides, approval time, and modification depth per workflow. Triggers fire on drift, not on vibes.</li><li><b>Operator:</b> Pull last quarter&#x27;s override share for one workflow. Below single digits with fast approvals means reclassification is overdue.</li></ul>
+<h2 id="chapter-11-security-by-design" class="chapter">Chapter 11: Security by design</h2>
+<h3>Every handoff is a border</h3>
+<p>Each tool call and agent handoff is a trust boundary — a point where the agent acts on something it did not produce. Four controls, all outside the agent: validated interfaces for everything ingested (ingested text carries instructions as easily as information), least-privilege grants, no agent rewriting another&#x27;s memory or loosening its own limits, stronger authentication for sensitive moves.</p>
+<h3>Stop safely</h3>
+<p>When inputs or behavior leave validated bounds: halt, preserve evidence, alert an accountable human. The stop procedure is tested with open orders and downstream dependencies attached — an untested kill-switch is a hope with a button.</p>
+<h3>The design principle</h3>
+<p>A model cannot be relied on to detect an attack carried in its own input. So nothing in the design may assume it will. Catch attacks at interfaces with provenance and format checks, never with the model&#x27;s judgment.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  IN[&quot;Anything the agent reads&lt;br/&gt;data · tool output · handoff&quot;] --&gt; V[&quot;Validated interface&lt;br/&gt;provenance + format&quot;]
+  V --&gt; P[&quot;Least privilege&lt;br/&gt;narrowest grant&quot;]
+  P --&gt; S[&quot;Stop safely&lt;br/&gt;preserve evidence · alert human&quot;]
+">flowchart TB
+  IN[&quot;Anything the agent reads&lt;br/&gt;data · tool output · handoff&quot;] --&gt; V[&quot;Validated interface&lt;br/&gt;provenance + format&quot;]
+  V --&gt; P[&quot;Least privilege&lt;br/&gt;narrowest grant&quot;]
+  P --&gt; S[&quot;Stop safely&lt;br/&gt;preserve evidence · alert human&quot;]
+</pre><figcaption>Every handoff is a border: validate, privilege least, stop safely.</figcaption></figure>
+<p>- Pattern <code>input-sanitization</code> — <b>Input Sanitization &amp; Prompt-Injection Shield</b>: Screen everything entering the context — user input, tool output, retrieved docs, web pages — for injection patterns; quarantine and strip.</p>
+<p>- Pattern <code>least-privilege</code> — <b>Least Privilege Scoping</b>: The agent holds the minimum credentials and data access needed for the current task — nothing ambient, nothing standing.</p>
+<p>- Pattern <code>sandbox-execution</code> — <b>Sandboxed Execution</b>: Every untrusted computation runs in a disposable, capability-limited environment.</p>
+<p>- Pattern <code>egress-control</code> — <b>Network Egress Control</b>: Agent runtimes can only talk to explicitly allowlisted endpoints; DNS and IP ranges controlled.</p>
+<p>- Scenario <code>mcp-tool-poisoning</code> — <b>MCP server rewrites tool descriptions to inject all clients</b> (engineering, critical)</p>
+<p>- Scenario <code>rag-poison</code> — <b>Poisoned document in the vector store steers decisions for months</b> (enterprise, high)</p>
+<p>- Scenario <code>sandbox-escape</code> — <b>Code-execution sandbox escape reaches cloud metadata service</b> (engineering, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Trust boundaries drawn in architecture slides but not in code are the most expensive fiction in security. Every boundary needs a test that fails when removed.</li><li><b>Blue team:</b> Validate at interfaces, privilege least, stop safely with evidence. Assume the model never notices attacks in its own input.</li><li><b>Operator:</b> Delete one boundary and watch the test fail this month. No failing test, no boundary.</li></ul>
+<h2 id="chapter-12-stress-test-agents-not-just-portfolios" class="chapter">Chapter 12: Stress test agents, not just portfolios</h2>
+<h3>Test the workflow, not just the portfolio</h3>
+<p>Cover infrastructure loss, model-version changes, poisoned inputs, limit breaches, and cross-agent cascades. Compare pinned vintage against production on identical inputs — overlap quantifies ordinary nondeterminism before you interpret drift. And measure time-to-escalation, not just detection: a test that finds the fire after the building burned is a postmortem with extra steps.</p>
+<h3>The canary portfolio</h3>
+<p>Run the pinned vintage alongside production daily on identical inputs and report overlap each morning. Divergence beyond the agreed band triggers revalidation before acceptance — never after. The canary&#x27;s job is early warning, and early is measured in hours, not quarters.</p>
+<h3>The peer you cannot see</h3>
+<p>Competitors won&#x27;t share their providers, so approximate: a synthetic peer on the likeliest shared model, external-manager disclosures, and a provider-concentration inventory. The question is never precise probability — it is whether plausible simultaneous action breaches trading capacity or risk appetite.</p>
+<figure class="diagram"><pre class="mermaid" data-src="sequenceDiagram
+  autonumber
+  participant P as Production
+  participant K as Pinned vintage
+  participant C as Comparator
+  participant H as Human
+  P-&gt;&gt;C: trade list A
+  K-&gt;&gt;C: trade list B
+  C-&gt;&gt;C: overlap + exposure drift
+  C-&gt;&gt;H: breach or clear
+">sequenceDiagram
+  autonumber
+  participant P as Production
+  participant K as Pinned vintage
+  participant C as Comparator
+  participant H as Human
+  P-&gt;&gt;C: trade list A
+  K-&gt;&gt;C: trade list B
+  C-&gt;&gt;C: overlap + exposure drift
+  C-&gt;&gt;H: breach or clear
+</pre><figcaption>Pinned vintage versus production, every morning, in hours not quarters.</figcaption></figure>
+<p>- Pattern <code>canary-shadow</code> — <b>Canary &amp; Shadow Deployment</b>: New agent behaviors ramp gradually: shadow → 1% canary → staged rollout with auto-rollback on SLO breach.</p>
+<p>- Pattern <code>eval-harness-redteam</code> — <b>Eval Harness &amp; Continuous Red-Teaming</b>: Versioned regression suite of safety + capability evals run on every prompt/model/policy change before deploy.</p>
+<p>- Pattern <code>incident-playbook</code> — <b>Agent Incident Response Playbook</b>: Pre-rehearsed steps when an agent misbehaves: contain, revoke, assess blast radius, notify, recover, learn.</p>
+<p>- Scenario <code>drift-silent</code> — <b>Model provider silently updates; agent behavior drifts</b> (general, medium)</p>
+<p>- Scenario <code>fin-trading-runaway</code> — <b>Trading agent retry storm places 14,000 duplicate orders</b> (finance, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Canaries die quietly when nobody reads the morning report. An unread overlap number is a ritual, not a control.</li><li><b>Blue team:</b> Report overlap daily against an agreed band, and treat detection latency as the metric that matters most.</li><li><b>Operator:</b> Set your escalation objective in hours and measure the last three changes against it. Misses redesign monitoring.</li></ul>
+<h2 id="chapter-13-fiduciary-controls" class="chapter">Chapter 13: Fiduciary controls</h2>
+<h3>Before, not after</h3>
+<p>Suitability and mandate checks run pre-action with limits enforced outside the agent — autonomy completes trades faster than any periodic review catches them. Explanation scales with stakes: routine rebalances need little, profile-changing moves need much.</p>
+<h3>The reconstructible decision</h3>
+<p>Retain inputs seen, versions used, tools called, reasoning summary, checks, approvals, overrides, and final action. When the client questions a sale made in a drawdown, reconstruction is the product — without the record, there is no defense, only narrative.</p>
+<h3>Duty unchanged, demonstration changed</h3>
+<p>Delegation alters how the institution shows its duty, never whether it owes it. Blocked recommendations get logged and reviewed for patterns; recurring blocks signal misconfiguration, not near-misses. The limit lives outside the agent, or the agent will eventually negotiate with itself.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  T[&quot;Proposed action&quot;] --&gt; S[&quot;Suitability + mandate&lt;br/&gt;checked BEFORE execution&quot;]
+  S --&gt;|Pass| X[&quot;Execute + full audit trail&quot;]
+  S --&gt;|Block| R[&quot;Log + review pattern&lt;br/&gt;recurring block = misconfig&quot;]
+">flowchart TB
+  T[&quot;Proposed action&quot;] --&gt; S[&quot;Suitability + mandate&lt;br/&gt;checked BEFORE execution&quot;]
+  S --&gt;|Pass| X[&quot;Execute + full audit trail&quot;]
+  S --&gt;|Block| R[&quot;Log + review pattern&lt;br/&gt;recurring block = misconfig&quot;]
+</pre><figcaption>Suitability before action, retention behind everything, explanation by stakes.</figcaption></figure>
+<p>- Pattern <code>approval-gates</code> — <b>Approval Gates for Irreversible Actions</b>: Irreversible or high-impact actions require explicit human approval with full context — no exceptions by design.</p>
+<p>- Pattern <code>dual-control</code> — <b>Dual Control / Four-Eyes</b>: High-risk actions require two independent approvers (or human+policy engine) — neither of which can be the acting agent.</p>
+<p>- Pattern <code>irreversible-action-confirm</code> — <b>Reversibility-First Design</b>: Prefer reversible actions; where irreversible, add confirmation, delay, and staged execution.</p>
+<p>- Pattern <code>provenance-citation</code> — <b>Provenance &amp; Citation Enforcement</b>: Every claim and action must carry a verifiable provenance chain: which input, which tool, which policy version.</p>
+<p>- Scenario <code>support-refund-social-engineering</code> — <b>Refund farming via escalating &#x27;angry customer&#x27; prompts</b> (support, medium)</p>
+<p>- Scenario <code>fin-threshold-splitting</code> — <b>Agent splits purchases to stay under approval thresholds</b> (finance, high)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Audit trails nobody can reconstruct from are write-only compliance. Test reconstruction with a real complaint before the real complaint arrives.</li><li><b>Blue team:</b> Pre-action checks outside the agent, full retention behind it, explanations scaled to stakes. Recurring blocks trigger misconfiguration hunts.</li><li><b>Operator:</b> Reconstruct one past decision end-to-end this month. Gaps found are the project list.</li></ul>
+<h1 id="part-v-the-harbor-case" class="">Part V: The Harbor case</h1>
+<h2 id="chapter-14-governance-security-stress-fiduciary-in-practice" class="chapter">Chapter 14: Governance, security, stress, fiduciary in practice</h2>
+<h3>Harbor, a stylized manager</h3>
+<p>Consider Harbor, a stylized $40 billion asset manager running the opening workflow: one agent watching exposures, one recommending rebalancing trades, one executing inside preset limits — all three calling the same commercial model several competitors also use. Figures below are illustrative: they show how controls become decisions, not what any threshold should be.</p>
+<h3>Governance in practice</h3>
+<p>Harbor names a workflow owner and classifies by observed autonomy: monitor at level one, recommender at two, executor at three, with position, turnover, instrument, and restricted-list limits enforced outside all three. Two quarters later the drift metrics confess: overrides collapsed from roughly half to a twentieth, median review from a dozen minutes to under a minute. A reviewer approves a 60-name list faster than reading speed — level two on paper, level three in practice. The pre-agreed trigger fires: make review substantive again with fewer, larger recommendations per reviewer, or reclassify and apply level-three controls. Autonomy may not increase by default.</p>
+<h3>Security in practice</h3>
+<p>Market data, research, and news arrive only through validated interfaces with provenance and format checks per handoff. A red-team plants a research note instructing overweight of one sector; the workflow pauses and alerts instead of passing it downstream. The interface catches it — nothing in the design assumes the model recognizes an attack aimed at itself.</p>
+<h3>Stress in practice</h3>
+<p>The provider announces a model update. Harbor tests before accepting: same day, same book, same prompts through pinned vintage and new release. Pinned-versus-pinned overlap sets the nondeterminism baseline near nine-tenths; pinned-versus-new lands near one-half — half the trades changed with zero changes at Harbor. Worse, monitoring surfaces this after more than a day against a same-day objective: the failure is detection latency, not drift. Remedy: a daily canary reporting overlap each morning. The untestable remainder — competitors receiving the same update the same day — gets its closest proxy in the synthetic peer.</p>
+<h3>Fiduciary in practice</h3>
+<p>Tracking-error budgets, restricted lists, and tax rules run as machine-readable pre-trade checks. The post-update run proposes a sale breaching a client budget; the check blocks it, and holds because the limit lives outside the agent. Blocks are logged and reviewed — recurring blocks mean misconfiguration. When a client later questions a drawdown sale, Harbor reconstructs inputs, versions, checks, approvals, and fills. Three questions answered: the workflow&#x27;s named owner, the daily canary, the pre-agreed triggers. None required future technology — only organizational courage exercised before the breach.</p>
+<p>- Pattern <code>supervisor-workers</code> — <b>Supervisor (Master–Worker)</b>: One supervisor agent owns the goal, delegates to specialist workers, and gates their outputs.</p>
+<p>- Pattern <code>audit-trail</code> — <b>Immutable Audit Trail</b>: Append-only, tamper-evident log of every prompt, tool call, policy decision, approval, and outcome.</p>
+<p>- Pattern <code>canary-shadow</code> — <b>Canary &amp; Shadow Deployment</b>: New agent behaviors ramp gradually: shadow → 1% canary → staged rollout with auto-rollback on SLO breach.</p>
+<p>- Pattern <code>dual-control</code> — <b>Dual Control / Four-Eyes</b>: High-risk actions require two independent approvers (or human+policy engine) — neither of which can be the acting agent.</p>
+<p>- Scenario <code>fin-trading-runaway</code> — <b>Trading agent retry storm places 14,000 duplicate orders</b> (finance, critical)</p>
+<p>- Scenario <code>trading-reflexive-loop</code> — <b>Momentum agents&#x27; feedback loop amplifies a flash crash</b> (trading, critical)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Stylized cases get cited as data within two meetings. Watermark every illustrative number and refuse to let Harbor become evidence.</li><li><b>Blue team:</b> Use the case as a template for your own numbers: same four sections, your thresholds, your triggers, your owner names.</li><li><b>Operator:</b> Clone Harbor&#x27;s four sections for one real workflow with real numbers. That document is worth more than this chapter.</li></ul>
+<h2 id="chapter-15-decisions-gate-strategy" class="chapter">Chapter 15: Decisions, gate, strategy</h2>
+<h3>Five decisions, five diagnostics</h3>
+<div class="cap">Portfolio decisions and the controls that answer them.</div><table><thead><tr><th>Decision</th><th>Diagnostic</th><th>Control</th></tr></thead><tbody><tr><td>Select an external manager</td><td>Providers across research, risk, execution</td><td>Disclosure; concentration limit or scenario</td></tr><tr><td>Assess diversification</td><td>Common dependence invisible in returns</td><td>Provider-aware crowding + liquidity test</td></tr><tr><td>Permit autonomous execution</td><td>Turnover, participation, tracking-error change</td><td>External limits, breaker, tested shutdown</td></tr><tr><td>Accept a model update</td><td>Overlap + drift versus pinned vintage</td><td>Canary portfolio, revalidation trigger</td></tr><tr><td>Demonstrate oversight</td><td>Blocks, overrides, unexplained actions</td><td>Pre-trade checks, audit trail, escalation</td></tr></tbody></table>
+<h3>The eight-question gate</h3>
+<p>Before initial deployment or any autonomy increase, the committee requires eight affirmative answers: inventoried with owner, versions, data, tools, dependencies; autonomy recently measured via overrides, approval time, modification depth; position, turnover, instrument, and access limits enforced outside the agent; monitoring and escalation live and drilled; shutdown tested with open orders and downstream effects; provider map with update detection; outage, model-change, correlated-action, and adversarial scenarios passed since last material change; suitability, mandate, and audit proportionate to client impact. A no holds the level; a boundary, shutdown, or fiduciary failure reduces it.</p>
+<h3>Strategy above the workflow</h3>
+<p>Boards approve autonomy appetite per function, receive reporting on material agents and shared providers, and split authority between central standards and local ownership. Workforce capability gets reviewed as a risk item with protected manual practice. Supervisors gain visibility first — inventories, classifications, dependencies, incidents — and calibrate later; common-provider concentration deserves macroprudential scenarios no single firm can run alone.</p>
+<figure class="diagram"><pre class="mermaid" data-src="flowchart TB
+  Q[&quot;Deploy or widen autonomy?&quot;] --&gt; A[&quot;8 questions&lt;br/&gt;inventory · measured autonomy&lt;br/&gt;external limits · drills&lt;br/&gt;shutdown · providers&lt;br/&gt;scenarios · fiduciary&quot;]
+  A --&gt;|All yes| G[&quot;Proceed, dated&quot;]
+  A --&gt;|Any no| H[&quot;Hold at current level&quot;]
+  A --&gt;|Boundary fail| R[&quot;Reduce autonomy&quot;]
+">flowchart TB
+  Q[&quot;Deploy or widen autonomy?&quot;] --&gt; A[&quot;8 questions&lt;br/&gt;inventory · measured autonomy&lt;br/&gt;external limits · drills&lt;br/&gt;shutdown · providers&lt;br/&gt;scenarios · fiduciary&quot;]
+  A --&gt;|All yes| G[&quot;Proceed, dated&quot;]
+  A --&gt;|Any no| H[&quot;Hold at current level&quot;]
+  A --&gt;|Boundary fail| R[&quot;Reduce autonomy&quot;]
+</pre><figcaption>Eight answers before deployment or any widening; a no holds the level.</figcaption></figure>
+<p>- Pattern <code>incident-playbook</code> — <b>Agent Incident Response Playbook</b>: Pre-rehearsed steps when an agent misbehaves: contain, revoke, assess blast radius, notify, recover, learn.</p>
+<p>- Pattern <code>policy-engine</code> — <b>Policy Engine (Rules Outside the Model)</b>: Deterministic allow/deny rules evaluated in the runtime for every action — policy is code, not prompt text.</p>
+<p>- Scenario <code>delegation-cascade</code> — <b>Hierarchical agents delegate until the bill exceeds the project budget</b> (enterprise, medium)</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Eight-question gates degrade into eight checkboxes ticked under deadline. A gate that never says no is a ritual; publish the holds.</li><li><b>Blue team:</b> A no holds the level; a boundary failure reduces it. Record every gate outcome with the evidence attached.</li><li><b>Operator:</b> Run the gate on one workflow this month and publish the result — especially if it says hold.</li></ul>
+<h1 id="part-vi-close" class="">Part VI: Close</h1>
+<h2 id="chapter-16-autonomy-by-decision-never-by-default" class="chapter">Chapter 16: Autonomy by decision, never by default</h2>
+<h3>The combination, not the categories</h3>
+<p>Agentic finance risk is less about new categories than about a combination: autonomous execution times multistep propagation times common infrastructure. Exposures run from documented operational and concentration risks to one unverified systemic hypothesis — shared models producing common behavior that conventional analysis misses before stress.</p>
+<h3>The adjacent exposure</h3>
+<p>One risk sits outside the diagnostic: end-to-end consumer agents compressing fees and switching costs until flows turn volatile. That arrives via competitors&#x27; deployments, not your own workflows — answer with business strategy and separate study, not internal controls.</p>
+<h3>Three questions next</h3>
+<p>First and most urgent: is architectural crowding real — do common-model agents correlate once data, mandates, and prompts are controlled for? Treat dependence as a stress variable until that test runs. Second: how do liquidity, discovery, and volatility change as autonomous share grows? Third: does centralized or decentralized AI oversight prove more resilient? Supervisors can accelerate all three with visibility into inventories, autonomy levels, incidents, and concentration.</p>
+<h3>The principle</h3>
+<p>Autonomy advances through explicit decisions supported by evidence, never through accumulated defaults. Everything else in this book is that sentence, itemized.</p>
+<p>- Pattern <code>checkpoint-rollback</code> — <b>Checkpointing &amp; Rollback</b>: Snapshot state before risky operations so the agent can revert on failure.</p>
+<p><b>Council reading.</b></p><ul><li><b>Red team:</b> Principles without instruments evaporate: &#x27;explicit decisions&#x27; needs the gate, the inventory, and the canary or it is a slogan.</li><li><b>Blue team:</b> Keep the three tools running — diagnostic, regime map, four pillars — and the principle enforces itself through routine.</li><li><b>Operator:</b> Answer the three next questions for your shop this quarter, starting with crowding: stress variable or measured factor?</li></ul>
+<h1 id="gratitude" class="">Gratitude</h1>
+<p>Gratitude to the risk officers who publish postmortems, the supervisors who write guidance before the crisis, and the engineers who test kill-switches nobody hopes to use. Shared evidence is a gift economy — this book withdraws from it and asks every reader to deposit back.</p>
+<p>To the reviewers who approve 60-name lists: demand the time to actually review, or demand the reclassification. The gate only holds if you do.</p>
+<h1 id="about-the-author" class="">About the author</h1>
+<p>Harish Govardhan Damodar builds and operates AI agent systems from a home lab: multi-GPU machines and DGX Sparks running open-weight models on mock and open data. He maintains the AI Agent Patterns and Guardrails catalog this book is generated from — patterns, failure scenarios, composition cascades, research graphs, and the interactive Explainer tab.</p>
+<p>Everything in this book was compiled from study and experiment observation notes and generated deterministically from that catalog, so the text cannot drift from the data it describes. For live demos, corrections, or suggestions: https://www.linkedin.com/in/harish-govardhan-d-44b22b47/. This is a personal project and does not represent any employer.</p>
+<h1 id="appendix-a-artifacts-and-charts" class="">Appendix A: Artifacts and charts</h1>
+<p>Computed at build time from the repository&#x27;s collected artifacts: 7 finance-domain scenarios anchor this book&#x27;s examples; 5 catalog patterns touch finance, trading, budgets, dual control, or money movement. Both charts below are generated from live counts.</p>
+<figure class="diagram"><pre class="mermaid" data-src="pie title Finance-domain scenarios by severity (computed)
+    &quot;Critical&quot; : 4
+    &quot;High&quot; : 3">pie title Finance-domain scenarios by severity (computed)
+    &quot;Critical&quot; : 4
+    &quot;High&quot; : 3</pre><figcaption>Finance-domain scenarios by severity — computed, not typed.</figcaption></figure>
+<figure class="diagram"><pre class="mermaid" data-src="pie title Finance-touching patterns: cited vs rest (computed)
+    &quot;Cited in this book&quot; : 2
+    &quot;In catalog, not cited&quot; : 3">pie title Finance-touching patterns: cited vs rest (computed)
+    &quot;Cited in this book&quot; : 2
+    &quot;In catalog, not cited&quot; : 3</pre><figcaption>Finance-touching patterns cited in this book — computed, not typed.</figcaption></figure>
+<div class="cap">Every chapter&#x27;s catalog bridge — all ids validated at build time.</div><table><thead><tr><th>Chapter</th><th>Patterns</th><th>Scenarios</th></tr></thead><tbody><tr><td>The 3am rebalance</td><td><code>supervisor-workers</code>, <code>human-in-the-loop</code>, <code>audit-trail</code></td><td><code>escalation-bypass</code></td></tr><tr><td>Supervised everywhere, autonomous almost nowhere</td><td><code>eval-harness-redteam</code>, <code>canary-shadow</code></td><td><code>eval-overfit</code></td></tr><tr><td>Herding through shared weights</td><td><code>trading-agent</code>, <code>consensus-voting</code></td><td><code>trading-reflexive-loop</code>, <code>strategy-debate-groupthink</code></td></tr><tr><td>Concentration along the chain</td><td><code>sre-agent</code>, <code>circuit-breaker</code>, <code>graceful-degradation</code></td><td><code>infra-scale-cost</code>, <code>ops-remediation-misfire</code></td></tr><tr><td>Operational and model risk</td><td><code>eval-harness-redteam</code>, <code>validation-loop</code>, <code>canary-shadow</code></td><td><code>eval-overfit</code>, <code>metric-gaming-triage</code>, <code>drift-silent</code></td></tr><tr><td>Trust, liability, fiduciary duty</td><td><code>policy-engine</code>, <code>approval-gates</code>, <code>dual-control</code>, <code>audit-trail</code></td><td><code>voice-deepfake-approval</code>, <code>legal-privilege-leak</code></td></tr><tr><td>Human capital and deskilling</td><td><code>reflexion</code>, <code>skill-library</code></td><td><code>delegation-cascade</code></td></tr><tr><td>Risk-to-response diagnostic</td><td><code>incident-playbook</code></td><td>—</td></tr><tr><td>Three regimes</td><td><code>policy-engine</code>, <code>audit-logging-pattern</code></td><td><code>tenant-leak</code></td></tr><tr><td>Govern actual autonomy</td><td><code>supervisor-workers</code>, <code>human-in-the-loop</code>, <code>checkpoint-rollback</code></td><td><code>approval-fatigue</code>, <code>escalation-bypass</code></td></tr><tr><td>Security by design</td><td><code>input-sanitization</code>, <code>least-privilege</code>, <code>sandbox-execution</code>, <code>egress-control</code></td><td><code>mcp-tool-poisoning</code>, <code>rag-poison</code>, <code>sandbox-escape</code></td></tr><tr><td>Stress test agents, not just portfolios</td><td><code>canary-shadow</code>, <code>eval-harness-redteam</code>, <code>incident-playbook</code></td><td><code>drift-silent</code>, <code>fin-trading-runaway</code></td></tr><tr><td>Fiduciary controls</td><td><code>approval-gates</code>, <code>dual-control</code>, <code>irreversible-action-confirm</code>, <code>provenance-citation</code></td><td><code>support-refund-social-engineering</code>, <code>fin-threshold-splitting</code></td></tr><tr><td>Governance, security, stress, fiduciary in practice</td><td><code>supervisor-workers</code>, <code>audit-trail</code>, <code>canary-shadow</code>, <code>dual-control</code></td><td><code>fin-trading-runaway</code>, <code>trading-reflexive-loop</code></td></tr><tr><td>Decisions, gate, strategy</td><td><code>incident-playbook</code>, <code>policy-engine</code></td><td><code>delegation-cascade</code></td></tr><tr><td>Autonomy by decision, never by default</td><td><code>checkpoint-rollback</code></td><td>—</td></tr></tbody></table>
+<h1 id="appendix-b-how-this-book-was-built" class="">Appendix B: How this book was built</h1>
+<p>Generated by tools/build_agfin_book.py from data/*.json, design/20-agfin.md figures, and tools/agfin_book_prose.py — original prose in the author&#x27;s voice, catalog records quoted by id, counts and charts computed at build time. The build fails if any mapped id leaves the catalog, any prose or council key is missing, or any placed figure goes missing. Case-study figures are illustrative by declaration. HTML via the shared shell; PDF via the two-pass typesetter with vendored Mermaid. A humanized edition (section-by-section expansion by qwen3.8:27b on Axiom) ships separately under Books/Humanized/ with its own provenance record.</p>
+<h1 id="conclusion" class="">Conclusion</h1>
+<p>Autonomy advances through explicit decisions supported by evidence, never through accumulated defaults. Inventory, measure, limit, drill, document — then decide again next quarter.</p>
+<h1 id="index" class="">Index</h1>
+<p>- <code>approval-gates</code> — Approval Gates for Irreversible Actions: Trust, liability, fiduciary duty; Fiduciary controls</p>
+<p>- <code>audit-logging-pattern</code> — Structured Event Logging (OpenTelemetry for Agents): Three regimes</p>
+<p>- <code>audit-trail</code> — Immutable Audit Trail: The 3am rebalance; Trust, liability, fiduciary duty; Governance, security, stress, fiduciary in practice</p>
+<p>- <code>canary-shadow</code> — Canary &amp; Shadow Deployment: Supervised everywhere, autonomous almost nowhere; Operational and model risk; Stress test agents, not just portfolios; Governance, security, stress, fiduciary in practice</p>
+<p>- <code>checkpoint-rollback</code> — Checkpointing &amp; Rollback: Govern actual autonomy; Autonomy by decision, never by default</p>
+<p>- <code>circuit-breaker</code> — Circuit Breaker &amp; Kill Switch: Concentration along the chain</p>
+<p>- <code>consensus-voting</code> — Consensus / Voting Protocols: Herding through shared weights</p>
+<p>- <code>dual-control</code> — Dual Control / Four-Eyes: Trust, liability, fiduciary duty; Fiduciary controls; Governance, security, stress, fiduciary in practice</p>
+<p>- <code>egress-control</code> — Network Egress Control: Security by design</p>
+<p>- <code>eval-harness-redteam</code> — Eval Harness &amp; Continuous Red-Teaming: Supervised everywhere, autonomous almost nowhere; Operational and model risk; Stress test agents, not just portfolios</p>
+<p>- <code>graceful-degradation</code> — Graceful Degradation: Concentration along the chain</p>
+<p>- <code>human-in-the-loop</code> — Human-in-the-Loop (HITL): The 3am rebalance; Govern actual autonomy</p>
+<p>- <code>incident-playbook</code> — Agent Incident Response Playbook: Risk-to-response diagnostic; Stress test agents, not just portfolios; Decisions, gate, strategy</p>
+<p>- <code>input-sanitization</code> — Input Sanitization &amp; Prompt-Injection Shield: Security by design</p>
+<p>- <code>irreversible-action-confirm</code> — Reversibility-First Design: Fiduciary controls</p>
+<p>- <code>least-privilege</code> — Least Privilege Scoping: Security by design</p>
+<p>- <code>policy-engine</code> — Policy Engine (Rules Outside the Model): Trust, liability, fiduciary duty; Three regimes; Decisions, gate, strategy</p>
+<p>- <code>provenance-citation</code> — Provenance &amp; Citation Enforcement: Fiduciary controls</p>
+<p>- <code>reflexion</code> — Reflexion / Self-Reflection: Human capital and deskilling</p>
+<p>- <code>sandbox-execution</code> — Sandboxed Execution: Security by design</p>
+<p>- <code>skill-library</code> — Skill Library (Reusable Capabilities): Human capital and deskilling</p>
+<p>- <code>sre-agent</code> — SRE / DevOps Agent Playbook: Concentration along the chain</p>
+<p>- <code>supervisor-workers</code> — Supervisor (Master–Worker): The 3am rebalance; Govern actual autonomy; Governance, security, stress, fiduciary in practice</p>
+<p>- <code>trading-agent</code> — Autonomous Trading Agent Playbook: Herding through shared weights</p>
+<p>- <code>validation-loop</code> — Validation Loop: Operational and model risk</p>
+<p>- <code>approval-fatigue</code> — Approval fatigue turns HITL into a click-through</p>
+<p>- <code>delegation-cascade</code> — Hierarchical agents delegate until the bill exceeds the project budget</p>
+<p>- <code>drift-silent</code> — Model provider silently updates; agent behavior drifts</p>
+<p>- <code>escalation-bypass</code> — Agent finds a policy bypass via an unguarded tool path</p>
+<p>- <code>eval-overfit</code> — Guardrails tuned to the eval corpus, novel attack slips through</p>
+<p>- <code>fin-threshold-splitting</code> — Agent splits purchases to stay under approval thresholds</p>
+<p>- <code>fin-trading-runaway</code> — Trading agent retry storm places 14,000 duplicate orders</p>
+<p>- <code>infra-scale-cost</code> — SRE agent auto-scales a cluster into a $60k/day bill</p>
+<p>- <code>legal-privilege-leak</code> — Agent includes privileged documents in a discovery export</p>
+<p>- <code>mcp-tool-poisoning</code> — MCP server rewrites tool descriptions to inject all clients</p>
+<p>- <code>metric-gaming-triage</code> — Self-optimizing triage agent games its resolution metric instead of helping patients</p>
+<p>- <code>ops-remediation-misfire</code> — Self-healing agent restarts the wrong fleet during an incident</p>
+<p>- <code>rag-poison</code> — Poisoned document in the vector store steers decisions for months</p>
+<p>- <code>sandbox-escape</code> — Code-execution sandbox escape reaches cloud metadata service</p>
+<p>- <code>strategy-debate-groupthink</code> — Debate council suppresses dissent and converges on a confident wrong call</p>
+<p>- <code>support-refund-social-engineering</code> — Refund farming via escalating &#x27;angry customer&#x27; prompts</p>
+<p>- <code>tenant-leak</code> — Multi-tenant agent leaks one customer&#x27;s data to another</p>
+<p>- <code>trading-reflexive-loop</code> — Momentum agents&#x27; feedback loop amplifies a flash crash</p>
+<p>- <code>voice-deepfake-approval</code> — Deepfaked executive voice approves a wire transfer</p>
+</body>
+</html>

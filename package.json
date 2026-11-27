@@ -22,6 +22,7 @@
     "book:alwayson": "python3 tools/build_alwayson_book.py",
     "book:lul": "python3 tools/build_lul_book.py",
     "book:osa": "python3 tools/build_osa_book.py",
+    "book:agfin": "python3 tools/build_agfin_book.py",
     "book:openshell": "python3 tools/build_openshell_book.py",
     "book:workflows": "python3 tools/build_workflows_book.py",
     "book:slides": "python3 tools/build_slides.py",

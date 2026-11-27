@@ -1,0 +1,13 @@
+{
+  "edition": "Books/Humanized/AGENTIC-FINANCE-FINEX.md",
+  "source": "Books/Humanized/AGENTIC-FINANCE.md",
+  "source_sha256": "bd54c98b57a6530dc76bbc521f1f6066c40629744c22d9390e8aa5bdfdc35528",
+  "output_sha256": "756a029c2175c48d2b0d18cdb5385861084625650d8c88a32918195ba595b8e1",
+  "generator": "tools/agfin_finex.py (deterministic clone-and-enrich; source never modified)",
+  "model": null,
+  "method": "mechanical insertion of authored finance boxes (16 chapters) and scenario vignettes (25 cited pairs); truncated index tail completed with one sentence in matching format",
+  "sections": "insertions authored with the book; expanded body unreviewed (see AGENTIC-FINANCE.provenance.json)",
+  "reviewers": [],
+  "generated_at": "2026-11-27",
+  "note": "Clone of the humanized edition; originals byte-identical. Inserted text carries no MathJax $ markers and no fences. No independent review has been recorded."
+}

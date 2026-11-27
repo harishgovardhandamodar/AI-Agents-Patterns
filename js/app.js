@@ -25,6 +25,7 @@ const DESIGN_DOCS = [
   { id: "17-explainer", file: "design/17-explainer.md", title: "Explainer — LLM, Agent & Swarm Walkthroughs", group: "Dynamics", answers: "The toy transformer with live math, the ReAct loop demo and the three multi-agent topologies" },
   { id: "18-lul", file: "design/18-lul.md", title: "Learning, Unlearning, Relearning — Book Figures", group: "Generation", answers: "The LUL loop, task buckets, and 90-day plan figures the book places verbatim" },
   { id: "19-osa", file: "design/19-osa.md", title: "Staying Ahead with AI Agents — Book Figures", group: "Generation", answers: "Twelve concept figures plus two computed charts the book places verbatim" },
+  { id: "20-agfin", file: "design/20-agfin.md", title: "Agentic Finance — Book Figures", group: "Generation", answers: "Rebalance, herding, cascade, drift, and gate figures the book places verbatim" },
 ];
 
 /* ---------------- theme ---------------- */
