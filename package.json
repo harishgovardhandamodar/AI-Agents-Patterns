@@ -20,6 +20,7 @@
     "book:self": "python3 tools/build_sl_book.py",
     "book:field": "python3 tools/build_field_book.py",
     "book:alwayson": "python3 tools/build_alwayson_book.py",
+    "book:lul": "python3 tools/build_lul_book.py",
     "book:openshell": "python3 tools/build_openshell_book.py",
     "book:workflows": "python3 tools/build_workflows_book.py",
     "book:slides": "python3 tools/build_slides.py",

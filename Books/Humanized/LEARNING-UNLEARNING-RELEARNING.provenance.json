@@ -1,0 +1,15 @@
+{
+  "edition": "Books/Humanized/LEARNING-UNLEARNING-RELEARNING.md",
+  "source": "book/LEARNING-UNLEARNING-RELEARNING.md",
+  "source_sha256": "05e96706721091bd578b730b5a9f731fa99cbf2da608189a8c1c47fefec0e5eb",
+  "generator": "tools/expand_humanized.py (section-by-section model expansion)",
+  "model": "qwen3.8:27b via Ollama on axiom (100.101.3.115:11434)",
+  "temperature": 0.7,
+  "seed": null,
+  "prompt_version": "2026-10-28.2-annotate-first",
+  "method": "model expansion with automated gate",
+  "sections": "unreviewed",
+  "reviewers": [],
+  "generated_at": "2026-11-27",
+  "note": "37/37 chunks accepted by length+marker gate (one auto-retry on chunk 4, recovered); no independent human review of output. No independent review has been recorded."
+}
