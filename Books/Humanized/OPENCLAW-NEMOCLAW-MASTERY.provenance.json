@@ -1,0 +1,16 @@
+{
+  "edition": "Books/Humanized/OPENCLAW-NEMOCLAW-MASTERY.md",
+  "run_file": "Books/Humanized/runs/OPENCLAW-NEMOCLAW-MASTERY-20261109-181819.md",
+  "source": "book/OPENCLAW-NEMOCLAW-MASTERY.md",
+  "source_sha256": "see book/OPENCLAW-NEMOCLAW-MASTERY.md at promotion time",
+  "generator": "tools/expand_measured.py + manual math remediation (stray $, \\begin{cases}, prose-currency escaping; see session notes)",
+  "model": "qwen3.8:27b via local Ollama (axiom unreachable at run time)",
+  "temperature": 0.7,
+  "seed": null,
+  "prompt_version": "2026-10-28.2-annotate-first",
+  "method": "model expansion with length+marker gate, then targeted math fixes verified by tools/qa_books.py (math gate passes; ID-traceability notes remain as documented for machine drafts)",
+  "sections": "unreviewed",
+  "reviewers": [],
+  "generated_at": "2026-11-10",
+  "note": "Machine-expanded draft with post-hoc math remediation. Worked examples that do not resolve in data/ or tools/ are illustrative fiction. No independent human has reviewed this output."
+}

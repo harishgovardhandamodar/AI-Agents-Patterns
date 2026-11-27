@@ -1,0 +1,16 @@
+{
+  "edition": "Books/Humanized/.axiom/AXIOM-OPENCLAW-NEMOCLAW-MASTERY.md",
+  "run_file": "Books/Humanized/runs/OPENCLAW-NEMOCLAW-MASTERY-20261109-181819.md",
+  "source": "book/OPENCLAW-NEMOCLAW-MASTERY.md",
+  "source_sha256": "51abc4f1e75b630bb8c81977c85fe531e8de6f73409af0a13de1b1c8e4429412",
+  "generator": "tools/expand_measured.py",
+  "model": "qwen3.8:27b via local Ollama (http://127.0.0.1:11434), temp 0.7, no seed \u2014 axiom backend (100.101.3.115:11434) unreachable at run time, same model family as prior qwen3.8:latest-on-axiom expansions",
+  "temperature": 0.7,
+  "seed": null,
+  "prompt_version": "2026-10-28.2-annotate-first",
+  "method": "model expansion with length+marker gate",
+  "sections": "unreviewed",
+  "reviewers": [],
+  "generated_at": "2026-11-09",
+  "note": "Machine-expanded draft. Gate checks length plus Definition/Theorem/Proof markers only \u2014 not truth, not schema validity, not duplication. No independent review has been recorded."
+}
