@@ -17,6 +17,7 @@ Formatting rules (must follow exactly):
 - Mark blocks as **Definition n.**, **Theorem n.**, *Proof.* in markdown. End proofs with ∎.
 - Keep markdown structure and heading levels. Keep all mermaid diagrams exactly. Keep counsel-verification bullets and their verdicts.
 - Preserve every fact, number, unit, date, name and quotation from the original. Never invent empirical data, benchmarks, or citations. Output the section only, starting with its heading.
+- NEVER use `$` for currency or dollar amounts (write USD 8 million, never $8 million): `$...$` is reserved for mathematics, and a stray dollar sign opens a math span that corrupts rendering. Currency always in words/USD.
 EVIDENCE RULES (non-negotiable):
 - Annotate before you formalize. Every new claim must trace to the input
   section or be explicitly labelled illustrative ("for example", "say,",
