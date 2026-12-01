@@ -1,0 +1,53 @@
+{
+  "h2-003-one-desk-many-agents": {
+    "notes": "Start from the desk you know. Name each member and the human who holds the stop button. The shared interpretation layer — not the org chart — is where correlated behaviour begins."
+  },
+  "h2-004-four-topologies-four-control-centers": {
+    "notes": "Do not present topologies as a fashion menu. Ask which failure you can tolerate: a bad leader, a captured baton, a poisoned board, or a stacked vote. The answer picks the topology."
+  },
+  "h2-005-why-swarms-fail-as-systems": {
+    "notes": "Single-agent tests miss these failures entirely. Trace one message from a poisoned note to an executed order and show each place an identity check or schema gate could have stopped it."
+  },
+  "h2-006-alignment-is-an-engineering-property": {
+    "notes": "Alignment is not tone or a sentence in a system prompt. Demonstrate a metric that improved while the portfolio worsened, then ask which control would have caught the divergence."
+  },
+  "h2-008-the-threat-model-six-doors": {
+    "notes": "Most teams screen the user prompt. Walk the six doors and ask who owns each. The point is that an unowned door is an invitation, not an unknown."
+  },
+  "h2-009-memory-is-the-slow-poison": {
+    "notes": "Tell the library story: an anonymous book shelved as a reference keeps being recommended after the prankster leaves. Dwell time is the number a board will care about."
+  },
+  "h2-010-adversarial-finance-is-boring-and-expensive": {
+    "notes": "Use the chorus analogy: ten tellers on one call, each hearing a confident colleague, lose the pause a lone teller would have made. Two independent evidence paths restore the pause."
+  },
+  "h2-011-rogue-agents-five-signatures": {
+    "notes": "Stress that detection will sometimes be wrong. Design for that with a short, documented restore path. Blast radius cannot be undone; precision can improve later."
+  },
+  "h2-012-reflexive-markets-and-feedback-traps": {
+    "notes": "The feedback loop is a position nobody underwrote. When a loop is live, elegance is too slow — an external breaker with hard limits is the only opinion that matters at speed."
+  },
+  "h2-014-global-finance-one-swarm-four-clocks": {
+    "notes": "The runtime is the ship and compliance tags are manifests. Emphasize that accountability leaks during shift handoff, not during model inference."
+  },
+  "h2-015-isolation-is-a-topology-decision": {
+    "notes": "Ask the worst-case question: if all members turned hostile together, what could they reach? A shared service account collapses every zone into one."
+  },
+  "h2-016-quorum-with-dissent": {
+    "notes": "A quorum that cannot hear a credible no is a rubber stamp with a threshold. Show how independent retrieval and a prompt that omits the majority's conclusion change the vote."
+  },
+  "h2-017-breakers-live-outside-the-agent": {
+    "notes": "The guardrail analogy lands here: you do not improve road safety by asking the driver to be more careful in a stronger voice. A breaker has an owner, a version, and a test."
+  },
+  "h2-018-quarantine-is-a-state-machine": {
+    "notes": "Walk the state diagram slowly. Quarantine is not punishment — it is a controlled path from suspicion to evidence to a signed decision."
+  },
+  "h2-020-operating-model-roles-and-cadence": {
+    "notes": "Use the pit-crew analogy: fast teams do not skip checklists, they practise until the checklist is fast. Every level change is signed with evidence."
+  },
+  "h2-021-economics-of-a-swarm": {
+    "notes": "The taxi meter analogy: a passenger who checks only the final fare discovers the detour too late. Watch per-agent spend and tool-call rate while the car is moving."
+  },
+  "h2-022-the-alignment-gate-eight-questions": {
+    "notes": "Close with the pre-flight walk-around: not distrust of the machine, but respect for what changes between flights. Alignment is maintained, isolation tested, containment rehearsed."
+  }
+}

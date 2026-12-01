@@ -1,0 +1,39 @@
+{
+  "pptx": "Finance-Landscape.pptx",
+  "slides": 60,
+  "native_diagrams": 20,
+  "native_charts": 12,
+  "mermaid_batch": "design/22-finance-landscape.md",
+  "fig_ids": [
+    "fig-01-catalog-taxonomy",
+    "fig-02-finance-swarm-anatomy",
+    "fig-03-topologies",
+    "fig-04-message-borders",
+    "fig-05-systemic-failure-chain",
+    "fig-06-alignment-drift",
+    "fig-07-memory-poisoning",
+    "fig-08-rogue-signatures",
+    "fig-09-quarantine-state-machine",
+    "fig-10-quorum-dissent",
+    "fig-11-breaker-layers",
+    "fig-12-jurisdiction-clocks",
+    "fig-13-adversarial-finance-attack-chain",
+    "fig-14-cascade-propagation",
+    "fig-15-battle-bench-loop",
+    "fig-16-adversary-sweep",
+    "fig-17-model-comparison",
+    "fig-18-inspect-harness",
+    "fig-19-evidence-chain",
+    "fig-20-alignment-gate"
+  ],
+  "catalog": {
+    "patterns": 107,
+    "scenarios": 54,
+    "cascades": 191,
+    "traces": 55,
+    "domains": 26,
+    "failure_modes": 207
+  },
+  "notes_per_slide": 60,
+  "interactive": "map + part tabs + back-to-map hyperlinks"
+}

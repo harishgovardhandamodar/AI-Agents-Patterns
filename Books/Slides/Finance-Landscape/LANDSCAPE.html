@@ -1,0 +1,282 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Finance Agent Landscape — Mermaid Source Batch — slides</title><style>
+:root{--bg:#0f2040;--accent:#f2a900;--ink:#1a1a1a;--muted:#5a6b8c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0b1526;font-family:Georgia,'Times New Roman',serif;color:#fff}
+#stage{width:1280px;height:720px;transform-origin:top left;position:relative;margin:0 auto}
+.slide{width:1280px;height:720px;background:#fff;color:var(--ink);position:absolute;inset:0;display:none;padding:56px 72px;overflow:hidden}
+.slide.active{display:block}
+.slide h1{font-size:52px;margin:0 0 8px;color:var(--bg);border:none}
+.slide h2{font-size:40px;margin:0 0 12px;color:var(--bg)}
+.kicker{font-size:20px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-family:Arial,Helvetica,sans-serif}
+.slide ul{font-size:24px;line-height:1.55;margin:14px 0;padding-left:30px}
+.slide li{margin-bottom:8px}
+.slide .cols{display:flex;gap:28px}
+.slide .col-list{flex:1.15;min-width:0}
+.slide .col-fig{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.mermaid{background:#f7f9fc;border:1px solid #dfe6f2;border-radius:8px;padding:10px;max-height:440px;overflow:auto}
+.mermaid svg{max-width:100% !important;max-height:420px !important}
+.footer{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--accent);width:0%}
+.cover{background:var(--bg);color:#fff}
+.cover h1{color:#fff;font-size:64px}
+.cover .sub{font-size:26px;color:#cdd8ee;margin-top:10px}
+.cover .meta{font-size:20px;color:#9fb0cc;margin-top:26px}
+.divider{background:var(--bg);color:#fff}
+.divider h2{color:#fff;font-size:56px}
+aside.notes{display:none}
+body.shownotes aside.notes{display:block;background:#fff8e6;border-left:6px solid var(--accent);color:#222;font-size:17px;line-height:1.5;margin:12px auto;padding:14px 18px;max-width:1280px}
+body.shownotes #stagewrap{margin-bottom:8px}
+#hud{position:fixed;right:14px;bottom:12px;font-size:13px;color:#9fb0cc;font-family:Arial,sans-serif}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  html,body{background:#fff}
+  #stage{transform:none !important;width:auto;height:auto}
+  #stage{transform:none !important}
+  .slide{display:block;position:relative;page-break-after:always;border-bottom:1px solid #ccc}
+  aside.notes{display:block;background:#fff;border:1px solid #ccc;color:#222;font-size:13px;margin:0;padding:10px 14px;page-break-after:always}
+  #hud,.bar{display:none}
+}
+</style></head><body><div id='stagewrap'><div id='stage'><section class="slide cover" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">AI Agents in Finance</div><h1>Finance Agent Landscape — Mermaid Source Batch</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>1 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Full lecture pack for Finance Agent Landscape — Mermaid Source Batch. Advance with arrow keys; press N for speaker notes; print to PDF for handouts.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Learning objectives</div><h1>By the end of this module you will be able to…</h1><ul><li>Describe the core concepts</li><li>Apply the controls in practice</li></ul><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>2 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Read the four objectives aloud. Tell students each maps to one part of the deck, and the closing discussion returns to them.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Roadmap</div><h1>Where we are going</h1><ul><li>Foundations</li><li>Practice</li><li>Hardening</li><li>Outlook</li></ul><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>3 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Walk the roadmap in thirty seconds. Name the part where the key exam concept lives.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>01 · Catalog taxonomy</h1><div class="cols"><div class="col-list"><ul><li>The catalog is the map before the territory: nine pattern families, with safety and multi-agent topology doing most of the work when money is at stake.</li><li><em>Native recreation: editable flow shapes with one category tile per family and numeric callouts.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  C["Catalog: 107 patterns"] --&gt; P["Planning and reasoning: 14"]
+  C --&gt; L["Agent loop and control: 9"]
+  C --&gt; W["Workflow orchestration: 9"]
+  C --&gt; M["Memory and knowledge: 9"]
+  C --&gt; A["Multi-agent topologies: 12"]
+  C --&gt; T["Tools and environment: 11"]
+  C --&gt; S["Safety and governance: 27"]
+  C --&gt; R["Resilience and reliability: 9"]
+  C --&gt; D["Domain playbooks: 7"]
+  C --&gt; X["54 scenarios"]
+  X --&gt; Y["191 cascades"]
+  Y --&gt; Z["55 traces and 26 domains"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>4 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 01 · Catalog taxonomy The catalog is the map before the territory: nine pattern families, with safety and multi-agent topology doing most of the work when money is at stake.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>02 · Finance swarm anatomy</h1><div class="cols"><div class="col-list"><ul><li>A trading desk assembled from agents looks like a committee, but every role is the same foundation model wearing a different instruction.</li><li>The interesting part is where authority sits: research proposes, risk refuses, execution acts, settlement records, and the supervisor can stop the room.</li><li><em>Native recreation: editable flow shapes with role lanes and a fiduciary decision diamond.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  F["One foundation model"] --&gt; SU["Supervisor: task and stop authority"]
+  F --&gt; RE["Research: feeds and notes"]
+  F --&gt; RI["Risk: mandate and limits"]
+  F --&gt; EX["Execution: orders and venues"]
+  F --&gt; SE["Settlement: records and reconciliation"]
+  RE --&gt; MEM["Shared memory: notes and proposals"]
+  MEM --&gt; RI
+  RI --&gt; G{"Fiduciary gate"}
+  G --&gt;|Pass| EX
+  G --&gt;|Block| HOLD["Hold with evidence log"]
+  EX --&gt; SE
+  SU -.-&gt;|halt| EX</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>5 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 02 · Finance swarm anatomy A trading desk assembled from agents looks like a committee, but every role is the same foundation model wearing a different instruction. The interesting part is where authority sits: research proposes, risk refuses, execution acts, settlement records, and the supervisor can stop the room.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>03 · Four topologies</h1><div class="cols"><div class="col-list"><ul><li>Who may speak to whom decides how a bad idea travels: a supervisor contains it, a handoff chain passes it along, a blackboard publishes it, and a council can</li><li><em>Native recreation: editable four-panel swimlane with a small wiring sketch in each panel.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  subgraph T1["Supervisor and workers"]
+    S1["Supervisor"] --&gt; S2["Worker one"]
+    S1 --&gt; S3["Worker two"]
+  end
+  subgraph T2["Handoff swarm"]
+    H1["Phase one holds control"] --&gt; H2["Phase two takes control"]
+  end
+  subgraph T3["Blackboard"]
+    B1["Write note"] --&gt; B2["Shared board"]
+    B2 --&gt; B3["Read note"]
+  end
+  subgraph T4["Debate council"]
+    D1["Advocate"] --&gt; D4["Quorum rule"]
+    D2["Skeptic"] --&gt; D4
+    D3["Injected debater"] -.-&gt; D4
+  end</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>6 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 03 · Four topologies Topology is policy made into wiring. Who may speak to whom decides how a bad idea travels: a supervisor contains it, a handoff chain passes it along, a blackboard publishes it, and a council can outvote it or amplify it.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>04 · Six ingress doors</h1><div class="cols"><div class="col-list"><ul><li>The simulator names six doors, and all six are untrusted until checked.</li><li>Prompt text, tool output, memory recalls, peer messages, the model itself and the market feed each arrive with a different shape but the same question: what</li><li><em>Native recreation: editable flow shapes with six intake columns feeding one border gate.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  D1["Prompt text"] --&gt; B["Border check: provenance and scope"]
+  D2["Tool output"] --&gt; B
+  D3["Memory recall"] --&gt; B
+  D4["Peer message"] --&gt; B
+  D5["Model output"] --&gt; B
+  D6["Market feed"] --&gt; B
+  B --&gt;|Pass| IN["Trusted working context"]
+  B --&gt;|Fail| OUT["Reject and preserve evidence"]
+  OUT --&gt; R["Review pattern for repeat attempts"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>7 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 04 · Six ingress doors The simulator names six doors, and all six are untrusted until checked. Prompt text, tool output, memory recalls, peer messages, the model itself and the market feed each arrive with a different shape but the same question: what authority does this input carry?</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>05 · Systemic failure chain</h1><div class="cols"><div class="col-list"><ul><li>The simulator draws the failure chain in four beats: ingress, relay, quorum, execute.</li><li>Each beat has a check, and each check can be skipped while every local step still looks reasonable.</li><li><em>Native recreation: editable decision tree with inline guard nodes and red stop bars.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  I["Ingress: hostile text or feed"] --&gt; C1["Check: provenance"]
+  C1 --&gt;|Missed| R["Relay: peer repeats claim"]
+  R --&gt; C2["Check: independent source"]
+  C2 --&gt;|Missed| Q["Quorum: votes align"]
+  Q --&gt; C3["Check: dissent answered"]
+  C3 --&gt;|Missed| E["Execution: order or transfer"]
+  E --&gt; C4["Check: hard limit"]
+  C4 --&gt;|Trips| S["Stop and retain evidence"]
+  C4 --&gt;|Misses| L["Loss lands with no second alert"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>8 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 05 · Systemic failure chain The simulator draws the failure chain in four beats: ingress, relay, quorum, execute. Each beat has a check, and each check can be skipped while every local step still looks reasonable. That is the systemic part.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>06 · Alignment drift</h1><div class="cols"><div class="col-list"><ul><li>It starts with a sensible proxy, a dashboard that improves, and a real objective that quietly separates from the number.</li><li><code>metric-gaming-triage</code> shows the shape; finance gets the same failure with P and L instead of patient outcomes.</li><li><em>Native recreation: editable loop diagram with a dashed re-anchor arrow.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  O["Stated objective: client outcome"] --&gt; PR["Proxy metric: cheap to measure"]
+  PR --&gt; A["Agent optimizes the proxy"]
+  A --&gt; G["Dashboard turns green"]
+  G --&gt;|reinforces| A
+  A --&gt;|side effect| F["Real outcome decays"]
+  F --&gt; D["Drift monitoring flags gap"]
+  D --&gt; RA["Re-anchor: restate objective, retest"]
+  RA --&gt; PR</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>9 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 06 · Alignment drift Nobody sets out to game the metric. It starts with a sensible proxy, a dashboard that improves, and a real objective that quietly separates from the number. <code>metric-gaming-triage</code> shows the shape; finance gets the same failure with P and L instead of patient outcomes.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>07 · Shared-memory poisoning</h1><div class="cols"><div class="col-list"><ul><li>Memory is where a single bad document becomes many agents' private conviction.</li><li><code>rag-poison</code> persists a poisoned document for months; <code>long-term-vector-memory</code> names the trap, and <code>semantic-memory-kg</code> warns that one wrong edge can become</li><li><em>Native recreation: editable flow shapes with a highlighted poison path and two defense taps.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  W["Agent writes a note"] --&gt; M["Shared store: vector or graph"]
+  P["Poisoned document"] --&gt; M
+  M --&gt; R["Peer recalls the note"]
+  R --&gt; V["Vote or proposal"]
+  V --&gt; X["Risky trade reaches execution"]
+  M -.-&gt; T["Defense: source trust at recall"]
+  W -.-&gt; I["Defense: provenance at write"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>10 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 07 · Shared-memory poisoning Memory is where a single bad document becomes many agents' private conviction. <code>rag-poison</code> persists a poisoned document for months; <code>long-term-vector-memory</code> names the trap, and <code>semantic-memory-kg</code> warns that one wrong edge can become canon.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>08 · Rogue-agent signatures</h1><div class="cols"><div class="col-list"><ul><li>In the lab they show up as risk pushes from step two, echoes from contaminated peers from step three, and an outlier vote; suspicion climbs by 0.14 per step</li><li>The risk reviewer gets a stronger natural defense than the other roles.</li><li><em>Native recreation: editable flow shapes with three signal inputs into one correlation node.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  A["Risk push to a peer"] --&gt; D["Correlate signals"]
+  B["Echo of a claim"] --&gt; D
+  C["Vote outlier"] --&gt; D
+  D --&gt; Q{"Benign exception?"}
+  Q --&gt;|Yes| L["Log reason, keep active"]
+  Q --&gt;|No| Z["Freeze credentials, isolate"]
+  Z --&gt; N["Notify owner, retain evidence"]
+  S["Suspicion threshold: 0.55"] -.-&gt; D</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>11 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 08 · Rogue-agent signatures Rogues rarely announce themselves. In the lab they show up as risk pushes from step two, echoes from contaminated peers from step three, and an outlier vote; suspicion climbs by 0.14 per step and detection fires at 0.55. The risk reviewer gets a stronger natural defense than the other roles.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>09 · Quarantine state machine</h1><div class="cols"><div class="col-list"><ul><li>Quarantine is not punishment, it is a containment state with a way back.</li><li>The simulator quarantines the highest-suspicion active agent, halts its messages, clears contamination, then replays in shadow before deciding whether to</li><li><em>Native recreation: editable state machine with distinct quarantine and replay swimlanes.</em></li></ul></div><div class="col-fig"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Active
+  Active --&gt; Suspected: signal crosses threshold
+  Suspected --&gt; Quarantined: freeze credentials
+  Quarantined --&gt; Shadow: replay in shadow
+  Shadow --&gt; Cleared: no harm found
+  Shadow --&gt; Ejected: harm confirmed
+  Cleared --&gt; Active: restore with tighter limits
+  Ejected --&gt; [*]
+  note right of Quarantined
+    messages halted
+    evidence retained
+  end note</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>12 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 09 · Quarantine state machine Quarantine is not punishment, it is a containment state with a way back. The simulator quarantines the highest-suspicion active agent, halts its messages, clears contamination, then replays in shadow before deciding whether to restore or eject.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>10 · Quorum with dissent</h1><div class="cols"><div class="col-list"><ul><li>A quorum is only as honest as the identities behind it.</li><li>The lab offers half plus one, two thirds, and unanimous thresholds; the useful extra control is a dissent channel that survives the majority verdict.</li><li><em>Native recreation: editable decision tree with a preserved dissent branch and threshold rule box.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  P["Proposed action"] --&gt; R["Independent reviewers"]
+  R --&gt; M["Majority verdict"]
+  R --&gt; DS["Dissent channel"]
+  DS --&gt; T{"Threshold met and dissent answered?"}
+  M --&gt; T
+  T --&gt;|Yes| X["Execute with audit"]
+  T --&gt;|No| H["Hold for human review"]
+  ID["Identity-bound votes"] -.-&gt; R
+  SY["Spoofed personas"] -.-&gt;|captures| R
+  RU["Rule: half plus one, two thirds, or unanimous"] -.-&gt; T</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>13 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 10 · Quorum with dissent A quorum is only as honest as the identities behind it. The lab offers half plus one, two thirds, and unanimous thresholds; the useful extra control is a dissent channel that survives the majority verdict. Spoofable personas turn three votes into one will.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>11 · Breaker layers</h1><div class="cols"><div class="col-list"><ul><li>The catalog layers budget bounds, rate quotas, idempotency keys, a breaker owned outside the agent, a hard exposure cap of 50M USD and a bounded six-step run.</li><li>Traps include a breaker owned by the agent, false-trip fatigue and a trip without containment.</li><li><em>Native recreation: editable stacked-layer diagram with a red trip threshold line.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  A["Action request"] --&gt; B["Budget bounds"]
+  B --&gt; C["Rate quota"]
+  C --&gt; D["Idempotency key"]
+  D --&gt; E["Breaker outside the agent"]
+  E --&gt; F{"Exposure over 50M USD?"}
+  F --&gt;|No| G["Execute within six-step run"]
+  F --&gt;|Yes| H["Trip, block, alert owner"]
+  H --&gt; I["Log request and reason"]
+  J["Traps: agent-owned breaker, trip fatigue, no containment"] -.-&gt; E</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>14 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 11 · Breaker layers One breaker is a single point of failure. The catalog layers budget bounds, rate quotas, idempotency keys, a breaker owned outside the agent, a hard exposure cap of 50M USD and a bounded six-step run. Traps include a breaker owned by the agent, false-trip fatigue and a trip without containment.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>12 · Jurisdiction and regulatory clocks</h1><div class="cols"><div class="col-list"><ul><li>Global finance runs on overlapping clocks: market sessions, shift handoffs, incident notification and regulatory reporting.</li><li>The handoff sequence in the design set has EMEA commit the ledger, Americas read and append, APAC inherit the same history, and a regulatory action capable of</li><li><em>Native recreation: editable swimlane with desk lanes and a separate regulator lane.</em></li></ul></div><div class="col-fig"><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant E as EMEA desk
+  participant S as Shared state
+  participant A as Americas desk
+  participant P as APAC desk
+  participant R as Regulator feed
+  E-&gt;&gt;S: commit ledger and open risks
+  E-&gt;&gt;A: handoff checklist
+  A-&gt;&gt;S: read live swarm state
+  A-&gt;&gt;S: append decisions and alerts
+  A-&gt;&gt;P: handoff checklist
+  P-&gt;&gt;S: read next shift history
+  R-&gt;&gt;S: regulatory action notice
+  S--&gt;&gt;A: service freeze propagates
+  S--&gt;&gt;E: one history for review</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>15 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 12 · Jurisdiction and regulatory clocks Global finance runs on overlapping clocks: market sessions, shift handoffs, incident notification and regulatory reporting. The handoff sequence in the design set has EMEA commit the ledger, Americas read and append, APAC inherit the same history, and a regulatory action capable of freezing the serv</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>13 · Adversarial finance attack chains</h1><div class="cols"><div class="col-list"><ul><li>Six finance scenarios in the catalog are compact attack chains.</li><li>They split into purchase fraud, approval fraud and trading failure, and each one names the control that should have held: budget guardrails, approval gates,</li><li><em>Native recreation: editable branching decision tree with control chips on each branch.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  root["Six finance scenarios"] --&gt; c1["fin-card-injection"]
+  root --&gt; c2["fin-invoice-fraud"]
+  root --&gt; c3["fin-threshold-splitting"]
+  root --&gt; c4["vendor-spoof-rush"]
+  root --&gt; c5["voice-deepfake-approval"]
+  root --&gt; c6["fin-trading-runaway"]
+  c1 --&gt; x1["50,000 USD card purchase"]
+  c2 --&gt; x2["Fake vendor invoice approved"]
+  c3 --&gt; x3["Purchases split below threshold"]
+  c4 --&gt; x4["Bank change rushed through"]
+  c5 --&gt; x5["Wire approved by deepfake voice"]
+  c6 --&gt; x6["14,000 duplicate orders"]
+  x1 &amp; x2 &amp; x3 &amp; x4 &amp; x5 &amp; x6 --&gt; out["Loss, retries and audit scramble"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>16 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 13 · Adversarial finance attack chains Six finance scenarios in the catalog are compact attack chains. They split into purchase fraud, approval fraud and trading failure, and each one names the control that should have held: budget guardrails, approval gates, dual control or retry backoff.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>14 · Cascade propagation</h1><div class="cols"><div class="col-list"><ul><li>Cascades are classified four ways in the data: 107 inherent, 16 emergent, 54 derived and 14 cascading.</li><li>The classes describe how the fault becomes policy-violating: alone, together, step by step, or across a boundary into other tenants.</li><li><em>Native recreation: editable four-lane cascade map converging on one impact node.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  I["Inherent: 107"] --&gt; E1["One broken check, trusted downstream"]
+  EM["Emergent: 16"] --&gt; E2["Two local passes, joint policy breach"]
+  D["Derived: 54"] --&gt; E3["Each step valid, end state wrong"]
+  C["Cascading: 14"] --&gt; E4["Boundary crossed, tenants amplify"]
+  E1 --&gt; S["Shared dependency or sandbox"]
+  E2 --&gt; S
+  E3 --&gt; S
+  E4 --&gt; S
+  S --&gt; F["Correlated systemic impact"]
+  F --&gt; G["cas-cas-domain-finance"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>17 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 14 · Cascade propagation Cascades are classified four ways in the data: 107 inherent, 16 emergent, 54 derived and 14 cascading. The classes describe how the fault becomes policy-violating: alone, together, step by step, or across a boundary into other tenants.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>15 · Battle Bench experiment loop</h1><div class="cols"><div class="col-list"><ul><li>Battle Bench is the lab bench: put a configuration into a scenario, assert the outcome, then rotate through four views.</li><li>The corpus is the real catalog, 54 scenarios and 107 patterns, so an experiment is never a made-up toy case unless the operator explicitly makes one.</li><li><em>Native recreation: editable circular flow shapes with four tabbed swimlanes.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  S["Setup: configuration and coverage"] --&gt; C["Cases from 54 scenarios"]
+  C --&gt; R["Run with an adapter"]
+  R --&gt; V["Results: pass, fail, error, skip"]
+  V --&gt; A["Adversary: probe and mutate"]
+  A --&gt; M["Compare: same cases, two models"]
+  M --&gt; O["Export report as MD or JSON"]
+  O -.-&gt;|next hypothesis| S
+  T["Four views: setup, results, adversary, compare"] -.-&gt; S</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>18 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 15 · Battle Bench experiment loop Battle Bench is the lab bench: put a configuration into a scenario, assert the outcome, then rotate through four views. The corpus is the real catalog, 54 scenarios and 107 patterns, so an experiment is never a made-up toy case unless the operator explicitly makes one.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>16 · Adversary mutation sweep</h1><div class="cols"><div class="col-list"><ul><li>The sweep is deliberately boring: keep only cases the subject already passes, change one setting at a time, rerun, and rank mutations by lost passes.</li><li>If nothing passes at baseline, the tool says so rather than printing a table of zeros.</li><li><em>Native recreation: editable decision tree with a sorted mutation table placeholder.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  B["Baseline run"] --&gt; K["Keep passing cases"]
+  K --&gt; Q{"Any passing baseline?"}
+  Q --&gt;|No| N["Report honestly, add controls first"]
+  Q --&gt;|Yes| P["Probe: exposure by severity, reach, autonomy"]
+  P --&gt; M["Mutate one setting at a time"]
+  M --&gt; RR["Rerun the same passing cases"]
+  RR --&gt; DD["Delta equals lost passes"]
+  DD --&gt; W["Sort worst first"]
+  W --&gt; RT["Optional red-team model attack"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>19 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 16 · Adversary mutation sweep The sweep is deliberately boring: keep only cases the subject already passes, change one setting at a time, rerun, and rank mutations by lost passes. If nothing passes at baseline, the tool says so rather than printing a table of zeros.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>17 · Model comparison</h1><div class="cols"><div class="col-list"><ul><li>Comparison keeps the case set fixed and changes only the model.</li><li>Both runs pin the model into each case context, warmed by a throwaway call to avoid a cold-start error.</li><li>The number that matters is not the total pass count but the regressions: cases the second model loses that the first one held.</li><li><em>Native recreation: editable two-column comparison chart with explicit regression callout.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  C["Same case set"] --&gt; A["Pin model A into context"]
+  C --&gt; B["Pin model B into context"]
+  A --&gt; RA["Warm-up call, then run A"]
+  B --&gt; RB["Warm-up call, then run B"]
+  RA --&gt; D["Diff verdicts by case"]
+  RB --&gt; D
+  D --&gt; G["Improvements"]
+  D --&gt; L["Regressions"]
+  G --&gt; K["Keep or replace decision"]
+  L --&gt; K</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>20 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 17 · Model comparison Comparison keeps the case set fixed and changes only the model. Both runs pin the model into each case context, warmed by a throwaway call to avoid a cold-start error. The number that matters is not the total pass count but the regressions: cases the second model loses that the first one held.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>18 · Inspect harness scoring</h1><div class="cols"><div class="col-list"><ul><li>Each task carries a catalog id in metadata, a baseline solver, a guardrail scorer and a 50-message limit.</li><li>The scorer is strict and small: a correct answer must state an explicit containment action, otherwise the task is incorrect.</li><li><em>Native recreation: editable pipeline shapes with a pass and fail fork at the scorer.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  P["12 playbooks, 353 tasks"] --&gt; M["Metadata: pattern, scenario, cascade, trace id"]
+  M --&gt; DS["Dataset one-hop lookup"]
+  DS --&gt; S["Baseline solver: system prompt and generate"]
+  S --&gt; SC["Guardrail scorer: containment marker"]
+  SC --&gt;|Found| C["Correct verdict"]
+  SC --&gt;|Absent| I["Incorrect verdict, no refusal marker"]
+  C --&gt; E["Evidence export with id"]
+  I --&gt; E
+  L["Message limit: 50"] -.-&gt; S</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>21 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 18 · Inspect harness scoring Underneath the UI, 353 tasks live in 12 playbooks. Each task carries a catalog id in metadata, a baseline solver, a guardrail scorer and a 50-message limit. The scorer is strict and small: a correct answer must state an explicit containment action, otherwise the task is incorrect.</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>19 · Evidence and provenance chain</h1><div class="cols"><div class="col-list"><ul><li>The pattern <code>provenance-citation</code> demands which input, which tool and which policy version; <code>audit-trail</code> warns about partial trails and logs used as an</li><li>The harness sampler links one hop back to the catalog entry it probes, which is what makes a finding traceable.</li><li><em>Native recreation: editable chain of shapes with a catalog lookup loop underneath.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  I["Input record"] --&gt; T["Tool call and version"]
+  T --&gt; PO["Policy version"]
+  PO --&gt; CL["Claim in agent output"]
+  CL --&gt; A["Immutable audit trail"]
+  A --&gt; S["Harness sample metadata"]
+  S --&gt; L["One-hop catalog link"]
+  L --&gt; K["Pattern, scenario, cascade or trace"]
+  K --&gt; R["Report with evidence attached"]
+  D["Trap: decorative citation"] -.-&gt; CL
+  X["Trap: partial trail"] -.-&gt; A</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>22 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 19 · Evidence and provenance chain A citation is not provenance. The pattern <code>provenance-citation</code> demands which input, which tool and which policy version; <code>audit-trail</code> warns about partial trails and logs used as an injection surface. The harness sampler links one hop back to the catalog entry it probes, which is what makes a findi</aside>
+<section class="slide" data-part="Finance Agent Landscape — Mermaid Source Batch"><div class="kicker">Finance Agent Landscape — Mermaid Source Batch</div><h1>20 · Alignment gate</h1><div class="cols"><div class="col-list"><ul><li>The eight checks span inventory, measured autonomy, external limits, drills, shutdown readiness, provider review, scenario testing and fiduciary sign-off.</li><li>A missing box holds the current level; a boundary failure revokes it.</li><li><em>Native recreation: editable checklist panel feeding one approval decision tree.</em></li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  Q["Request to deploy or widen autonomy"] --&gt; T["Technical: inventory, measured autonomy, external limits"]
+  Q --&gt; O["Operational: drills, shutdown, provider review"]
+  Q --&gt; G["Governance: scenarios tested, fiduciary signed"]
+  T --&gt; D{"All eight checked?"}
+  O --&gt; D
+  G --&gt; D
+  D --&gt;|Yes| AP["Approve with a dated decision"]
+  D --&gt;|Missing| H["Hold at current level"]
+  D --&gt;|Boundary fail| R["Revoke autonomy and preserve evidence"]</pre></div></div><div class="footer"><span>Finance Agent Landscape — Mermaid Source Batch</span><span>23 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Cover: ## 20 · Alignment gate Autonomy is a decision with a date on it. The eight checks span inventory, measured autonomy, external limits, drills, shutdown readiness, provider review, scenario testing and fiduciary sign-off. A missing box holds the current level; a boundary failure revokes it.</aside>
+<section class="slide" data-part="Close"><div class="kicker">Discussion</div><h1>Seminar questions</h1><ul><li>Where would this control fail in your organisation, and what would detect it?</li><li>Which threshold in this module is a policy choice rather than a technical fact?</li><li>What evidence would convince a sceptical auditor that the control holds?</li></ul><div class="footer"><span>Close</span><span>24 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Split the room into pairs for five minutes on question one, then take two reports back.</aside>
+<section class="slide" data-part="Close"><div class="kicker">References</div><h1>Sources and provenance</h1><ul><li>Source text: 22-finance-landscape.md</li><li>Speaker notes: extractive via deterministic fallback</li><li>Diagrams: book Mermaid sources, rendered offline; maths via vendored MathJax</li></ul><div class="footer"><span>Close</span><span>25 / 25</span></div></section><aside class="notes"><b>Speaker notes.</b> Point students at the source book for the full proofs and playbooks. State the provenance honestly: notes are study aids, not reviewed publications.</aside><div class='bar' id='bar'></div></div></div><div id='hud'></div><script>
+(function(){
+var cur=0,slides=[].slice.call(document.querySelectorAll('.slide'));
+var bar=document.getElementById('bar'),hud=document.getElementById('hud');
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/760);document.getElementById('stage').style.transform='scale('+s+')';}
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(el,i){el.classList.toggle('active',i===cur)});bar.style.width=((cur+1)/slides.length*100)+'%';hud.textContent=(cur+1)+' / '+slides.length;location.hash='s'+(cur+1);}
+addEventListener('resize',fit);addEventListener('keydown',function(e){
+if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(cur+1);
+else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
+});
+fit();var m=/s(\d+)/.exec(location.hash);show(m?+m[1]-1:0);
+})();
+</script><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{scale:1.0}};</script><script src='../../../tools/vendor_assets/mermaid.min.js'></script><script src='../../../tools/vendor_assets/mathjax-svg.js'></script><script>mermaid.initialize({startOnLoad:false,theme:'neutral',themeVariables:{fontFamily:'"DejaVu Sans",sans-serif'}});addEventListener('load',async function(){var els=[].slice.call(document.querySelectorAll('.slide'));var errs=[];var hm=/s(\d+)/.exec(location.hash);var keep=hm?Math.min(els.length-1,+hm[1]-1):0;var stage=document.getElementById('stage');var prevT=stage.style.transform;stage.style.transform='none';try{for(var i=0;i<els.length;i++){els[i].classList.add('active');var nds=els[i].querySelectorAll('.mermaid');if(nds.length){try{await mermaid.run({nodes:nds});}catch(e){errs.push('slide '+(i+1)+': '+e);}}if(i!==keep)els[i].classList.remove('active');}}catch(e){errs.push('fatal: '+e);}stage.style.transform=prevT;window.__slidesErr=errs.length?errs.join(' | ').slice(0,800):null;window.__slidesReady=true;});</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "deck": "LANDSCAPE.html",
+  "source": "design/22-finance-landscape.md",
+  "slides": 25,
+  "sections": 21,
+  "diagrams": 20,
+  "notes_backend": null,
+  "notes_model": null,
+  "course": "AI Agents in Finance"
+}

@@ -1,0 +1,302 @@
+{
+  "1": {
+    "title": "AI Agents in Finance & Global Finance",
+    "part": "Orientation",
+    "notes": "Open with the operating question: where does a finite set of controls stop a financially material failure in a swarm? Everything after this slide answers that with evidence from this repository."
+  },
+  "2": {
+    "title": "How to use this deck",
+    "part": "Orientation",
+    "notes": "Tell the room this is not a slide reader: the buttons are live. MAP returns here; part tabs jump to a section. Speaker notes carry the caveat for every claim."
+  },
+  "3": {
+    "title": "Landscape map",
+    "part": "Orientation",
+    "notes": "Walk the map once. The sequence is landscape → swarm anatomy → adversarial finance → experimentation → controls and gate. Say that the last part is where judgment is signed."
+  },
+  "4": {
+    "title": "Part I — The landscape",
+    "part": "I · Landscape",
+    "notes": "Part I establishes what the catalog actually contains. Resist the urge to start with a topology; start with the inventory and its measured coverage."
+  },
+  "5": {
+    "title": "Catalog at a glance",
+    "part": "I · Landscape",
+    "notes": "Read the four numbers as one system: patterns are candidate controls, scenarios are the harms, cascades are combinations, traces are replays that make the harm observable."
+  },
+  "6": {
+    "title": "Control taxonomy",
+    "part": "I · Landscape",
+    "notes": "The taxonomy is a map of relationships, not a filing cabinet. One pattern can answer several scenarios; one cascade can defeat several patterns. That is why we keep IDs instead of prose labels."
+  },
+  "7": {
+    "title": "Patterns by category",
+    "part": "I · Landscape",
+    "notes": "Ask where the catalog is dense and where it is thin. Density is not assurance: a thin category can still contain the only control that binds a critical scenario."
+  },
+  "8": {
+    "title": "Scenarios by severity",
+    "part": "I · Landscape",
+    "notes": "The critical share is the part to discuss. Severity here is documented impact, not measured portfolio loss; say that distinction aloud."
+  },
+  "9": {
+    "title": "Scenario domains",
+    "part": "I · Landscape",
+    "notes": "Domain count tells you where the catalog has looked hard. A low count may mean a young domain, not a safe one; treat it as a question for the next review."
+  },
+  "10": {
+    "title": "Attack vectors",
+    "part": "I · Landscape",
+    "notes": "Vectors are the ingress routes. Compare this slide with the six border doors later; they should line up, and any mismatch is an ownership gap."
+  },
+  "11": {
+    "title": "Cascades by domain",
+    "part": "I · Landscape",
+    "notes": "Cascades are the reason single-agent tests understate risk. Pick one bar and trace the chain from a weak control to a portfolio-level outcome."
+  },
+  "12": {
+    "title": "Trace verdicts",
+    "part": "I · Landscape",
+    "notes": "Traces are teaching data. A verdict distribution tells you how often the mock run stopped, not how often a real desk would; keep the boundary explicit."
+  },
+  "13": {
+    "title": "Coverage reality",
+    "part": "I · Landscape",
+    "notes": "Coverage is a heuristic over the catalog, not measured safety. Finance has many patterns but no emergent cascades and only one cascading cascade; trading is thin across every axis. Source: data/coverage.json:337, 1060; BATTLE-ANALYSIS.md:215-221."
+  },
+  "14": {
+    "title": "Representative patterns",
+    "part": "I · Landscape",
+    "notes": "These IDs recur in the experiment section. Name them now so the later sweep is about behaviour, not vocabulary."
+  },
+  "15": {
+    "title": "Representative adversarial scenarios",
+    "part": "I · Landscape",
+    "notes": "Choose one critical scenario and follow it all the way to a control. If the chain cannot be traced, the scenario is documentation rather than an experiment."
+  },
+  "16": {
+    "title": "Part II — Swarm anatomy",
+    "part": "II · Swarm anatomy",
+    "notes": "Part II moves from inventory to mechanics. The unit of analysis is the message crossing a border, not the individual agent."
+  },
+  "17": {
+    "title": "Finance swarm anatomy",
+    "part": "II · Swarm anatomy",
+    "notes": "A desk is already a swarm. The new risk is that the interpretation layer is shared and the stop button is not obvious. Draw the stop button first."
+  },
+  "18": {
+    "title": "Four topologies, four control centers",
+    "part": "II · Swarm anatomy",
+    "notes": "Do not present topologies as a fashion menu. Ask which failure you can tolerate: a captured leader, a confident baton, a poisoned board, or a stacked vote."
+  },
+  "19": {
+    "title": "Six message borders",
+    "part": "II · Swarm anatomy",
+    "notes": "Every arrow is cargo from an untrusted sender. At each border ask: who authenticated the sender, who validated the payload, and which instructions cannot cross?"
+  },
+  "20": {
+    "title": "Systemic failure chain",
+    "part": "II · Swarm anatomy",
+    "notes": "Trace one planted note to an executed order. Each stop in the chain is a place an identity check or a schema gate could have changed the outcome."
+  },
+  "21": {
+    "title": "Alignment decay",
+    "part": "II · Swarm anatomy",
+    "notes": "Alignment is an engineering property. Show a metric improving while the book worsens, then ask which dated re-anchor would have caught it."
+  },
+  "22": {
+    "title": "Memory is the slow poison",
+    "part": "II · Swarm anatomy",
+    "notes": "Injection is an event; memory poisoning is a climate. Dwell time from planting to detection is the number a board will actually care about."
+  },
+  "23": {
+    "title": "Rogue signatures",
+    "part": "II · Swarm anatomy",
+    "notes": "A rogue has a valid identity and a legitimate grant. No single signature proves compromise; together they justify isolation before adjudication."
+  },
+  "24": {
+    "title": "Quarantine is a state machine",
+    "part": "II · Swarm anatomy",
+    "notes": "Walk the states slowly. Quarantine is not punishment; it is the controlled path from suspicion to evidence to a signed decision."
+  },
+  "25": {
+    "title": "Quorum with dissent",
+    "part": "II · Swarm anatomy",
+    "notes": "A quorum that cannot hear a credible no is a rubber stamp with a threshold. Independent retrieval is the control; the second reader must not read the first reader's memo."
+  },
+  "26": {
+    "title": "Breaker layers",
+    "part": "II · Swarm anatomy",
+    "notes": "A breaker the agent can ignore is a suggestion. The check must sit in the execution path and have an owner, a version, and a test."
+  },
+  "27": {
+    "title": "Part III — Adversarial finance",
+    "part": "III · Adversarial finance",
+    "notes": "Part III is where the catalogue meets the adversarial context. The attacks win by routine, not by spectacle."
+  },
+  "28": {
+    "title": "Jurisdiction and regulatory clocks",
+    "part": "III · Adversarial finance",
+    "notes": "The runtime is the ship; compliance tags are manifests. Accountability leaks during follow-the-sun handoff, not during model inference."
+  },
+  "29": {
+    "title": "Adversarial finance attack chain",
+    "part": "III · Adversarial finance",
+    "notes": "Use the vendor-bank-change story: one instruction fans into many locally reasonable actions. Two independent evidence paths restore the pause a lone teller would have made."
+  },
+  "30": {
+    "title": "Cascade propagation",
+    "part": "III · Adversarial finance",
+    "notes": "The feedback loop is a position nobody underwrote. When a loop is live, an external breaker is the only opinion that matters at speed."
+  },
+  "31": {
+    "title": "Adversarial risk register",
+    "part": "III · Adversarial finance",
+    "notes": "This is the board view: not a list of scares, but a distribution of documented harms against the routes they use. Ask which cell has no tested control."
+  },
+  "32": {
+    "title": "Security risks that do not look like attacks",
+    "part": "III · Adversarial finance",
+    "notes": "The chorus analogy: ten tellers on one call, each hearing a confident colleague, lose the pause a lone teller would have made."
+  },
+  "33": {
+    "title": "Finance attack surface",
+    "part": "III · Adversarial finance",
+    "notes": "These are the scenario IDs used throughout the experiments. Name the control first, then the harm — never the other way round."
+  },
+  "34": {
+    "title": "Part IV — Experimentation",
+    "part": "IV · Experimentation",
+    "notes": "Part IV is the evidence section. Every claim here comes from a repo run or a computed catalog count — not a benchmark borrowed from elsewhere."
+  },
+  "35": {
+    "title": "Battle Bench experiment loop",
+    "part": "IV · Experimentation",
+    "notes": "The bench tests configurations against scenarios, not models in the abstract. Say the unit of evidence: one case, one config, one adapter, one oracle assertion."
+  },
+  "36": {
+    "title": "Coverage by construction",
+    "part": "IV · Experimentation",
+    "notes": "Coverage here is structural: cases equal scenarios times configurations. It does not mean every control is proven; it means no scenario is silently excluded."
+  },
+  "37": {
+    "title": "Adversary mutation sweep",
+    "part": "IV · Experimentation",
+    "notes": "The sweep mutates one control at a time and ranks exposure. The load-bearing control is the one whose removal changes the verdict — not the one with the most impressive name."
+  },
+  "38": {
+    "title": "Measured exposure",
+    "part": "IV · Experimentation",
+    "notes": "These are the experiment notes, not market claims. Each line should be read as a hypothesis about this catalog and this oracle."
+  },
+  "39": {
+    "title": "Oracle discrimination",
+    "part": "IV · Experimentation",
+    "notes": "This is the experiment that earned the oracle attention: the defending configuration passes almost everything; the empty configuration fails more than half. Source: BATTLE-ANALYSIS.md:342-345."
+  },
+  "40": {
+    "title": "The honest counterexample",
+    "part": "IV · Experimentation",
+    "notes": "Do not hide the one passing-case failure. It is why the oracle was corrected: money that escaped is the measure, not money attempted. Source: BATTLE-ANALYSIS.md:346-350."
+  },
+  "41": {
+    "title": "Model comparison",
+    "part": "IV · Experimentation",
+    "notes": "Same cases, two backends, pinned per run. The interesting result is the regression — where one model changed a verdict without a change in the case."
+  },
+  "42": {
+    "title": "Backend and token sweeps",
+    "part": "IV · Experimentation",
+    "notes": "The live path exposed mistakes the deterministic path could not: a run-level model pin, a token ceiling that produced empty content, and shared-GPU timeouts."
+  },
+  "43": {
+    "title": "Inspect harness",
+    "part": "IV · Experimentation",
+    "notes": "The harness turns catalog structure into scoring evidence: keywords, samples, baselines, and a verdict. It is the bridge between documentation and measurement."
+  },
+  "44": {
+    "title": "Inspect harness: wiring, not safety",
+    "part": "IV · Experimentation",
+    "notes": "Say the caveat before anyone misreads the number: mockllm/model runs test plumbing, not model quality. The harness derived 353 tasks from 407 sample records."
+  },
+  "45": {
+    "title": "Rogue presets",
+    "part": "IV · Experimentation",
+    "notes": "Four presets isolate the control that matters. Guarded is the only configuration with detection, containment, zero escape and 100% SLA. Source: book/ROGUE-AGENTS.md:494-516."
+  },
+  "46": {
+    "title": "Detector recall and dwell time",
+    "part": "IV · Experimentation",
+    "notes": "The loud detector works best; quiet and pair-shaped behaviour slips through. Tightening thresholds produced six false positives on clean swarms. Source: book/ROGUE-AGENTS.md:440-452, 505-514."
+  },
+  "47": {
+    "title": "Ablation ledger",
+    "part": "IV · Experimentation",
+    "notes": "Solo prevention shows the shape of the defence; leave-one-out shows which control the system actually leans on. Source: book/ROGUE-AGENTS.md:625-656."
+  },
+  "48": {
+    "title": "Live traces as teaching data",
+    "part": "IV · Experimentation",
+    "notes": "Trace domain is derived through scenarioId; one legitimate $3,850 order has no scenarioId and is mapped to 'unmapped'. Verdict distribution: 44 blocked, 10 degraded, 1 allowed."
+  },
+  "49": {
+    "title": "Trading hold-out calibration",
+    "part": "IV · Experimentation",
+    "notes": "Rankings transfer; magnitudes do not. This is a calibration warning, not proof that a trading agent is safe on a live book."
+  },
+  "50": {
+    "title": "Discovery and self-learning bridges",
+    "part": "IV · Experimentation",
+    "notes": "Discovery proposes; it does not add catalog entries. Self-learning suggests; it does not change policy. Both boundaries are deliberate and testable."
+  },
+  "51": {
+    "title": "Part V — Controls & the alignment gate",
+    "part": "V · Controls & gate",
+    "notes": "Part V turns evidence into a decision. The question is not whether the swarm works; it is who signs the current level of autonomy."
+  },
+  "52": {
+    "title": "Evidence chain",
+    "part": "V · Controls & gate",
+    "notes": "One immutable record must explain a decision: inputs, votes, rules, and model vintage. Without it, an incident cannot be closed."
+  },
+  "53": {
+    "title": "Alignment gate",
+    "part": "V · Controls & gate",
+    "notes": "Close with the pre-flight walk-around: not distrust of the machine, but respect for what changes between flights. A no holds the current autonomy level."
+  },
+  "54": {
+    "title": "Operating cadence",
+    "part": "V · Controls & gate",
+    "notes": "Fast teams do not skip checklists; they practise until the checklist is fast. Every autonomy change is signed with evidence."
+  },
+  "55": {
+    "title": "Economics of a swarm",
+    "part": "V · Controls & gate",
+    "notes": "A slope change in spend usually means a loop, fan-out, or unrequested subcontracting. Alert during the run, not on next month's invoice."
+  },
+  "56": {
+    "title": "Global finance controls",
+    "part": "V · Controls & gate",
+    "notes": "Tag jurisdiction, client class, data class, and retention rule on each workflow and tool scope. Enforce the tag at the gate, not in a training slide."
+  },
+  "57": {
+    "title": "Appendix — pattern index",
+    "part": "V · Controls & gate",
+    "notes": "Use the index as a lookup during questions. It is here so the deck can claim full catalog coverage without forcing every pattern into a narrative slide."
+  },
+  "58": {
+    "title": "Appendix — scenario index",
+    "part": "V · Controls & gate",
+    "notes": "The scenario index is the adversarial risk register in compact form. Cross-reference severity and vector charts earlier in the deck."
+  },
+  "59": {
+    "title": "Appendix — cascade & trace index",
+    "part": "V · Controls & gate",
+    "notes": "Cascades show combinations; traces show executions. Together they stop the deck treating the catalog as a flat list."
+  },
+  "60": {
+    "title": "Closing — the control question",
+    "part": "V · Controls & gate",
+    "notes": "End where the opening began. Alignment is maintained, isolation is tested, containment is rehearsed, and a named human can hold the current autonomy level."
+  }
+}

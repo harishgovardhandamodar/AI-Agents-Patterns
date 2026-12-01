@@ -238,6 +238,7 @@ def main():
 
     add_cover(prs, title, course,
               f"Full lecture pack for {title}. Advance with click or arrow keys; speaker notes in the notes pane; print handouts from the PDF companion.")
+    nxt()  # cover consumes a slide number just like the HTML deck
     idx[0] += 1
     obj = [f"Explain {p.split('—')[0].split(':')[-1].strip().rstrip('.')[:70]}" for p in parts[:4]] or ["Describe the core concepts"]
     add_bullets(prs, "Learning objectives", "By the end of this module you will be able to…",

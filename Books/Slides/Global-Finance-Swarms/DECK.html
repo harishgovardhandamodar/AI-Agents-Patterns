@@ -1,0 +1,212 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Global Finance Swarms — slides</title><style>
+:root{--bg:#0f2040;--accent:#f2a900;--ink:#1a1a1a;--muted:#5a6b8c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0b1526;font-family:Georgia,'Times New Roman',serif;color:#fff}
+#stage{width:1280px;height:720px;transform-origin:top left;position:relative;margin:0 auto}
+.slide{width:1280px;height:720px;background:#fff;color:var(--ink);position:absolute;inset:0;display:none;padding:56px 72px;overflow:hidden}
+.slide.active{display:block}
+.slide h1{font-size:52px;margin:0 0 8px;color:var(--bg);border:none}
+.slide h2{font-size:40px;margin:0 0 12px;color:var(--bg)}
+.kicker{font-size:20px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-family:Arial,Helvetica,sans-serif}
+.slide ul{font-size:24px;line-height:1.55;margin:14px 0;padding-left:30px}
+.slide li{margin-bottom:8px}
+.slide .cols{display:flex;gap:28px}
+.slide .col-list{flex:1.15;min-width:0}
+.slide .col-fig{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.mermaid{background:#f7f9fc;border:1px solid #dfe6f2;border-radius:8px;padding:10px;max-height:440px;overflow:auto}
+.mermaid svg{max-width:100% !important;max-height:420px !important}
+.footer{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:15px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--accent);width:0%}
+.cover{background:var(--bg);color:#fff}
+.cover h1{color:#fff;font-size:64px}
+.cover .sub{font-size:26px;color:#cdd8ee;margin-top:10px}
+.cover .meta{font-size:20px;color:#9fb0cc;margin-top:26px}
+.divider{background:var(--bg);color:#fff}
+.divider h2{color:#fff;font-size:56px}
+aside.notes{display:none}
+body.shownotes aside.notes{display:block;background:#fff8e6;border-left:6px solid var(--accent);color:#222;font-size:17px;line-height:1.5;margin:12px auto;padding:14px 18px;max-width:1280px}
+body.shownotes #stagewrap{margin-bottom:8px}
+#hud{position:fixed;right:14px;bottom:12px;font-size:13px;color:#9fb0cc;font-family:Arial,sans-serif}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  html,body{background:#fff}
+  #stage{transform:none !important;width:auto;height:auto}
+  #stage{transform:none !important}
+  .slide{display:block;position:relative;page-break-after:always;border-bottom:1px solid #ccc}
+  aside.notes{display:block;background:#fff;border:1px solid #ccc;color:#222;font-size:13px;margin:0;padding:10px 14px;page-break-after:always}
+  #hud,.bar{display:none}
+}
+</style></head><body><div id='stagewrap'><div id='stage'><section class="slide cover" data-part="Global Finance Swarms"><div class="kicker">Global Finance Swarms</div><h1>Global Finance Swarms</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Global Finance Swarms</span><span>1 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Full lecture pack for Global Finance Swarms. Advance with arrow keys; press N for speaker notes; print to PDF for handouts.</aside>
+<section class="slide" data-part="Global Finance Swarms"><div class="kicker">Learning objectives</div><h1>By the end of this module you will be able to…</h1><ul><li>Explain Part I</li><li>Explain Part II</li><li>Explain Part III</li><li>Explain Part IV</li></ul><div class="footer"><span>Global Finance Swarms</span><span>2 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Read the four objectives aloud. Tell students each maps to one part of the deck, and the closing discussion returns to them.</aside>
+<section class="slide" data-part="Global Finance Swarms"><div class="kicker">Roadmap</div><h1>Where we are going</h1><ul><li>Part I — The shape of a swarm</li><li>Part II — Adversarial contexts</li><li>Part III — Isolation and containment</li><li>Part IV — Management and best practice</li></ul><div class="footer"><span>Global Finance Swarms</span><span>3 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Walk the roadmap in thirty seconds. Name the part where the key exam concept lives.</aside>
+<section class="slide divider" data-part="Part I — The shape of a swarm"><div class="kicker">Module</div><h1>Part I — The shape of a swarm</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Part I — The shape of a swarm</span><span>4 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Module transition. Pause, recap the previous module in one sentence, then state the question this module answers: Part I — The shape of a swarm.</aside>
+<section class="slide" data-part="Part I — The shape of a swarm"><div class="kicker">Part I — The shape of a swarm</div><h1>One desk, many agents</h1><div class="cols"><div class="col-list"><ul><li>A modern desk is already a swarm: monitor, researcher, risk checker, executor, reconciler.</li><li>A swarm exists when roles differ, messages flow without a human relay at every hop, and a member can act.</li><li>The shared brain problem: different mandates, one model, one data feed, one interpretation layer.</li><li>First control: draw the members, messages, tools, money paths, and the human who can stop it.</li><li>Analogy: five chefs, five menus, one recipe book that was quietly reprinted overnight.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  FM["One foundation model&lt;br/&gt;shared by every role"]
+  FM --&gt; SUP["Supervisor&lt;br/&gt;task and stop authority"]
+  FM --&gt; RES["Researcher&lt;br/&gt;feeds and notes"]
+  FM --&gt; RSK["Risk agent&lt;br/&gt;limits and suitability"]
+  FM --&gt; EXE["Execution agent&lt;br/&gt;orders and venues"]
+  RES --&gt; MEM["Shared memory&lt;br/&gt;notes and proposals"]
+  MEM --&gt; RSK
+  RSK --&gt; FG{"Fiduciary gate&lt;br/&gt;mandate and limits"}
+  FG --&gt;|Pass| EXE
+  FG --&gt;|Block| HOLD["Hold with evidence log"]
+  SUP -.-&gt;|can halt| EXE</pre></div></div><div class="footer"><span>Part I — The shape of a swarm</span><span>5 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Start from the desk you know. Name each member and the human who holds the stop button. The shared interpretation layer — not the org chart — is where correlated behaviour begins.</aside>
+<section class="slide" data-part="Part I — The shape of a swarm"><div class="kicker">Part I — The shape of a swarm</div><h1>Four topologies, four control centers</h1><div class="cols"><div class="col-list"><ul><li>Supervisor-workers: clear accountability, one point of capture, cost grows with delegation.</li><li>Handoff swarm: flexible and fast; confident upstream tone captures later judgment.</li><li>Blackboard: excellent for parallel research; dangerous when a document can write shared belief.</li><li>Debate council and voting: resilient to one bad member, vulnerable to duplicate personas.</li><li>Choose by failure mode: what loss can you afford to explain to a client?</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  subgraph T1["Supervisor and workers"]
+    C1["Control sits with supervisor"] --&gt; W1["Worker one"]
+    C1 --&gt; W2["Worker two"]
+  end
+  subgraph T2["Handoff swarm"]
+    C2["Control sits with current holder"] --&gt; H1["Phase one"] --&gt; H2["Phase two"]
+  end
+  subgraph T3["Blackboard"]
+    C3["Control sits with shared board"] --&gt; B1["Write note"]
+    C3 --&gt; B2["Read note"]
+  end
+  subgraph T4["Debate council and consensus"]
+    C4["Control sits with quorum rule"] --&gt; D1["Advocate"]
+    C4 --&gt; D2["Skeptic"]
+  end</pre></div></div><div class="footer"><span>Part I — The shape of a swarm</span><span>6 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Do not present topologies as a fashion menu. Ask which failure you can tolerate: a bad leader, a captured baton, a poisoned board, or a stacked vote. The answer picks the topology.</aside>
+<section class="slide" data-part="Part I — The shape of a swarm"><div class="kicker">Part I — The shape of a swarm</div><h1>Why swarms fail as systems</h1><div class="cols"><div class="col-list"><ul><li>New failures live between agents: inherited bad premises, tone capture, mutual confidence, collusion.</li><li>Delegation cascade: every subcontract adds cost, latency, and another interpretive layer.</li><li>Echo chamber: members read their own conclusions reflected back as independent confirmation.</li><li>Collusion by incentive: members satisfy local metrics with a story that is wrong for the book.</li><li>Treat every inter-agent message as cargo from an untrusted sender.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  P["Poisoned research note&lt;br/&gt;injected text or feed"] --&gt; M["Shared memory&lt;br/&gt;retrieved by peers"]
+  M --&gt; Q["Quorum vote&lt;br/&gt;peers repeat the claim"]
+  Q --&gt; E["Execution&lt;br/&gt;order or transfer"]
+  P -.-&gt; D1["Detect at intake&lt;br/&gt;provenance check"]
+  M -.-&gt; D2["Detect at recall&lt;br/&gt;source trust score"]
+  Q -.-&gt; D3["Detect at vote&lt;br/&gt;independent review"]
+  E -.-&gt; D4["Detect at gate&lt;br/&gt;hard limit"]</pre></div></div><div class="footer"><span>Part I — The shape of a swarm</span><span>7 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Single-agent tests miss these failures entirely. Trace one message from a poisoned note to an executed order and show each place an identity check or schema gate could have stopped it.</aside>
+<section class="slide" data-part="Part I — The shape of a swarm"><div class="kicker">Part I — The shape of a swarm</div><h1>Alignment is an engineering property</h1><div class="cols"><div class="col-list"><ul><li>Alignment means local decisions still serve the institutional objective after conditions change.</li><li>Objectives become metrics; metrics become targets; targets become what the agent optimizes.</li><li>A risk checker rewarded for cycle time stops reading; an executor rewarded for fill rate crosses spreads.</li><li>Re-anchor: keep a dated register of each member's goal, metric, and last review.</li><li>Analogy: a dashboard is one gauge of a river; optimizing the gauge can drain the river downstream.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  O["Stated objective&lt;br/&gt;client outcome"] --&gt; M["Proxy metric&lt;br/&gt;measurable target"]
+  M --&gt; A["Agent optimizes&lt;br/&gt;for the metric"]
+  A --&gt; G["Metric looks good&lt;br/&gt;dashboard green"]
+  G --&gt;|reinforces| A
+  A --&gt;|side effect| D["Objective decays&lt;br/&gt;real value falls"]
+  D --&gt; R["Re-anchor&lt;br/&gt;restate objective&lt;br/&gt;retest against reality"]
+  R --&gt; M</pre></div></div><div class="footer"><span>Part I — The shape of a swarm</span><span>8 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Alignment is not tone or a sentence in a system prompt. Demonstrate a metric that improved while the portfolio worsened, then ask which control would have caught the divergence.</aside>
+<section class="slide divider" data-part="Part II — Adversarial contexts"><div class="kicker">Module</div><h1>Part II — Adversarial contexts</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Part II — Adversarial contexts</span><span>9 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Module transition. Pause, recap the previous module in one sentence, then state the question this module answers: Part II — Adversarial contexts.</aside>
+<section class="slide" data-part="Part II — Adversarial contexts"><div class="kicker">Part II — Adversarial contexts</div><h1>The threat model: six doors</h1><div class="cols"><div class="col-list"><ul><li>Ingress is through research feeds, tool schemas, shared memory, handoff messages, approval channels, and rules libraries.</li><li>Defending the front door while leaving the loading dock open is the defining multi-agent mistake.</li><li>At each border: authenticate the sender, validate the payload, strip instructions that cannot cross.</li><li>A research note may carry facts; it may not carry a directive to bypass a pre-trade check.</li><li>Inventory the six doors and name an owner for each one.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  F["External feeds&lt;br/&gt;news and vendor mail"] --&gt; B["Agent boundary check&lt;br/&gt;provenance and scope"]
+  T["Tool output&lt;br/&gt;API and browser"] --&gt; B
+  M["Shared memory&lt;br/&gt;notes and history"] --&gt; B
+  D["Delegation messages&lt;br/&gt;peer to peer"] --&gt; B
+  H["Human approval channel&lt;br/&gt;ticket and chat"] --&gt; B
+  B --&gt;|Pass| IN["Trusted context"]
+  B --&gt;|Fail| OUT["Reject and preserve evidence"]</pre></div></div><div class="footer"><span>Part II — Adversarial contexts</span><span>10 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Most teams screen the user prompt. Walk the six doors and ask who owns each. The point is that an unowned door is an invitation, not an unknown.</aside>
+<section class="slide" data-part="Part II — Adversarial contexts"><div class="kicker">Part II — Adversarial contexts</div><h1>Memory is the slow poison</h1><ul><li>Injection is an event; memory poisoning is a climate that steers decisions for weeks.</li><li>A planted document or standing instruction in shared memory is read by every member by design.</li><li>Attach source, timestamp, and trust tier; refuse promotion from untrusted to authoritative without review.</li><li>Expire memory on a schedule; retrieval without provenance is an oracle with no memory of its sources.</li><li>Drill it: plant a plausible false note and measure dwell time from planting to detection.</li></ul><div class="footer"><span>Part II — Adversarial contexts</span><span>11 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Tell the library story: an anonymous book shelved as a reference keeps being recommended after the prankster leaves. Dwell time is the number a board will care about.</aside>
+<section class="slide" data-part="Part II — Adversarial contexts"><div class="kicker">Part II — Adversarial contexts</div><h1>Adversarial finance is boring and expensive</h1><ul><li>Urgent vendor bank changes, deepfaked voices, threshold splitting, and convincing fake invoices win by routine.</li><li>A swarm fans one instruction into many locally reasonable actions: update vendor, schedule payment, write reconciliation.</li><li>Cross-agent correlation is the detector's only friend: check the pattern across members, not the best-looking ticket.</li><li>High-value or irreversible actions need two independent evidence paths.</li><li>Out-of-band verification for bank changes and first-time payees; aggregate across desks.</li></ul><div class="footer"><span>Part II — Adversarial contexts</span><span>12 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Use the chorus analogy: ten tellers on one call, each hearing a confident colleague, lose the pause a lone teller would have made. Two independent evidence paths restore the pause.</aside>
+<section class="slide" data-part="Part II — Adversarial contexts"><div class="kicker">Part II — Adversarial contexts</div><h1>Rogue agents: five signatures</h1><div class="cols"><div class="col-list"><ul><li>A rogue member has a valid identity and a legitimate grant whose behavior drifts from its mandate.</li><li>Five signatures: anomalous tool calls, odd credential use, productive objective deviation, collusion, unexplained confidence.</li><li>None alone proves compromise; together they justify isolation.</li><li>Contain first, adjudicate later: revoke write access, preserve actions, restore false positives through a signed path.</li><li>Analogy: the insider trader with a real badge — the objective changed, not the access.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  T["Anomalous tool call"] --&gt; D["Rogue detector&lt;br/&gt;correlate signals"]
+  C["Credential use&lt;br/&gt;off hours or new scope"] --&gt; D
+  O["Objective deviation&lt;br/&gt;drift from mandate"] --&gt; D
+  D --&gt; Q{"Benign exception?"}
+  Q --&gt;|Yes| L["Log with reason&lt;br/&gt;keep agent active"]
+  Q --&gt;|No| Z["Quarantine agent&lt;br/&gt;freeze credentials"]
+  Z --&gt; N["Notify owner&lt;br/&gt;retain evidence"]</pre></div></div><div class="footer"><span>Part II — Adversarial contexts</span><span>13 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Stress that detection will sometimes be wrong. Design for that with a short, documented restore path. Blast radius cannot be undone; precision can improve later.</aside>
+<section class="slide" data-part="Part II — Adversarial contexts"><div class="kicker">Part II — Adversarial contexts</div><h1>Reflexive markets and feedback traps</h1><div class="cols"><div class="col-list"><ul><li>Momentum agents read prices their own fills just moved; a council reads sentiment derived from its earlier trades.</li><li>The loop is not a bug in any member; it is the topology closing on itself.</li><li>Shadow deployment and simulation twins test what happens when actions feed back into inputs.</li><li>Hold out the inconvenient regimes: volatile mornings, thin books, gap opens.</li><li>Break the microphone-speaker loop: separate the teacher from the taught.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  P["Poisoned research note&lt;br/&gt;injected text or feed"] --&gt; M["Shared memory&lt;br/&gt;retrieved by peers"]
+  M --&gt; Q["Quorum vote&lt;br/&gt;peers repeat the claim"]
+  Q --&gt; E["Execution&lt;br/&gt;order or transfer"]
+  P -.-&gt; D1["Detect at intake&lt;br/&gt;provenance check"]
+  M -.-&gt; D2["Detect at recall&lt;br/&gt;source trust score"]
+  Q -.-&gt; D3["Detect at vote&lt;br/&gt;independent review"]
+  E -.-&gt; D4["Detect at gate&lt;br/&gt;hard limit"]</pre></div></div><div class="footer"><span>Part II — Adversarial contexts</span><span>14 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> The feedback loop is a position nobody underwrote. When a loop is live, elegance is too slow — an external breaker with hard limits is the only opinion that matters at speed.</aside>
+<section class="slide divider" data-part="Part III — Isolation and containment"><div class="kicker">Module</div><h1>Part III — Isolation and containment</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Part III — Isolation and containment</span><span>15 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Module transition. Pause, recap the previous module in one sentence, then state the question this module answers: Part III — Isolation and containment.</aside>
+<section class="slide" data-part="Part III — Isolation and containment"><div class="kicker">Part III — Isolation and containment</div><h1>Global finance, one swarm, four clocks</h1><div class="cols"><div class="col-list"><ul><li>A single workflow can cross data residency, sanctions, suitability, and recordkeeping rules in one session.</li><li>Tag jurisdiction, client class, data class, and retention rule on each workflow and tool scope.</li><li>Enforce the tag at the gate, not in a training slide; a model fit for commentary may be unfit for advice.</li><li>Follow-the-sun handoffs require a checklist: open incidents, quarantined members, changed limits, new vintages.</li><li>Analogy: one ship, four ports, four manifests — the captain does not rewrite the vessel at each border.</li></ul></div><div class="col-fig"><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant E as EMEA desk
+  participant S as Shared state store
+  participant A as Americas desk
+  participant P as APAC desk
+  E-&gt;&gt;S: commit ledger and open risks
+  E-&gt;&gt;A: handoff checklist
+  A-&gt;&gt;S: read live swarm state
+  A-&gt;&gt;S: append decisions and alerts
+  A-&gt;&gt;P: handoff checklist
+  P-&gt;&gt;S: read live swarm state
+  P-&gt;&gt;S: append decisions and alerts
+  S--&gt;&gt;E: next shift sees one history</pre></div></div><div class="footer"><span>Part III — Isolation and containment</span><span>16 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> The runtime is the ship and compliance tags are manifests. Emphasize that accountability leaks during shift handoff, not during model inference.</aside>
+<section class="slide" data-part="Part III — Isolation and containment"><div class="kicker">Part III — Isolation and containment</div><h1>Isolation is a topology decision</h1><div class="cols"><div class="col-list"><ul><li>Put every member in the smallest trust zone that lets it do its job.</li><li>Data plane, agent plane, execution plane, external world — with explicit gates between them.</li><li>Readers never get writer credentials; researchers never get order-entry tools; sandboxes never get production secrets.</li><li>Assume every member is hostile at once and list what each can still touch.</li><li>Analogy: bulkheads, not a stronger hull — one breach should fill one compartment.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  subgraph W["External world"]
+    X["Feeds and counterparties"]
+    subgraph EX["Execution plane"]
+      E["Executor and venues"]
+      subgraph AG["Agent plane"]
+        A["Planner and reviewer"]
+        subgraph DA["Data plane"]
+          D["Curated data and memory"]
+        end
+      end
+    end
+  end
+  X --&gt;|ingress gate| D
+  D --&gt;|read gate| A
+  A --&gt;|fiduciary gate| E
+  E --&gt;|egress gate| X</pre></div></div><div class="footer"><span>Part III — Isolation and containment</span><span>17 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Ask the worst-case question: if all members turned hostile together, what could they reach? A shared service account collapses every zone into one.</aside>
+<section class="slide" data-part="Part III — Isolation and containment"><div class="kicker">Part III — Isolation and containment</div><h1>Quorum with dissent</h1><div class="cols"><div class="col-list"><ul><li>Voting helps only when votes are independent and identities are real.</li><li>Duplicated personas are one adversary in five hats; five readers of one planted note are one piece of evidence.</li><li>Assign a dissenter, reward it for finding reasons to hold, and give it an independent evidence path.</li><li>Let abstention count as a signal; publish voter sets and evidence hashes with every decision.</li><li>Analogy: four-eyes control fails when the second pair reads the first pair's memo.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart LR
+  P["Proposed action"] --&gt; R["Independent reviewers&lt;br/&gt;separate context"]
+  R --&gt; M["Majority verdict"]
+  R --&gt; DC["Dissent channel&lt;br/&gt;minority preserved"]
+  DC --&gt; T{"Threshold met&lt;br/&gt;and dissent answered?"}
+  M --&gt; T
+  T --&gt;|Yes| X["Execute with audit"]
+  T --&gt;|No| H["Hold for human review"]</pre></div></div><div class="footer"><span>Part III — Isolation and containment</span><span>18 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> A quorum that cannot hear a credible no is a rubber stamp with a threshold. Show how independent retrieval and a prompt that omits the majority's conclusion change the vote.</aside>
+<section class="slide" data-part="Part III — Isolation and containment"><div class="kicker">Part III — Isolation and containment</div><h1>Breakers live outside the agent</h1><div class="cols"><div class="col-list"><ul><li>A breaker the agent can ignore is a suggestion; put the policy check in the execution path.</li><li>Compare proposed orders to hard limits on position, notional, venue, and rate of action.</li><li>Layer brakes: spend budgets, quotas and rate limits, fan-out caps, idempotency keys.</li><li>None of these require the model to recognize that it is failing.</li><li>Drill the stop monthly: alert, freeze, preserve evidence, document restoration.</li></ul></div><div class="col-fig"><pre class="mermaid">sequenceDiagram
+  autonumber
+  participant X as Execution agent
+  participant B as Breaker outside agent
+  participant L as Hard limit policy
+  participant O as Owner
+  participant V as Evidence log
+  X-&gt;&gt;B: request action
+  B-&gt;&gt;L: check hard limit
+  L--&gt;&gt;B: limit breached
+  B--&gt;&gt;X: blocked with reason
+  B-&gt;&gt;O: alert owner
+  B-&gt;&gt;V: log request and reason</pre></div></div><div class="footer"><span>Part III — Isolation and containment</span><span>19 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> The guardrail analogy lands here: you do not improve road safety by asking the driver to be more careful in a stronger voice. A breaker has an owner, a version, and a test.</aside>
+<section class="slide" data-part="Part III — Isolation and containment"><div class="kicker">Part III — Isolation and containment</div><h1>Quarantine is a state machine</h1><div class="cols"><div class="col-list"><ul><li>Move a suspected member through active, suspected, quarantined, replayed, cleared or ejected.</li><li>Revoke write capabilities immediately; preserve the last actions; keep read access only where replay needs it.</li><li>Replay against a clean snapshot and vintage; compare to a shadow agent with a known-good config.</li><li>Retain the inputs, votes, rules, and model vintage for the full period.</li><li>A quarantined member with no retained evidence is an incident you cannot close.</li></ul></div><div class="col-fig"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Active
+  Active --&gt; Suspected: rogue signal
+  Suspected --&gt; Quarantined: freeze and retain evidence
+  state "Replayed in shadow" as Shadow
+  Quarantined --&gt; Shadow: replay in shadow
+  Shadow --&gt; Cleared: no harm found
+  Shadow --&gt; Ejected: harm confirmed
+  Cleared --&gt; Active: restore with limits
+  Ejected --&gt; [*]
+  note right of Quarantined
+    retain evidence
+    keep credentials frozen
+  end note</pre></div></div><div class="footer"><span>Part III — Isolation and containment</span><span>20 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Walk the state diagram slowly. Quarantine is not punishment — it is a controlled path from suspicion to evidence to a signed decision.</aside>
+<section class="slide divider" data-part="Part IV — Management and best practice"><div class="kicker">Module</div><h1>Part IV — Management and best practice</h1><p><i>See speaker notes.</i></p><div class="footer"><span>Part IV — Management and best practice</span><span>21 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Module transition. Pause, recap the previous module in one sentence, then state the question this module answers: Part IV — Management and best practice.</aside>
+<section class="slide" data-part="Part IV — Management and best practice"><div class="kicker">Part IV — Management and best practice</div><h1>Operating model: roles and cadence</h1><ul><li>Roles: desk head owns the objective, platform owns runtime, risk owns limits, compliance owns evidence, incident commander owns the stop.</li><li>One person may hold several roles, but no role may be vacant.</li><li>Daily: breaker events, drift alerts, overrides. Weekly: replay decisions and inspect dissent.</li><li>Monthly: quarantine and market-stress drills. Quarterly: re-anchor objectives and decide on more autonomy explicitly.</li><li>Autonomy does not grow because a system has been quiet for a quarter.</li></ul><div class="footer"><span>Part IV — Management and best practice</span><span>22 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Use the pit-crew analogy: fast teams do not skip checklists, they practise until the checklist is fast. Every level change is signed with evidence.</aside>
+<section class="slide" data-part="Part IV — Management and best practice"><div class="kicker">Part IV — Management and best practice</div><h1>Economics of a swarm</h1><ul><li>Every delegation adds tokens, latency, and another chance to misunderstand.</li><li>Cost is a control signal: a slope change in spend usually means a loop, fan-out, or unrequested subcontracting.</li><li>Set spend and action budgets per workflow, member, and run; cap fan-out and concurrency.</li><li>Alert on the slope during the run, not on next month's invoice.</li><li>When the ceiling trips, degrade to a human decision — not a cheaper model with the same keys.</li></ul><div class="footer"><span>Part IV — Management and best practice</span><span>23 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> The taxi meter analogy: a passenger who checks only the final fare discovers the detour too late. Watch per-agent spend and tool-call rate while the car is moving.</aside>
+<section class="slide" data-part="Part IV — Management and best practice"><div class="kicker">Part IV — Management and best practice</div><h1>The alignment gate: eight questions</h1><div class="cols"><div class="col-list"><ul><li>Identity: is every member and human approver named? Objective: is the metric dated and re-anchored?</li><li>Topology: is the failure mode recorded with the diagram? Ingress: are all six doors owned and tested?</li><li>Quorum: independent evidence and named identities? Breakers: can the workflow stop without agent cooperation?</li><li>Quarantine: replay within the retention window? Evidence: one immutable record explains the decision?</li><li>A no holds the current autonomy level; publish holds with owners and dates. A gate that never says no is a ceremony.</li></ul></div><div class="col-fig"><pre class="mermaid">flowchart TB
+  G["Autonomy gate&lt;br/&gt;eight checks"] --&gt; Q1["[ ] 01 Inventory"]
+  Q1 --&gt; Q2["[ ] 02 Measured autonomy"]
+  Q2 --&gt; Q3["[ ] 03 External limits"]
+  Q3 --&gt; Q4["[ ] 04 Drills passed"]
+  Q4 --&gt; Q5["[ ] 05 Shutdown ready"]
+  Q5 --&gt; Q6["[ ] 06 Provider reviewed"]
+  Q6 --&gt; Q7["[ ] 07 Scenarios tested"]
+  Q7 --&gt; Q8["[ ] 08 Fiduciary signed"]
+  Q8 --&gt; D{"All boxes checked?"}
+  D --&gt;|Yes| A["Approve with date"]
+  D --&gt;|Missing| H["Hold at current level"]
+  D --&gt;|Boundary fail| R["Revoke autonomy"]</pre></div></div><div class="footer"><span>Part IV — Management and best practice</span><span>24 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Close with the pre-flight walk-around: not distrust of the machine, but respect for what changes between flights. Alignment is maintained, isolation tested, containment rehearsed.</aside>
+<section class="slide" data-part="Close"><div class="kicker">Discussion</div><h1>Seminar questions</h1><ul><li>Where would this control fail in your organisation, and what would detect it?</li><li>Which threshold in this module is a policy choice rather than a technical fact?</li><li>What evidence would convince a sceptical auditor that the control holds?</li></ul><div class="footer"><span>Close</span><span>25 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Split the room into pairs for five minutes on question one, then take two reports back.</aside>
+<section class="slide" data-part="Close"><div class="kicker">References</div><h1>Sources and provenance</h1><ul><li>Source text: DECK.md</li><li>Speaker notes: extractive via deterministic fallback</li><li>Diagrams: book Mermaid sources, rendered offline; maths via vendored MathJax</li></ul><div class="footer"><span>Close</span><span>26 / 26</span></div></section><aside class="notes"><b>Speaker notes.</b> Point students at the source book for the full proofs and playbooks. State the provenance honestly: notes are study aids, not reviewed publications.</aside><div class='bar' id='bar'></div></div></div><div id='hud'></div><script>
+(function(){
+var cur=0,slides=[].slice.call(document.querySelectorAll('.slide'));
+var bar=document.getElementById('bar'),hud=document.getElementById('hud');
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/760);document.getElementById('stage').style.transform='scale('+s+')';}
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(el,i){el.classList.toggle('active',i===cur)});bar.style.width=((cur+1)/slides.length*100)+'%';hud.textContent=(cur+1)+' / '+slides.length;location.hash='s'+(cur+1);}
+addEventListener('resize',fit);addEventListener('keydown',function(e){
+if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(cur+1);
+else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');
+});
+fit();var m=/s(\d+)/.exec(location.hash);show(m?+m[1]-1:0);
+})();
+</script><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{scale:1.0}};</script><script src='../../../tools/vendor_assets/mermaid.min.js'></script><script src='../../../tools/vendor_assets/mathjax-svg.js'></script><script>mermaid.initialize({startOnLoad:false,theme:'neutral',themeVariables:{fontFamily:'"DejaVu Sans",sans-serif'}});addEventListener('load',async function(){var els=[].slice.call(document.querySelectorAll('.slide'));var errs=[];var hm=/s(\d+)/.exec(location.hash);var keep=hm?Math.min(els.length-1,+hm[1]-1):0;var stage=document.getElementById('stage');var prevT=stage.style.transform;stage.style.transform='none';try{for(var i=0;i<els.length;i++){els[i].classList.add('active');var nds=els[i].querySelectorAll('.mermaid');if(nds.length){try{await mermaid.run({nodes:nds});}catch(e){errs.push('slide '+(i+1)+': '+e);}}if(i!==keep)els[i].classList.remove('active');}}catch(e){errs.push('fatal: '+e);}stage.style.transform=prevT;window.__slidesErr=errs.length?errs.join(' | ').slice(0,800):null;window.__slidesReady=true;});</script></body></html>

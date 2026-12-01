@@ -26,6 +26,8 @@ const DESIGN_DOCS = [
   { id: "18-lul", file: "design/18-lul.md", title: "Learning, Unlearning, Relearning — Book Figures", group: "Generation", answers: "The LUL loop, task buckets, and 90-day plan figures the book places verbatim" },
   { id: "19-osa", file: "design/19-osa.md", title: "Staying Ahead with AI Agents — Book Figures", group: "Generation", answers: "Twelve concept figures plus two computed charts the book places verbatim" },
   { id: "20-agfin", file: "design/20-agfin.md", title: "Agentic Finance — Book Figures", group: "Generation", answers: "Rebalance, herding, cascade, drift, and gate figures the book places verbatim" },
+  { id: "21-gfs", file: "design/21-gfs.md", title: "Global Finance Swarms — Book Figures", group: "Generation", answers: "Thirteen swarm, alignment, rogue, quarantine and gate figures the book places verbatim, plus three computed charts" },
+  { id: "22-finance-landscape", file: "design/22-finance-landscape.md", title: "AI Agents in Finance — Landscape Deck Figures", group: "Generation", answers: "Twenty source Mermaid figures for the native PowerPoint landscape deck: taxonomy, swarm anatomy, adversarial chains, experimentation, evidence and gate" },
 ];
 
 /* ---------------- theme ---------------- */
@@ -582,6 +584,7 @@ const TAB_GROUPS = [
   { id: "labs", label: "🧪 Labs", tabs: ["guard", "discovery", "bench", "inspect", "research"] },
   { id: "agents", label: "🛡 Agents", tabs: ["rogue", "selflearn"] },
   { id: "explain", label: "🔬 Explainer", tabs: ["explain"] },
+  { id: "swarm", label: "🕸 Swarm Lab", tabs: ["gfswarm"] },
   { id: "books", label: "📚 Books", tabs: ["books"] },
   { id: "architect", label: "🤖 Architect", tabs: ["copilot", "design"] },
 ];
@@ -603,6 +606,7 @@ const SUBTAB_LABELS = {
   rogue: "🛑 Rogue Agents",
   selflearn: "🧬 Self-Learning",
   explain: "🔬 LLM → Agent → Swarm",
+  gfswarm: "🕸 Swarm Lab",
   books: "📚 Books",
   research: "📚 Research Graphs"
 };

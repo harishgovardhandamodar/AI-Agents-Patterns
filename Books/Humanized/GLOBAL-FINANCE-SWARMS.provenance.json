@@ -1,0 +1,21 @@
+{
+  "edition": "Books/Humanized/GLOBAL-FINANCE-SWARMS.md",
+  "source": "book/GLOBAL-FINANCE-SWARMS.md",
+  "source_sha256": "fd132865b0b0bff522de71bbf0e261b0fdb7d6c9d58a90d256501cb5d7f334a1",
+  "output_sha256": "2f732826fde21dc74c2b082737b5f114f21ca1676f31f7dfa8d8067ae54b5332",
+  "generator": "tools/expand_humanized.py (section-by-section model expansion)",
+  "model": "qwen3.8:27b via Ollama on Axiom",
+  "endpoints": [
+    "http://axiom-dgx:11434/api/generate (chunks 1-14)",
+    "http://100.101.3.115:11434/api/generate (chunks 15-34)"
+  ],
+  "temperature": 0.7,
+  "seed": null,
+  "prompt_version": "2026-10-28.2-annotate-first",
+  "method": "model expansion with length + Definition/Theorem/Proof gate, resumable checkpoint; 34/34 chunks accepted, 0 gate retries, 0 NEEDS-REVIEW markers",
+  "post_processing": "truncated final index line completed with one matching-format sentence; no other edits",
+  "sections": "unreviewed",
+  "reviewers": [],
+  "generated_at": "2026-11-29",
+  "note": "Run resumed from the Axiom DGX host to the original Axiom node after its Tailnet address came back; the checkpoint carried 14 completed chunks across the switch. No independent human review has been recorded. Verify every claim against data/ before relying on it."
+}

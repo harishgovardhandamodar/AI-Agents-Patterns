@@ -14,7 +14,7 @@
  * Bump VERSION whenever the shell changes; activate() drops older caches.
  * The precache list is kept in sync by test/data.test.mjs.
  */
-const VERSION = "aap-v28";
+const VERSION = "aap-v31";
 
 const PRECACHE = [
   "index.html",
@@ -51,6 +51,7 @@ const PRECACHE = [
   "js/selflearn.js",
   "js/research.js",
   "js/explain.js",
+  "js/gfswarm.js",
   "js/books.js",
   "js/expand.js",
   "js/slides.js",
@@ -89,6 +90,8 @@ const PRECACHE = [
   "design/18-lul.md",
   "design/19-osa.md",
   "design/20-agfin.md",
+  "design/21-gfs.md",
+  "design/22-finance-landscape.md",
   "design/alwayson-control.png",
   "design/alwayson-hero.png",
   "design/alwayson-loop.png",
